@@ -1,4 +1,4 @@
-// WhatsApp Cloud API webhook: https://www.packershub.in/api/whatsapp
+// WhatsApp Cloud API webhook: https://packershub.in/api/whatsapp
 //   GET   Meta's one-time verification (hub.verify_token must equal WHATSAPP_VERIFY_TOKEN)
 //   POST  inbound messages (signature checked with WHATSAPP_APP_SECRET)
 // A customer message gets an AI reply (src/server/lib/brain.js). A verified mover answering "ACCEPT PH-XXXXXX" takes the lead
@@ -8,7 +8,7 @@ import { ask, brainReady } from '../lib/brain.js';
 import { sendText, sendTemplate, validSignature, waNumber, waReady } from '../lib/whatsapp.js';
 import { partners } from '../../data/partners.js';
 
-const FALLBACK = 'Thank you for writing to PackersHub. Please send: moving from, moving to, what you are moving (1 BHK, 2 BHK, 3 BHK, villa, bike, car) and the date. Our team will reply shortly. Instant estimate: https://www.packershub.in/moving-cost-estimator/';
+const FALLBACK = 'Thank you for writing to PackersHub. Please send: moving from, moving to, what you are moving (1 BHK, 2 BHK, 3 BHK, villa, bike, car) and the date. Our team will reply shortly. Instant estimate: https://packershub.in/moving-cost-estimator/';
 
 export async function onRequestGet({ request, env }) {
   const u = new URL(request.url);

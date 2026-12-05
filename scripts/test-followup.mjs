@@ -102,7 +102,7 @@ ok('at most 40 messages per run');
   const rec = lead('PH-FFFFFF', 5);
   const kv = fakeKV({ 'leadid:PH-FFFFFF': JSON.stringify(rec), [`lead:${rec.at}:PH-FFFFFF`]: JSON.stringify(rec) });
   const E = { PH_KV: kv, STAFF_TOKEN: 'secret-token-1234' };
-  const call = (body, token = 'secret-token-1234') => handleApi(new Request('https://www.packershub.in/api/staff/leadstatus', { method: 'POST', headers: { 'x-staff-token': token }, body: JSON.stringify(body) }), E, { waitUntil() {} });
+  const call = (body, token = 'secret-token-1234') => handleApi(new Request('https://packershub.in/api/staff/leadstatus', { method: 'POST', headers: { 'x-staff-token': token }, body: JSON.stringify(body) }), E, { waitUntil() {} });
   assert.equal((await call({ id: 'PH-FFFFFF', status: 'contacted' }, 'wrong')).status, 401);
   assert.equal((await call({ id: 'PH-FFFFFF', status: 'nope' })).status, 400);
   assert.equal((await call({ id: 'PH-GGGGGG', status: 'lost' })).status, 404);

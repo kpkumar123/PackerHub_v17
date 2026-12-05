@@ -45,7 +45,7 @@ const board = {
 
 const schema = graph(
   webpage({ path: '/', title, description, type: 'WebPage', modified: fm.updated }),
-  itemList('https://www.packershub.in/#states', 'States served', states.map((s) => ({ name: s.name, path: stateUrl(s) }))),
+  itemList('https://packershub.in/#states', 'States served', states.map((s) => ({ name: s.name, path: stateUrl(s) }))),
   faqPage('/', faqs)
 );
 ---

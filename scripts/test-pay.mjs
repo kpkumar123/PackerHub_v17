@@ -49,9 +49,9 @@ const call = (mod, { method = 'POST', url, body, headers = {}, env, raw, form })
   if (form) init.body = form;
   else if (raw !== undefined) init.body = raw;
   else if (body !== undefined) { init.body = JSON.stringify(body); init.headers['content-type'] = 'application/json'; }
-  const action = new URL(url, 'https://www.packershub.in').pathname.split('/').pop();
+  const action = new URL(url, 'https://packershub.in').pathname.split('/').pop();
   const waits = [];
-  return mod.onRequest({ request: new Request(new URL(url, 'https://www.packershub.in'), init), env, params: { action: [action] }, waitUntil: (p) => waits.push(p) }).then(async (r) => { await Promise.all(waits); return r; });
+  return mod.onRequest({ request: new Request(new URL(url, 'https://packershub.in'), init), env, params: { action: [action] }, waitUntil: (p) => waits.push(p) }).then(async (r) => { await Promise.all(waits); return r; });
 };
 const staff = (env, action, body, method = 'POST') => call(admin, { method, url: `/api/pay-admin/${action}`, body, env, headers: { 'x-staff-token': 'staff-token-xyz' } });
 const j = async (r) => r.json();
@@ -271,7 +271,7 @@ ok('plan maths: minimum advance, tiny quotes, HMAC helper matches Node crypto');
 
 // ================= 11. lead de-duplication (offline replay) =================
 const lenv = { PH_KV: new KV() };
-const leadReq = (b) => lead.onRequestPost({ request: new Request('https://www.packershub.in/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }), env: lenv, waitUntil() {} });
+const leadReq = (b) => lead.onRequestPost({ request: new Request('https://packershub.in/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }), env: lenv, waitUntil() {} });
 const L = { name: 'Ravi Kumar', phone: '9876543210', from: 'Nellore, Andhra Pradesh', to: 'Hyderabad, Telangana', type: '2 BHK', cid: 'a1b2c3d4-e5f6' };
 const l1 = await j(await leadReq(L));
 const l2 = await j(await leadReq(L));

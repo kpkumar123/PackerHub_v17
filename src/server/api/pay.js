@@ -116,7 +116,7 @@ async function callback(request, env, wait) {
   }
 }
 
-// Razorpay -> us. Dashboard > Settings > Webhooks. URL: https://www.packershub.in/api/pay/webhook
+// Razorpay -> us. Dashboard > Settings > Webhooks. URL: https://packershub.in/api/pay/webhook
 // Events to tick: payment.authorized, payment.captured, payment.failed, order.paid, refund.created, refund.processed, refund.failed, payment_link.paid
 async function webhook(request, env, wait) {
   if (!env.RAZORPAY_WEBHOOK_SECRET || !env.PH_KV || !rzpReady(env)) return json({ error: 'not_configured' }, 503);

@@ -8,7 +8,7 @@ import { join, relative } from 'node:path';
 
 const ROOT = new URL('../', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist/');
-const ORIGIN = 'https://www.packershub.in';
+const ORIGIN = 'https://packershub.in';
 const NEAR = JSON.parse(readFileSync(new URL('../src/data/nearby-towns.json', import.meta.url), 'utf8')); // { city slug: [{ name, slug }] }
 const nearCount = Object.values(NEAR).reduce((n, l) => n + l.length, 0);
 const EXPECT = { home: 1, states: 5, cities: 100, routes: 30, areas: 1570, near: nearCount };
@@ -180,9 +180,9 @@ const llms = sm('llms.txt'), llmsFull = sm('llms-full.txt');
 if (!llms) E('llms.txt', 'missing');
 else {
   for (const need of ['Andhra Pradesh', 'Telangana', 'Tamil Nadu', 'Karnataka', 'Kerala', 'Moving routes', 'sitemap-near.xml']) if (!llms.includes(need)) E('llms.txt', `missing "${need}"`);
-  const cityLines = (llms.match(/^- \[Packers and movers in .+\]\(https:\/\/www\.packershub\.in\/[a-z-]+\/[a-z0-9-]+\/\)/gm) || []).length;
+  const cityLines = (llms.match(/^- \[Packers and movers in .+\]\(https:\/\/packershub\.in\/[a-z-]+\/[a-z0-9-]+\/\)/gm) || []).length;
   if (cityLines !== 100) E('llms.txt', `${cityLines} city lines, expected 100`);
-  const routeLines = (llms.match(/^- \[Packers and movers [^\]]+ to [^\]]+\]\(https:\/\/www\.packershub\.in\/packers-and-movers-[a-z0-9-]+-to-[a-z0-9-]+\/\)/gm) || []).length;
+  const routeLines = (llms.match(/^- \[Packers and movers [^\]]+ to [^\]]+\]\(https:\/\/packershub\.in\/packers-and-movers-[a-z0-9-]+-to-[a-z0-9-]+\/\)/gm) || []).length;
   if (routeLines !== 30) E('llms.txt', `${routeLines} route lines, expected 30`);
 }
 if (!llmsFull) E('llms-full.txt', 'missing'); else if (llmsFull.length < 50000) W('llms-full.txt', 'looks too short');

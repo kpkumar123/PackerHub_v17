@@ -4,7 +4,7 @@ const { match, dispatch, handleApi } = await import('../src/server/router.js');
 
 const kv = () => ({ get: async () => null, put: async () => {}, delete: async () => {}, list: async () => ({ keys: [] }) });
 const ctx = () => { const q = []; return { q, waitUntil: (p) => q.push(p) }; };
-const call = (path, init, env = {}) => handleApi(new Request('https://www.packershub.in' + path, init), env, ctx());
+const call = (path, init, env = {}) => handleApi(new Request('https://packershub.in' + path, init), env, ctx());
 const body = async (r) => ({ status: r.status, json: await r.json() });
 let n = 0;
 const ok = (name) => { n++; console.log('  ok', name); };

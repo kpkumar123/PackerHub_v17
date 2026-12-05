@@ -1,8 +1,8 @@
 // AI phone agent webhooks (Twilio Programmable Voice).   POST /api/voice/<incoming | language | respond | status>
 // Setup (10 minutes, no code): docs/VOICE-AGENT-SETUP.md. Engine and prompt: src/server/lib/voice.js.
 //
-//   Twilio number > "A call comes in"        POST https://www.packershub.in/api/voice/incoming
-//   Twilio number > "Call status changes"    POST https://www.packershub.in/api/voice/status
+//   Twilio number > "A call comes in"        POST https://packershub.in/api/voice/incoming
+//   Twilio number > "Call status changes"    POST https://packershub.in/api/voice/status
 //
 // Safe by default:
 //   - Every request is checked with Twilio's signature. Without TWILIO_AUTH_TOKEN nothing is trusted.

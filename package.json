@@ -11,7 +11,7 @@
     "dev": "node scripts/build-rate-facts.mjs && node scripts/optimize-images.mjs && astro dev",
     "start": "node scripts/build-rate-facts.mjs && node scripts/optimize-images.mjs && astro dev",
     "dev:edge": "node scripts/optimize-images.mjs && astro build && wrangler dev",
-    "build": "node scripts/build-rate-facts.mjs && node scripts/check-data.mjs && node scripts/optimize-images.mjs && astro build",
+    "build": "node scripts/build-rate-facts.mjs && node scripts/check-data.mjs && node scripts/test-redirects.mjs && node scripts/optimize-images.mjs && astro build",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types",

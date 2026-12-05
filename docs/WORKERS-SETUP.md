@@ -23,23 +23,23 @@ npx wrangler secret put STAFF_TOKEN
 npx wrangler secret put ADMIN_PASSWORD     # also SESSION_SECRET, GITHUB_TOKEN, GITHUB_REPO, GITHUB_BRANCH for /admin/
 npx wrangler secret put RAZORPAY_KEY_ID    # also RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET (docs/PAYMENTS-PWA-SETUP.md)
 ```
-`wrangler secret put` needs the Worker to exist: run step 4 once first, or use Workers & Pages > packershub > Settings > Variables and Secrets after the first deploy.
+`wrangler secret put` needs the Worker to exist: run step 4 once first, or use Workers & Pages > packerhub-v17 > Settings > Variables and Secrets after the first deploy.
 `PUBLIC_*` values (analytics, verification tags) are read at build time: put them in the build environment of Workers Builds, or in a local `.env`.
 
 ## 4. Build and deploy
 ```bash
 npm run deploy     # = npm run build (data checks + astro build) then wrangler deploy
 ```
-Or connect the GitHub repo (Workers & Pages > packershub > Settings > Builds): build command `npm run build`, deploy command `npx wrangler deploy`. The Worker name in the dashboard must be `packershub` (same as `name` in `wrangler.jsonc`).
+GitHub's `master` branch deploys to Workers & Pages > packerhub-v17 > Settings > Builds. With static rules first in `public/_redirects`, use `npm run build` as the build command and `npx wrangler deploy` as the deploy command.
 
 ## 5. Check it
-- `https://packershub.<your-subdomain>.workers.dev/api/health` returns `{"status":"Edge Active","kv":true}`.
+- `https://packerhub-v17.kpkumar123123.workers.dev/api/health` returns `{"status":"Edge Active","kv":true}`.
 - Open `/`, a city page, a wrong URL (should show the 404 page), `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/sw.js`; then `/staff/` with your token.
 - A 301 test: `/packers-movers-nellore` should redirect to `/andhra-pradesh/nellore/` (`public/_redirects`).
 - `npm run audit` after a build checks every page in `dist/`.
 
 ## 6. Move the domain from Pages (only after step 5 passes)
-Workers & Pages > packershub > Settings > Domains & Routes > Add custom domain `www.packershub.in` (and `packershub.in`).
+Workers & Pages > packerhub-v17 > Settings > Domains & Routes > Add custom domain `www.packershub.in` (and `packershub.in`).
 The Razorpay and WhatsApp webhook URLs do not change (`/api/pay/webhook`, `/api/whatsapp`). Keep the old Pages project until you have done one test payment.
 
 ## Local work

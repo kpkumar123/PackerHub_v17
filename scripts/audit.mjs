@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
-const ORIGIN = 'https://www.packershub.in';
+const ORIGIN = 'https://packershub.in';
 if (!existsSync(DIST)) { console.error('dist/ not found. Run npm run build first.'); process.exit(1); }
 
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
@@ -33,7 +33,7 @@ const resolves = (href) => {
 const readIf = (f) => (existsSync(join(DIST, f)) ? readFileSync(join(DIST, f), 'utf8') : '');
 const sitemapIndex = readIf('sitemap.xml');
 const sitemap = [...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => readIf(m[1].split('/').pop())).join('\n');
-for (const need of ['sitemap.xml', 'sitemap-core.xml', 'sitemap-areas.xml', 'sitemap-near.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'facts.json', 'og-image.png', 'manifest.webmanifest', '_headers', '_redirects', 'moving-cost-estimator/index.html', 'ai-video-survey/index.html', 'track-your-move/index.html', 'trust/index.html', 'driver/index.html', 'staff/index.html', 'pay/index.html', 'offline/index.html', 'sw.js', 'icon-maskable-512.png']) {
+for (const need of ['sitemap.xml', 'sitemap-all.xml', 'sitemap-core.xml', 'sitemap-areas.xml', 'sitemap-near.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'facts.json', 'og-image.png', 'manifest.webmanifest', '_headers', '_redirects', 'moving-cost-estimator/index.html', 'ai-video-survey/index.html', 'track-your-move/index.html', 'trust/index.html', 'driver/index.html', 'staff/index.html', 'pay/index.html', 'offline/index.html', 'sw.js', 'icon-maskable-512.png']) {
   if (!existsSync(join(DIST, need))) E(need, 'missing from dist');
 }
 
@@ -161,7 +161,8 @@ const robots = existsSync(join(DIST, 'robots.txt')) ? readFileSync(join(DIST, 'r
 for (const g of robots.split(/\n\s*\n/).filter((x) => /User-agent/i.test(x))) {
   if (!/Disallow: \/admin\//.test(g)) E('robots.txt', `group without Disallow /admin/: ${g.split('\n')[0]}`);
 }
-if (!/Sitemap: https:\/\/www\.packershub\.in\/sitemap\.xml/.test(robots)) E('robots.txt', 'Sitemap line missing');
+if (!/Sitemap: https:\/\/packershub\.in\/sitemap\.xml/.test(robots)) E('robots.txt', 'Sitemap line missing');
+if (!/Sitemap: https:\/\/packershub\.in\/sitemap-all\.xml/.test(robots)) E('robots.txt', 'sitemap-all.xml line missing');
 
 // llms.txt / llms-full.txt
 const llms = existsSync(join(DIST, 'llms.txt')) ? readFileSync(join(DIST, 'llms.txt'), 'utf8') : '';

@@ -9,7 +9,7 @@ const { itemList } = await import('../src/data/items.js');
 
 let n = 0;
 const ok = (name) => { n++; console.log('  ok', name); };
-const ORIGIN = 'https://www.packershub.in';
+const ORIGIN = 'https://packershub.in';
 
 const mkKv = () => {
   const m = new Map();
@@ -121,7 +121,7 @@ const leads = (env) => [...env.PH_KV.m.entries()].filter(([k]) => k.startsWith('
   ok('voice: missing, wrong or tampered Twilio signature is refused (403) before anything runs');
 
   r = await hook('/api/voice/incoming', { CallSid: SID, From: CALLER, To: '+918000000000' }, env); x = await text(r);
-  assert.equal(r.status, 200); assert.match(x, /<Gather input="dtmf" numDigits="1"[^>]*action="https:\/\/www\.packershub\.in\/api\/voice\/language"/);
+  assert.equal(r.status, 200); assert.match(x, /<Gather input="dtmf" numDigits="1"[^>]*action="https:\/\/packershub\.in\/api\/voice\/language"/);
   for (const l of V.VOICE_LANGUAGES) assert.ok(x.includes(`voice="${l.voice}"`) && x.includes(l.menu.replace(/'/g, '&apos;')), 'menu line in ' + l.label);
   ok('voice: welcome plus a keypad menu where every language line is spoken in its own voice');
 

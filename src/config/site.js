@@ -1,7 +1,7 @@
 // Single source of truth for business facts. Edit here, every page updates.
 export const SITE = {
   name: 'PackersHub',
-  url: 'https://www.packershub.in',
+  url: 'https://packershub.in',
   locale: 'en-IN',
   phone: '+917731074075',
   phoneDisplay: '+91 77310 74075',

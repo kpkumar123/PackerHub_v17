@@ -2,7 +2,7 @@
 // Usage: npm run build && npm run indexnow   (run after deploying)
 import { readFileSync, existsSync } from 'node:fs';
 
-const HOST = 'www.packershub.in';
+const HOST = 'packershub.in';
 const keyFile = new URL('../.indexnow-key', import.meta.url);
 const key = process.env.INDEXNOW_KEY || (existsSync(keyFile) ? readFileSync(keyFile, 'utf8').trim() : '');
 if (!key) { console.error('Set INDEXNOW_KEY or keep the .indexnow-key file.'); process.exit(1); }

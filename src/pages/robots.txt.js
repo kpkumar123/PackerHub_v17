@@ -20,6 +20,7 @@ export function GET() {
     '',
     ...bots.flatMap((b) => [`User-agent: ${b}`, ...rules, '']),
     `Sitemap: ${SITE.url}/sitemap.xml`,
+    `Sitemap: ${SITE.url}/sitemap-all.xml`,
     ...['core', 'areas', 'near', 'blog', 'images'].map((g) => `Sitemap: ${SITE.url}/sitemap-${g}.xml`),
     `# AI summary of this site: ${SITE.url}/llms.txt (full reference: ${SITE.url}/llms-full.txt)`,
     '',
