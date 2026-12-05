@@ -1,0 +1,28 @@
+---
+// Compact row of trust badges. Built from src/data/trust.js, so a badge appears only when its data is filled in.
+import Icon from './Icon.astro';
+import { companyBadges } from '../lib/trust.js';
+const { heading = 'Check us before you book' } = Astro.props;
+const badges = companyBadges();
+---
+<section class="band trust-band" aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="trust-row">
+      <div>
+        <h2 class="trust-h" id="trust-h">{heading}</h2>
+        <a class="trust-more" href="/trust/">How PackersHub verifies movers</a>
+      </div>
+      <ul class="tbadges">
+        {badges.map((b) => (
+          <li class:list={['tbadge', b.state]}>
+            <Icon name={b.icon} />
+            <div>
+              <strong>{b.label}</strong>
+              {b.href ? <a href={b.href} target={b.href.startsWith('http') ? '_blank' : undefined} rel={b.href.startsWith('http') ? 'noopener' : undefined}>{b.detail}</a> : <span>{b.detail}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

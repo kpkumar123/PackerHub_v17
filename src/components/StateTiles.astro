@@ -1,0 +1,30 @@
+---
+import { states } from '../data/states.js';
+import { cities } from '../data/cities.js';
+import { stateUrl } from '../lib/paths.js';
+const { heading = 'Where we work' } = Astro.props;
+const tiles = states.map((s) => {
+  const list = cities.filter((c) => c.state === s.slug);
+  return { s, count: list.length, sample: list.slice(0, 4).map((c) => c.name).join(', ') };
+});
+---
+<section class="band band-paper" aria-labelledby="states-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Coverage</p>
+      <h2 class="sec-title" id="states-h">{heading}</h2>
+    </div>
+    <ul class="states">
+      {tiles.map(({ s, count, sample }) => (
+        <li>
+          <a class="state-tile" href={stateUrl(s)} data-code={s.short}>
+            <h3>{s.name}</h3>
+            <span class="count">{count} cities</span>
+            <p class="sample">{sample} and more</p>
+            <span class="go" aria-hidden="true">View cities →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

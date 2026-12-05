@@ -1,0 +1,147 @@
+---
+// Trust and Verification Centre. Everything on this page is built from src/data/trust.js, src/data/partners.js and
+// src/data/reviews.js: a fact that is not filled in is not shown, and nothing is invented.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import FAQ from '../components/FAQ.astro';
+import Updated from '../components/Updated.astro';
+import { SITE, telHref, waHref, mapHref } from '../config/site.js';
+import { trust } from '../data/trust.js';
+import { reviews } from '../data/reviews.js';
+import { cities } from '../data/cities.js';
+import { companyBadges, activePartners, partnerBadges } from '../lib/trust.js';
+import { clip, fitTitle } from '../lib/seo.js';
+import { graph, webpage, breadcrumbs, faqPage } from '../lib/schema.js';
+
+const path = '/trust/';
+const title = fitTitle('Trust and Verification: Check PackersHub');
+const description = clip(
+  'What PackersHub publishes so you can check it before you book: office address, GST and IBA details, how movers are verified, and real customer reviews.',
+  158
+);
+const badges = companyBadges();
+const partners = activePartners();
+const a = SITE.address;
+const cityName = (slug) => cities.find((c) => c.slug === slug)?.name ?? slug;
+const answer = 'This page lists what PackersHub publishes so you can check it yourself, and the checks a mover must pass before it is called verified. Facts that are not published yet are left out, not guessed.';
+
+const faqs = [
+  {
+    q: 'How do I check a packers and movers company before booking?',
+    a: 'Ask for the GST number and look it up on the public GST portal, ask for the IBA approval number and its validity date, visit the office address, and get the quote in writing. This page shows what PackersHub can give you for each of these.',
+  },
+  {
+    q: 'What does the verified badge mean at PackersHub?',
+    a: `A mover is called verified only after these checks: ${trust.checks.map((c) => c.replace(/\.$/, '').toLowerCase()).join('; ')}.`,
+  },
+  {
+    q: 'Where is the PackersHub office?',
+    a: `${a.street}, ${a.locality}, ${a.region} ${a.postalCode}, India. You can visit before you book. Call ${SITE.phoneDisplay} first.`,
+  },
+];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Trust and verification', path }];
+const schema = graph(webpage({ path, title, description, type: 'WebPage', crumbs: true }), breadcrumbs(crumbs), faqPage(path, faqs));
+---
+<BaseLayout {title} {description} {path} {schema} geo={{ region: 'IN-AP', placename: a.locality, lat: SITE.hq.lat, lng: SITE.hq.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <section class="band tool-head">
+    <div class="wrap">
+      <p class="eyebrow">Trust and verification</p>
+      <h1 class="sec-title" style="font-size:clamp(2.2rem,1.2rem+3.4vw,4rem);max-width:20ch">Check PackersHub before you book</h1>
+      <p class="qa"><strong>Quick answer:</strong> {answer}</p>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="co-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Company</p><h2 class="sec-title" id="co-h">Company details</h2></div>
+      <ul class="tbadges tbadges-lg">
+        {badges.map((b) => (
+          <li class:list={['tbadge', b.state]}>
+            <Icon name={b.icon} />
+            <div>
+              <strong>{b.label}</strong>
+              {b.href ? <a href={b.href} target={b.href.startsWith('http') ? '_blank' : undefined} rel={b.href.startsWith('http') ? 'noopener' : undefined}>{b.detail}</a> : <span>{b.detail}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <dl class="facts-dl">
+        {trust.legalName && <><dt>Registered name</dt><dd>{trust.legalName}</dd></>}
+        <dt>Trading name</dt><dd>{SITE.name}</dd>
+        <dt>Office</dt><dd>{a.street}, {a.locality}, {a.region} {a.postalCode}, India. <a href={mapHref()} target="_blank" rel="noopener">Open on Google Maps</a></dd>
+        <dt>Phone and WhatsApp</dt><dd><a href={telHref()}>{SITE.phoneDisplay}</a></dd>
+        <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+        <dt>Hours</dt><dd>Every day, all day</dd>
+        {trust.udyam && <><dt>Udyam registration</dt><dd>{trust.udyam}</dd></>}
+        {trust.established && <><dt>Established</dt><dd>{trust.established}</dd></>}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="chk-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Verification</p><h2 class="sec-title" id="chk-h">How a mover becomes verified</h2></div>
+      <ol class="checks">
+        {trust.checks.map((c) => <li>{c}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="pt-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Movers</p><h2 class="sec-title" id="pt-h">Verified movers</h2></div>
+      {partners.length === 0 ? (
+        <p class="sec-note">Right now every request is handled by the PackersHub team itself. Movers appear here, with their details, as soon as they pass the checks above.</p>
+      ) : (
+        <ul class="pcards">
+          {partners.map((p) => (
+            <li class="pcard" id={p.slug}>
+              <h3>{p.name}</h3>
+              <p class="pmeta">{p.since ? `Since ${p.since}. ` : ''}Covers {(p.cities || []).map(cityName).join(', ')}.</p>
+              <ul class="tbadges">
+                {partnerBadges(p).map((b) => (
+                  <li class:list={['tbadge', b.state]}><Icon name="badge" /><div><strong>{b.label}</strong>{b.href ? <a href={b.href} target="_blank" rel="noopener">{b.detail}</a> : <span>{b.detail}</span>}</div></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="band" id="reviews" aria-labelledby="rv-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Reviews</p><h2 class="sec-title" id="rv-h">Customer reviews</h2></div>
+      {reviews.length === 0 ? (
+        <p class="sec-note">Reviews are published here only when they come from real customers, with the name, city and date. None have been added yet.</p>
+      ) : (
+        <ul class="reviews">
+          {reviews.slice(0, 20).map((r) => (
+            <li>
+              <blockquote class="review">
+                <span class="stars" role="img" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}</span>
+                <p>{r.text}</p>
+                <footer>{r.name}{r.city ? `, ${r.city}` : ''}{r.date ? `, ${r.date}` : ''}</footer>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="rp-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Problem?</p><h2 class="sec-title" id="rp-h">Report a problem</h2></div>
+      <p class="sec-note">If anything about a move does not match what was written in the quote, tell us the same day. Call <a href={telHref()}>{SITE.phoneDisplay}</a>, <a href={waHref('Hello PackersHub, I want to report a problem with my move.')} target="_blank" rel="noopener">message us on WhatsApp</a> or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+
+  <QuoteForm />
+  <FAQ items={faqs} />
+  <Updated />
+</BaseLayout>

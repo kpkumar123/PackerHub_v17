@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { SITE } from '../../config/site.js';
+import { cities } from '../../data/cities.js';
+import { states } from '../../data/states.js';
+import { blogPosts, relatedPosts, postDate, postUpdated } from '../../lib/content.js';
+import { cityUrl, stateUrl } from '../../lib/paths.js';
+import { graph, webpage, breadcrumbs, article } from '../../lib/schema.js';
+
+export function getStaticPaths() {
+  return blogPosts().map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const fm = post.frontmatter;
+const path = `/blog/${post.slug}/`;
+const title = fm.seoTitle ?? fm.title;
+const description = fm.description ?? '';
+const date = postDate(post);
+const updated = postUpdated(post);
+const city = cities.find((c) => c.slug === fm.citySlug);
+const state = states.find((s) => s.slug === fm.state);
+const related = relatedPosts(post, 6);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog/' },
+  ...(state ? [{ name: state.name, path: `/blog/state/${state.slug}/` }] : []),
+  { name: title, path },
+];
+
+// Body as HTML so the answer-first paragraph can carry the .qa class (styled box and speakable target).
+let html = typeof post.compiledContent === 'function' ? await post.compiledContent() : '';
+if (/<p>\s*<strong>Quick answer:?<\/strong>/i.test(html)) html = html.replace(/<p>(\s*<strong>Quick answer:?<\/strong>)/i, '<p class="qa">$1');
+else if (/<p>(?:(?!<\/p>)[\s\S])*?short answer/i.test(html)) html = html.replace(/<p>((?:(?!<\/p>)[\s\S])*?short answer)/i, '<p class="qa">$1');
+else html = html.replace(/<p>/, '<p class="qa">');
+const toc = (post.getHeadings?.() ?? []).filter((h) => h.depth === 2 && !/^(talk to|get a|request|plan your|call|contact)/i.test(h.text)).slice(0, 12);
+
+const schema = graph(
+  webpage({ path, title, description, type: 'WebPage', crumbs: true }),
+  breadcrumbs(crumbs),
+  article({ path, title: fm.title, description, date, updated, section: fm.category, keywords: fm.keywords, words: fm.words, about: fm.city })
+);
+---
+<BaseLayout {title} {description} {path} {schema} ogType="article" published={date} modified={updated}>
+  <Breadcrumbs items={crumbs} />
+  <article class="band post-page">
+    <div class="wrap">
+      <header class="post-head">
+        <p class="eyebrow">{fm.category ?? 'Guide'}{fm.city ? ` · ${fm.city}` : ''}</p>
+        <h1 class="sec-title">{fm.title}</h1>
+        <p class="post-by">
+          {fm.author && <span>By {fm.author}</span>}
+          {date && <span>Published <time datetime={date}>{date}</time></span>}
+          {updated && updated !== date && <span>Updated <time datetime={updated}>{updated}</time></span>}
+          {fm.readTime && <span>{fm.readTime} read</span>}
+        </p>
+      </header>
+      <div class="post-grid">
+        <div class="post-main">
+          {toc.length > 2 && (
+            <nav class="post-toc" aria-label="In this guide">
+              <p class="toc-h">In this guide</p>
+              <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <div class="prose post-body" set:html={html} />
+        </div>
+        <aside class="post-side" aria-label="Related pages">
+          {city && (
+            <div class="side-card">
+              <p class="toc-h">{city.name} moving</p>
+              <ul>
+                <li><a href={cityUrl(city)}>Packers and movers in {city.name}</a></li>
+                {state && <li><a href={stateUrl(state)}>Packers and movers in {state.name}</a></li>}
+                {state && <li><a href={`/blog/state/${state.slug}/`}>All {state.name} guides</a></li>}
+                <li><a href="/moving-cost-estimator/">Moving cost estimator</a></li>
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="band band-paper" aria-labelledby="rel-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Keep reading</p>
+          <h2 class="sec-title" id="rel-h">More moving guides</h2>
+        </div>
+        <ul class="posts">
+          {related.map((p) => <BlogCard post={p} level={3} />)}
+        </ul>
+      </div>
+    </section>
+  )}
+  <QuoteForm from={city ? `${city.name}, ${city.stateName}` : undefined} />
+</BaseLayout>

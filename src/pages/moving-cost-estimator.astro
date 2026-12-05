@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Estimator from '../components/Estimator.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import FAQ from '../components/FAQ.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import Updated from '../components/Updated.astro';
+import { SITE } from '../config/site.js';
+import { cities } from '../data/cities.js';
+import { clip, fitTitle } from '../lib/seo.js';
+import { graph, webpage, breadcrumbs, webApplication, faqPage } from '../lib/schema.js';
+
+const path = '/moving-cost-estimator/';
+const title = fitTitle('Moving Cost Estimator and Truck Size Calculator');
+const description = clip(
+  'Free moving cost estimator for packers and movers across South India: an instant price range for 1 BHK to villa, bike and car moves, plus the truck size you need.',
+  158
+);
+const answer = `This free tool shows an instant price range for a house, bike or car move between any two of the ${cities.length} cities PackersHub serves, and the truck that fits. Prices come from each city's published rate table. GST is extra, and the free survey fixes the written quote.`;
+const faqs = [
+  {
+    q: 'How does the moving cost estimator work?',
+    a: 'It reads the rate table of the city you move from, the same table printed on that city page, then adjusts for the distance and for walk-up floors without a lift. It shows a range for the Basic, Fully Packing and Premium plans.',
+  },
+  {
+    q: 'How accurate is the estimate?',
+    a: 'It is an indicative range, not a quote. The free survey checks your items, floors, lift and access, and the written quote that follows is the price you pay. GST is extra.',
+  },
+  {
+    q: 'How is the truck size chosen?',
+    a: 'From the volume of your items. With the checklist or the photo scanner the tool adds up cubic feet; without them it uses a typical load for your house size. It picks the smallest vehicle that holds the load with room left for packing.',
+  },
+  {
+    q: 'Are my room photos stored?',
+    a: 'The scanner sends your photos to an AI service to list the furniture and appliances in them. PackersHub does not store the photos.',
+  },
+  {
+    q: 'What is not included in the estimate?',
+    a: 'GST, tolls, very heavy items and long carry distances are not included. The survey records them and the written quote states them.',
+  },
+];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Moving cost estimator', path }];
+const schema = graph(
+  webpage({ path, title, description, type: 'WebPage', crumbs: true, mainEntity: `${SITE.url}${path}#app` }),
+  breadcrumbs(crumbs),
+  webApplication({ path, name: 'PackersHub moving cost estimator and truck size calculator', description }),
+  faqPage(path, faqs)
+);
+---
+<BaseLayout {title} {description} {path} {schema} geo={{ region: 'IN-AP', placename: SITE.address.locality, lat: SITE.hq.lat, lng: SITE.hq.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <section class="band tool-head">
+    <div class="wrap">
+      <p class="eyebrow">Free tool</p>
+      <h1 class="sec-title" style="font-size:clamp(2.2rem,1.2rem+3.4vw,4rem);max-width:20ch">Moving cost estimator</h1>
+      <p class="qa"><strong>Quick answer:</strong> {answer}</p>
+    </div>
+  </section>
+  <Estimator />
+  <TrustStrip />
+  <QuoteForm heading="Prefer to talk? Get a free quote" />
+  <FAQ items={faqs} />
+  <Updated />
+</BaseLayout>

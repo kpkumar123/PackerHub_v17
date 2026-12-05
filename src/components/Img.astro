@@ -1,0 +1,31 @@
+---
+// Optimized image. Use it for any photo in public/uploads/.
+//   <Img src="/uploads/nellore.webp" alt="..." />
+// When scripts/optimize-images.mjs has processed the file, this writes <picture> with AVIF and WebP at several widths
+// (the browser downloads only the size it needs, in the best format it supports) and a JPEG/WebP fallback.
+// If the file has not been processed (another website, or sharp missing), it writes the plain <img> as before.
+import { imageInfo, srcset } from '../lib/images.js';
+
+const {
+  src,
+  alt = '',
+  sizes = '(min-width: 960px) 560px, 100vw', // how wide the picture shows on screen; adjust per use
+  priority = false,                           // true for the first big picture on a page (loads at once, not lazily)
+  width = 1600,
+  height = 1200,
+  class: cls,
+} = Astro.props;
+
+const info = imageInfo(src);
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : undefined;
+---
+{info ? (
+  <picture>
+    {info.avif.length > 0 && <source type="image/avif" srcset={srcset(info.avif)} sizes={sizes} />}
+    {info.webp.length > 0 && <source type="image/webp" srcset={srcset(info.webp)} sizes={sizes} />}
+    <img class={cls} src={info.fallback.url} alt={alt} width={info.fallback.w} height={info.fallback.h} loading={loading} decoding="async" fetchpriority={fetchpriority} />
+  </picture>
+) : (
+  <img class={cls} src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={fetchpriority} />
+)}

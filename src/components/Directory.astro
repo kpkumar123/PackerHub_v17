@@ -1,0 +1,26 @@
+---
+import { states } from '../data/states.js';
+import { cities } from '../data/cities.js';
+import { stateUrl, cityUrl } from '../lib/paths.js';
+const { heading = 'All city pages' } = Astro.props;
+---
+<section class="band" aria-labelledby="dir-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Directory</p>
+      <h2 class="sec-title" id="dir-h">{heading}</h2>
+    </div>
+    <div class="dir-grid">
+      {states.map((s) => (
+        <div class="dir">
+          <h3><a href={stateUrl(s)}>{s.name}</a></h3>
+          <ul>
+            {cities.filter((c) => c.state === s.slug).map((c) => (
+              <li><a href={cityUrl(c)}>{c.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,203 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config/site.js';
+import { cities } from '../data/cities.js';
+import { moveTypes, floorOptions } from '../data/services.js';
+import SafeKeepNotice from './SafeKeepNotice.astro';
+const { from = '', heading = 'Get a free quote', area = '' } = Astro.props;
+---
+<section class="band band-ink band-quote on-dark" id="quote" aria-labelledby="quote-h">
+  <div class="wrap">
+    <SafeKeepNotice />
+    <div class="quote-grid">
+    <div>
+      <div class="sec-head">
+        <p class="eyebrow">Free quote</p>
+        <h2 class="sec-title" id="quote-h">{heading}</h2>
+      </div>
+    </div>
+
+    <form class="form" id="quote-form" novalidate data-wa={SITE.whatsapp} data-area={area}>
+      <div class="hp" aria-hidden="true"><label for="q-web">Leave this empty</label><input id="q-web" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+      <div class="fgrid">
+        <div class="field f-3">
+          <label for="q-name">Your name</label>
+          <input id="q-name" name="name" type="text" autocomplete="name" required aria-describedby="q-name-e" />
+          <p class="err" id="q-name-e" role="alert"></p>
+        </div>
+        <div class="field f-3">
+          <label for="q-phone">Mobile number</label>
+          <input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" required aria-describedby="q-phone-e" />
+          <p class="err" id="q-phone-e" role="alert"></p>
+        </div>
+        <div class="field f-3">
+          <label for="q-type">What are you moving?</label>
+          <select id="q-type" name="type" required aria-describedby="q-type-e">
+            <option value="">Select</option>
+            {moveTypes.map((t) => <option value={t}>{t}</option>)}
+          </select>
+          <p class="err" id="q-type-e" role="alert"></p>
+        </div>
+        <div class="field f-3">
+          <label for="q-date">Preferred date</label>
+          <input id="q-date" name="date" type="date" />
+        </div>
+        <div class="field f-5 f-mfull">
+          <label for="q-from">Moving from</label>
+          <input id="q-from" name="from" type="text" list="q-cities" autocomplete="off" value={from} required aria-describedby="q-from-e" />
+          <p class="err" id="q-from-e" role="alert"></p>
+        </div>
+        <div class="field f-3">
+          <label for="q-fpin">From PIN code</label>
+          <input id="q-fpin" name="fromPin" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN" required aria-describedby="q-fpin-e" />
+          <p class="err" id="q-fpin-e" role="alert"></p>
+        </div>
+        <div class="field f-4">
+          <label for="q-ffloor">From floor</label>
+          <select id="q-ffloor" name="fromFloor" required aria-describedby="q-ffloor-e">
+            <option value="">Select</option>
+            {floorOptions.map((f) => <option value={f}>{f}</option>)}
+          </select>
+          <p class="err" id="q-ffloor-e" role="alert"></p>
+        </div>
+        <div class="field f-5 f-mfull">
+          <label for="q-to">Moving to</label>
+          <input id="q-to" name="to" type="text" list="q-cities" autocomplete="off" required aria-describedby="q-to-e" />
+          <p class="err" id="q-to-e" role="alert"></p>
+        </div>
+        <div class="field f-3">
+          <label for="q-tpin">To PIN code</label>
+          <input id="q-tpin" name="toPin" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6-digit PIN" required aria-describedby="q-tpin-e" />
+          <p class="err" id="q-tpin-e" role="alert"></p>
+        </div>
+        <div class="field f-4">
+          <label for="q-tfloor">To floor</label>
+          <select id="q-tfloor" name="toFloor" required aria-describedby="q-tfloor-e">
+            <option value="">Select</option>
+            {floorOptions.map((f) => <option value={f}>{f}</option>)}
+          </select>
+          <p class="err" id="q-tfloor-e" role="alert"></p>
+        </div>
+        <div class="field f-12 f-mfull">
+          <label for="q-note">Anything else we should know</label>
+          <textarea id="q-note" name="note" rows="1"></textarea>
+        </div>
+      </div>
+      <datalist id="q-cities">
+        {cities.map((c) => <option value={`${c.name}, ${c.stateName}`}></option>)}
+      </datalist>
+      <div class="form-foot">
+        <button class="btn btn-brake" type="submit" data-send><Icon name="whatsapp" /> Get my free quote</button>
+        <p class="hint">We confirm on WhatsApp and pass your request to a verified mover in your area. Your details are used only to quote your move. <a href="/privacy/">Privacy</a></p>
+      </div>
+      <div class="form-done" data-done role="status" aria-live="polite" tabindex="-1" hidden>
+        <p class="done-h" data-done-h></p>
+        <p data-done-p></p>
+        <a class="btn btn-ink" data-done-wa target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>
+      </div>
+    </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('quote-form');
+  if (form) {
+    const PIN = /^[1-9]\d{5}$/;
+    for (const id of ['q-fpin', 'q-tpin']) {
+      form.querySelector('#' + id).addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); });
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    form.querySelector('#q-date').min = today;
+
+    const err = (id, msg) => {
+      const input = form.querySelector('#' + id);
+      form.querySelector('#' + id + '-e').textContent = msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    };
+    const done = form.querySelector('[data-done]');
+    const send = form.querySelector('[data-send]');
+
+    // Shown after the request is sent, or when the server is not reachable and WhatsApp is the way to send it.
+    const showDone = (heading, text, waUrl) => {
+      done.querySelector('[data-done-h]').textContent = heading;
+      done.querySelector('[data-done-p]').textContent = text;
+      done.querySelector('[data-done-wa]').href = waUrl;
+      done.hidden = false;
+      done.focus();
+      if (window.phTrack) window.phTrack('quote_form_submit', { form_id: 'quote-form' });
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = (n) => form.elements[n].value.trim();
+      const phone = v('phone').replace(/[\s-]/g, '').replace(/^(\+91|91|0)(?=\d{10}$)/, '');
+      const ok = [
+        err('q-name', v('name') ? '' : 'Enter your name.'),
+        err('q-phone', /^[6-9]\d{9}$/.test(phone) ? '' : 'Enter a 10-digit mobile number.'),
+        err('q-from', v('from') ? '' : 'Enter the city you are moving from.'),
+        err('q-to', v('to') ? '' : 'Enter the city you are moving to.'),
+        err('q-type', v('type') ? '' : 'Choose what you are moving.'),
+        err('q-fpin', PIN.test(v('fromPin')) ? '' : 'Enter the 6-digit PIN code of the pickup address.'),
+        err('q-ffloor', v('fromFloor') ? '' : 'Choose the floor you are moving from.'),
+        err('q-tpin', PIN.test(v('toPin')) ? '' : 'Enter the 6-digit PIN code of the delivery address.'),
+        err('q-tfloor', v('toFloor') ? '' : 'Choose the floor you are moving to.'),
+      ].every(Boolean);
+      if (!ok) {
+        form.querySelector('[aria-invalid="true"]')?.focus();
+        return;
+      }
+      const lines = [
+        'Hello PackersHub, I need packers and movers.',
+        `Name: ${v('name')}`,
+        `Mobile: ${phone}`,
+        `From: ${v('from')} - PIN ${v('fromPin')}, ${v('fromFloor')}`,
+        `To: ${v('to')} - PIN ${v('toPin')}, ${v('toFloor')}`,
+        `Moving: ${v('type')}`,
+        v('date') ? `Date: ${v('date')}` : '',
+        v('note') ? `Details: ${v('note')}` : '',
+        `Page: ${location.href}`,
+      ].filter(Boolean);
+      const waUrl = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      send.disabled = true;
+      let result = null;
+      let netFail = false;
+      const payload = {
+        name: v('name'), phone, from: v('from'), fromPin: v('fromPin'), fromFloor: v('fromFloor'), to: v('to'), toPin: v('toPin'), toFloor: v('toFloor'), type: v('type'), date: v('date'), note: v('note'),
+        area: form.dataset.area || '', page: location.pathname, website: v('website'),
+        cid: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2),
+      };
+      try {
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 9000);
+        const r = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: ctl.signal,
+        });
+        clearTimeout(t);
+        if (r.ok) result = await r.json();
+      } catch (_) { netFail = true; /* no connection: saved on the phone below, WhatsApp stays available */ }
+      send.disabled = false;
+
+      if (result && result.ok) {
+        showDone(
+          `Request ${result.id} received`,
+          result.whatsapp
+            ? 'We have sent a confirmation to your WhatsApp. A verified mover and the PackersHub team will message you shortly.'
+            : 'The PackersHub team has your request and will call or message you shortly.',
+          waUrl
+        );
+        form.reset();
+      } else if (netFail && window.phQueueLead && (await window.phQueueLead(payload))) {
+        showDone('Saved on your phone', 'There is no internet right now. Your request will be sent automatically when you are back online. To reach us sooner, tap the WhatsApp button.', waUrl);
+        form.reset();
+      } else {
+        showDone('Send your details on WhatsApp', 'Tap the button to open WhatsApp with your details filled in. Nothing is lost if you close this page; you can also call us.', waUrl);
+      }
+    });
+  }
+</script>

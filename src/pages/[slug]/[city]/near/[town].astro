@@ -1,0 +1,185 @@
+---
+// "Near our service locations" page for one town around a city: /{state}/{city}/near/{town}/
+// 15 towns per city (src/data/nearby-towns.json). Each page prices from the city's own rate card and says plainly that a move
+// from the town is confirmed in the written quote after a free survey (no distance, landmark or review is ever made up).
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { cityAlias } from '../../../../data/city-aliases.js';
+import Hero from '../../../../components/Hero.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import QuoteForm from '../../../../components/QuoteForm.astro';
+import FAQ from '../../../../components/FAQ.astro';
+import Updated from '../../../../components/Updated.astro';
+import TrustStrip from '../../../../components/TrustStrip.astro';
+import ToolsBand from '../../../../components/ToolsBand.astro';
+import Services from '../../../../components/Services.astro';
+import LocalFooter from '../../../../components/LocalFooter.astro';
+import LocalAgent from '../../../../components/LocalAgent.astro';
+import Prose from '../../../../components/Prose.astro';
+import { SITE } from '../../../../config/site.js';
+import { states } from '../../../../data/states.js';
+import { allNearPages, nearPath, nearKey } from '../../../../data/nearby.js';
+import { nearContent } from '../../../../lib/content.js';
+import { rateCard } from '../../../../lib/rates.js';
+import { inr } from '../../../../lib/pricing.js';
+import { stateUrl, cityUrl } from '../../../../lib/paths.js';
+import { routes } from '../../../../lib/routes.js';
+import { nearModel, nearTitle, nearDescription } from '../../../../lib/local.js';
+import { nearIndexable } from '../../../../lib/rollout.js';
+import { graph, webpage, breadcrumbs, nearService, faqPage } from '../../../../lib/schema.js';
+
+export function getStaticPaths() {
+  return allNearPages.map(({ city, town, others }) => ({
+    params: { slug: city.state, city: city.slug, town: town.slug },
+    props: { city, town, others },
+  }));
+}
+
+const { city, town, others } = Astro.props;
+const state = states.find((s) => s.slug === city.state);
+const path = nearPath(city, town);
+const card = rateCard(city);
+const m = nearModel({ city, town, card, routes });
+const where = `${town.name}, near ${city.name}`;
+// Hand-written copy (src/copy/near/<city>--<town>.md) wins over the generated title, description, h1, intro and FAQs.
+const entry = nearContent[nearKey(city, town)];
+const fm = entry?.frontmatter ?? {};
+const title = fm.title ?? nearTitle(town, city);
+const baseDescription = fm.description ?? nearDescription(town, city, card);
+const h1 = fm.h1 ?? `Packers and Movers ${town.name} Near ${city.name}`;
+// The supplied PIN code goes right after the town's name, where a search snippet shows it first (kept only if the description stays short).
+const pin = m.pin;
+const withPin = pin && !baseDescription.includes(pin) && baseDescription.includes(town.name) ? baseDescription.replace(town.name, `${town.name} (PIN ${pin})`) : baseDescription;
+const description = withPin.length <= 170 ? withPin : baseDescription;
+// 5 FAQs on every page: the generated price question first, then the town's own questions. The PIN code question goes first unless the hand-written FAQs already ask it.
+const baseFaqs = fm.faq ? [m.faqs[0], ...fm.faq] : m.faqs;
+const faqs = m.pinFaq && !baseFaqs.some((f) => /pin ?code/i.test(f.q)) ? [m.pinFaq, ...baseFaqs] : baseFaqs;
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: city.stateName, path: stateUrl(state) },
+  { name: city.name, path: cityUrl(city) },
+  { name: town.name, path },
+];
+const board = {
+  title: `Packers and Movers ${town.name}`,
+  rows: [
+    { label: `${SITE.address.locality} HQ`, meta: SITE.address.region, origin: true },
+    { label: city.name, href: cityUrl(city), meta: 'City page' },
+    { label: town.name, meta: `Near ${city.name}` },
+  ],
+};
+const schema = graph(
+  webpage({ path, title, description, crumbs: true, modified: fm.updated, mainEntity: `${SITE.url}${path}#service` }),
+  breadcrumbs(crumbs),
+  nearService(city, town, path, pin),
+  faqPage(path, faqs)
+);
+---
+<BaseLayout {title} {description} {path} {schema} noindex={!nearIndexable(city)} modified={fm.updated} geo={{ region: city.stateCode, placename: town.name, lat: city.lat, lng: city.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <Hero {h1} {board} waText={`Hello PackersHub, I need packers and movers in ${where}.`} />
+  <section class="band qa-band" aria-label="Quick answer">
+    <div class="wrap">
+      <p class="qa"><strong>Quick answer:</strong> {m.quickAnswer}</p>
+      {cityAlias[city.slug] && <p class="alias-note">{city.name} is also written {cityAlias[city.slug]}.</p>}
+    </div>
+  </section>
+  <section class="band" aria-labelledby="near-about-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">{town.name} · Near {city.name}</p>
+        <h2 class="sec-title" id="near-about-h">Packers and movers for {town.name}</h2>
+      </div>
+      {entry ? (
+        <Prose {entry} />
+      ) : (
+        <div class="prose">
+          {m.intro.map((t) => <p>{t}</p>)}
+          <p>{m.why}</p>
+        </div>
+      )}
+      <div class="prose">
+        <h3>What is included</h3>
+        <ul>
+          {m.includes.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+  {pin && (
+    <section class="band" aria-labelledby="near-pin-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Local details</p>
+          <h2 class="sec-title" id="near-pin-h">About {town.name}</h2>
+        </div>
+        <p class="lf-pin">The PIN code of {town.name} is <strong>{pin}</strong>. Use it in your pickup address when you book, so the free survey is fixed for the right place.</p>
+        <ul class="lf-facts">
+          <li><strong>Town:</strong> {town.name}</li>
+          <li><strong>Near:</strong> <a href={cityUrl(city)}>{city.name}</a></li>
+          <li><strong>Pincode:</strong> {pin}</li>
+          {m.samePin.length > 0 && (
+            <li><strong>Other towns with PIN {pin}:</strong> {m.samePin.map((t, i) => <>{i > 0 && ', '}<a href={nearPath(city, t)}>{t.name}</a></>)}</li>
+          )}
+        </ul>
+      </div>
+    </section>
+  )}
+  <section class="band band-paper" aria-labelledby="near-price-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Rates</p>
+        <h2 class="sec-title" id="near-price-h">{city.name} rate card for a move from {town.name}</h2>
+        <p class="sec-note">These are the {city.name} rates for moves up to 30 km. Longer moves are priced by distance, GST is extra, and the written quote after the free survey is final.</p>
+      </div>
+      <div class="prose">
+        <table>
+          <caption class="sr">{city.name} moving rates up to 30 km</caption>
+          <thead><tr><th scope="col">Move</th><th scope="col">Basic</th><th scope="col">Fully Packing</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+            {m.priceRows.map(([k, r]) => (
+              <tr><th scope="row">{k}</th><td>{inr(r.basic)}</td><td>{inr(r.full)}</td><td>{inr(r.premium)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p>Use the <a href={`/moving-cost-estimator/?from=${city.slug}`}>cost estimator</a> for a price range, or see the <a href={cityUrl(city)}>{city.name} page</a> for the full rate card. GST is extra.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="near-plan-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Plan the move</p>
+        <h2 class="sec-title" id="near-plan-h">How a move from {town.name} works</h2>
+      </div>
+      <ol class="prose">
+        {m.steps.map(([h, t]) => <li><strong>{h}.</strong> {t}</li>)}
+      </ol>
+      <h3>Tips for moving from {town.name}</h3>
+      <ul class="prose">
+        {m.tips.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band band-paper" aria-labelledby="near-more-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">More near {city.name}</p>
+        <h2 class="sec-title" id="near-more-h">Other towns near {city.name}</h2>
+      </div>
+      <p class="prose">{m.localNote}</p>
+      <ul class="svc-grid">
+        {others.map((t) => <li><a href={nearPath(city, t)}>Packers and movers in {t.name}</a></li>)}
+        <li><a href={cityUrl(city)}>All of {city.name}</a></li>
+      </ul>
+    </div>
+  </section>
+  <ToolsBand {city} />
+  <Services where={where} />
+  <TrustStrip />
+  <LocalAgent {city} {town} />
+  <QuoteForm from={where} heading={`Get a free quote in ${town.name}`} />
+  <FAQ items={faqs} />
+  <LocalFooter {city} {town} />
+  <Updated />
+</BaseLayout>

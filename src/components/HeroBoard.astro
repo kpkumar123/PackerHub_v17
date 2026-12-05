@@ -1,0 +1,18 @@
+---
+// The "service network" / "nearest cities" board shown on the right of the hero. Split out of Hero.astro in v17.56 so the
+// board looks exactly the same with or without a photo above it.
+const { board } = Astro.props;
+---
+{board && (
+  <aside class="board" aria-label={board.title}>
+    <p class="board-title">{board.title}</p>
+    <ol class="stops">
+      {board.rows.map((r, i) => (
+        <li class:list={['stop', { origin: r.origin }]} style={`--i:${i}`}>
+          {r.href ? <a href={r.href}>{r.label}</a> : <span class="nm">{r.label}</span>}
+          <span class="meta">{r.meta}</span>
+        </li>
+      ))}
+    </ol>
+  </aside>
+)}

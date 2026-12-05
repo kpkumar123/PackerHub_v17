@@ -1,0 +1,60 @@
+---
+// /blog/state/<state>/ : every guide for one state, grouped by city.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import BlogCard from '../../../components/BlogCard.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import { SITE } from '../../../config/site.js';
+import { states } from '../../../data/states.js';
+import { cities } from '../../../data/cities.js';
+import { blogByState, postUpdated } from '../../../lib/content.js';
+import { cityUrl, stateUrl } from '../../../lib/paths.js';
+import { graph, webpage, breadcrumbs, itemList } from '../../../lib/schema.js';
+
+export function getStaticPaths() {
+  return states.filter((s) => blogByState(s.slug).length).map((s) => ({ params: { state: s.slug }, props: { state: s } }));
+}
+const { state } = Astro.props;
+const posts = blogByState(state.slug);
+const groups = cities
+  .filter((c) => c.state === state.slug)
+  .map((c) => ({ city: c, posts: posts.filter((p) => p.frontmatter.citySlug === c.slug) }))
+  .filter((g) => g.posts.length)
+  .sort((a, b) => b.posts.length - a.posts.length || a.city.name.localeCompare(b.city.name));
+const path = `/blog/state/${state.slug}/`;
+const title = `${state.name} Moving Guides | ${SITE.name}`;
+const description = `${posts.length} moving guides for ${groups.length} cities in ${state.name}: packers and movers costs, packing tips, checklists and routes.`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: state.name, path }];
+const schema = graph(
+  webpage({ path, title, description, type: 'CollectionPage', crumbs: true, modified: posts.map(postUpdated).sort().at(-1) }),
+  breadcrumbs(crumbs),
+  itemList(`${SITE.url}${path}#posts`, `${state.name} moving guides`, posts.map((p) => ({ name: p.frontmatter.title, path: `/blog/${p.slug}/` })))
+);
+---
+<BaseLayout {title} {description} {path} {schema} geo={{ region: state.code, placename: state.name, lat: state.lat, lng: state.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <section class="band blog-head">
+    <div class="wrap">
+      <p class="eyebrow">Moving guides</p>
+      <h1 class="sec-title">{state.name} moving guides</h1>
+      <p class="qa"><strong>Quick answer:</strong> {posts.length} guides for {groups.length} cities in {state.name}. Each city has its own cost guide, local routes and a plain list of what to check before you book. <a href={stateUrl(state)}>See all {state.name} city pages</a>.</p>
+      <ul class="chips" aria-label={`Cities in ${state.name}`}>
+        {groups.map((g) => <li><a class="chip" href={`#city-${g.city.slug}`}>{g.city.name} <small>{g.posts.length}</small></a></li>)}
+      </ul>
+    </div>
+  </section>
+  {groups.map((g, i) => (
+    <section class:list={['band', { 'band-paper': i % 2 === 0 }]} id={`city-${g.city.slug}`} aria-labelledby={`h-${g.city.slug}`}>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title" id={`h-${g.city.slug}`}>{g.city.name}</h2>
+          <p class="sec-note"><a href={cityUrl(g.city)}>Packers and movers in {g.city.name}</a></p>
+        </div>
+        <ul class="posts">
+          {g.posts.map((p) => <BlogCard post={p} showCity={false} />)}
+        </ul>
+      </div>
+    </section>
+  ))}
+  <QuoteForm />
+</BaseLayout>

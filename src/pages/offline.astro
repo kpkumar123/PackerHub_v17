@@ -1,0 +1,47 @@
+---
+// Shown by the service worker when a page is not available offline. Not indexed, not in the sitemap.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Updated from '../components/Updated.astro';
+import { SITE, telHref, waHref } from '../config/site.js';
+import { graph, webpage } from '../lib/schema.js';
+
+const path = '/offline/';
+const title = 'You are offline | PackersHub';
+const description = 'No internet connection right now. Call or WhatsApp PackersHub, or reconnect and try again. Saved quote requests are sent automatically.';
+const schema = graph(webpage({ path, title, description }));
+---
+<BaseLayout {title} {description} {path} {schema} noindex={true}>
+  <section class="band tool-head">
+    <div class="wrap">
+      <p class="eyebrow">No connection</p>
+      <h1 class="sec-title" style="font-size:clamp(2rem,1.2rem+3vw,3.4rem)">You are offline</h1>
+    </div>
+  </section>
+  <section class="band band-paper">
+    <div class="wrap prose">
+      <p>This page is not saved on your phone yet. Pages you have opened before still work. You can also reach us now:</p>
+      <p data-pending hidden></p>
+      <p class="off-actions">
+        <button class="btn btn-brake" type="button" data-retry>Try again</button>
+        <a class="btn btn-ink" href={telHref()}><Icon name="phone" /> Call {SITE.phoneDisplay}</a>
+        <a class="btn btn-wa" href={waHref('Hello PackersHub, I need packers and movers.')} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+      </p>
+    </div>
+  </section>
+  <Updated />
+</BaseLayout>
+
+<style is:global>
+.off-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+</style>
+
+<script>
+  document.querySelector('[data-retry]').addEventListener('click', () => location.reload());
+  addEventListener('online', () => location.reload());
+  addEventListener('load', async () => {
+    const n = window.phOutboxCount ? await window.phOutboxCount() : 0;
+    const el = document.querySelector('[data-pending]');
+    if (n && el) { el.textContent = `${n} quote request${n > 1 ? 's are' : ' is'} saved on this phone and will be sent as soon as you are back online.`; el.hidden = false; }
+  });
+</script>

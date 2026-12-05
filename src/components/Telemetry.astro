@@ -1,0 +1,25 @@
+---
+// Conversion events for Google Analytics 4 (blueprint module 60). One delegated listener, no per-button code:
+//   phone_call_click      any tel: link
+//   whatsapp_lead_click   any wa.me link
+//   quote_form_submit     fired by QuoteForm.astro through window.phTrack once the enquiry is valid and sent
+// It does nothing unless PUBLIC_GA4_ID is set (SEOHead.astro creates window.dataLayer on page load), so there is no
+// cost and no tracking without a measurement ID. Each event carries the page path and the link label, never personal data.
+---
+<script>
+  const send = (name, params) => {
+    const dl = window.dataLayer;
+    if (!dl) return;
+    // gtag() pushes its "arguments" object; the same shape is pushed here so GA4 reads it as a normal gtag call.
+    (function () { dl.push(arguments); })('event', name, Object.assign({ page_path: location.pathname }, params));
+  };
+  window.phTrack = send;
+  document.addEventListener('click', (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const label = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    if (href.startsWith('tel:')) send('phone_call_click', { link_text: label });
+    else if (href.indexOf('wa.me/') !== -1) send('whatsapp_lead_click', { link_text: label });
+  });
+</script>

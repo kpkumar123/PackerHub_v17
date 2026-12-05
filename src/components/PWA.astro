@@ -1,0 +1,227 @@
+---
+// PWA layer, included once in BaseLayout:
+//  - registers /sw.js (production only)
+//  - install prompt: Chrome/Edge/Android use the native prompt; iPhone Safari gets "Add to Home Screen" steps
+//    (shown from the 2nd page view or after 25 seconds, remembered for 14 days when dismissed, never in the installed app)
+//  - "New version ready" toast, so a deploy reaches visitors without a stale page
+//  - offline bar, and the quote outbox: window.phQueueLead(payload) saves a request on the phone when there is no
+//    internet; it is sent by Background Sync (service worker) or by this page when the connection returns
+import Icon from './Icon.astro';
+---
+<div class="pwa-bar" data-pwa-offline role="status" aria-live="polite" hidden>
+  You are offline. Pages you opened before still work, and quote requests are saved and sent when you are back online.
+</div>
+
+<div class="pwa-toast" data-pwa-toast role="status" aria-live="polite" hidden>
+  <span data-pwa-toast-text></span>
+  <button type="button" class="pwa-link" data-pwa-refresh hidden>Refresh</button>
+  <button type="button" class="pwa-x" data-pwa-toast-close aria-label="Dismiss">×</button>
+</div>
+
+<aside class="pwa-install" data-pwa-install aria-label="Install the PackersHub app" hidden>
+  <div class="pwa-row">
+    <span class="pwa-ico"><Icon name="truck" /></span>
+    <div class="pwa-copy">
+      <p class="pwa-t">Install the PackersHub app</p>
+      <p class="pwa-s">Get quotes, track your move and pay from your home screen. Works offline.</p>
+    </div>
+    <button type="button" class="btn btn-brake pwa-yes" data-pwa-yes>Install</button>
+    <button type="button" class="pwa-x" data-pwa-no aria-label="Not now">×</button>
+  </div>
+  <ol class="pwa-steps" data-pwa-steps hidden>
+    <li>Tap the <b>Share</b> button at the bottom of Safari.</li>
+    <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+    <li>Tap <b>Add</b>. PackersHub opens like an app.</li>
+  </ol>
+</aside>
+
+<style>
+.pwa-bar,.pwa-toast,.pwa-install{position:fixed;z-index:60;left:.75rem;right:.75rem;bottom:calc(var(--fab-h) + env(safe-area-inset-bottom) + .75rem);max-width:28rem;margin-inline:auto;border-radius:var(--r-s);box-shadow:var(--shadow-l);color:#fff;background:var(--midnight);border:1px solid var(--gold-line)}
+.pwa-bar{left:0;right:0;max-width:none;margin:0;bottom:calc(var(--fab-h) + env(safe-area-inset-bottom));border-radius:0;border-width:1px 0 0;box-shadow:none;padding:.55rem 1rem;text-align:center;font:600 .84rem/1.4 var(--font-body);z-index:55}
+.pwa-toast{display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;font:600 .92rem/1.35 var(--font-body);z-index:62}
+.pwa-toast span{flex:1}
+.pwa-install{padding:.8rem .9rem}
+.pwa-row{display:flex;align-items:center;gap:.75rem}
+.pwa-ico{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:12px;background:var(--navy);color:var(--gold-l);flex:none}
+.pwa-ico svg{width:1.5rem;height:1.5rem}
+.pwa-copy{flex:1;min-width:0}
+.pwa-t{margin:0;font:700 .95rem/1.2 var(--font-body)}
+.pwa-s{margin:.15rem 0 0;font-size:.78rem;line-height:1.35;color:rgba(236,246,255,.78)}
+.pwa-yes{min-height:2.5rem;padding:.4rem 1rem;font-size:.88rem;flex:none}
+.pwa-x,.pwa-link{background:none;border:0;color:inherit;cursor:pointer;font:inherit;min-width:2.75rem;min-height:2.75rem}
+.pwa-x{font-size:1.4rem;line-height:1;opacity:.8}
+.pwa-link{font-weight:800;color:var(--gold-l);text-decoration:underline;text-underline-offset:.18em}
+.pwa-steps{margin:.7rem 0 0;padding-left:1.3rem;font-size:.86rem;line-height:1.5}
+@media (max-width:26rem){.pwa-s{display:none}}
+@media (min-width:58rem){
+  .pwa-toast,.pwa-install{left:1.25rem;right:auto;bottom:1.25rem;margin:0}
+  .pwa-bar{bottom:0}
+}
+:global(.site-foot [data-pwa-install-open]){background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+</style>
+
+<script>
+  const KEY = 'ph-pwa';
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
+  const state = read();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ } };
+  state.views = (state.views || 0) + 1;
+  save();
+
+  const $ = (s) => document.querySelector(s);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) document.documentElement.classList.add('is-app');
+  const gtag = (...a) => { try { window.gtag && window.gtag(...a); } catch { /* analytics is optional */ } };
+
+  // ---------- toast ----------
+  const toast = $('[data-pwa-toast]');
+  const toastText = $('[data-pwa-toast-text]');
+  const refreshBtn = $('[data-pwa-refresh]');
+  let toastTimer;
+  const say = (text, withRefresh = false) => {
+    toastText.textContent = text;
+    refreshBtn.hidden = !withRefresh;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    if (!withRefresh) toastTimer = setTimeout(() => { toast.hidden = true; }, 7000);
+  };
+  $('[data-pwa-toast-close]').addEventListener('click', () => { toast.hidden = true; });
+
+  // ---------- offline bar ----------
+  const bar = $('[data-pwa-offline]');
+  const sync = () => { bar.hidden = navigator.onLine; };
+  addEventListener('online', () => { sync(); replay(); });
+  addEventListener('offline', sync);
+  sync();
+
+  // ---------- outbox (quote requests saved while offline) ----------
+  const DB = 'ph-pwa', STORE = 'outbox', TAG = 'ph-lead-outbox';
+  const idb = () => new Promise((resolve, reject) => {
+    const o = indexedDB.open(DB, 1);
+    o.onupgradeneeded = () => o.result.createObjectStore(STORE, { keyPath: 'cid' });
+    o.onsuccess = () => resolve(o.result);
+    o.onerror = () => reject(o.error);
+  });
+  const run = (d, mode, fn) => new Promise((resolve, reject) => {
+    const t = d.transaction(STORE, mode);
+    const r = fn(t.objectStore(STORE));
+    t.oncomplete = () => resolve(r.result);
+    t.onerror = () => reject(t.error);
+  });
+
+  window.phQueueLead = async (payload) => {
+    try {
+      const cid = String(payload.cid || (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2)));
+      const d = await idb();
+      await run(d, 'readwrite', (s) => s.put({ cid, payload: { ...payload, cid }, at: Date.now(), tries: 0 }));
+      d.close();
+      try {
+        const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 1500))]);
+        if (reg && reg.sync) await reg.sync.register(TAG); // browsers with Background Sync send it even if this tab is closed
+      } catch { /* the page replays it when the connection returns */ }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  window.phOutboxCount = async () => {
+    try { const d = await idb(); const n = await run(d, 'readonly', (s) => s.count()); d.close(); return n; } catch { return 0; }
+  };
+
+  let replaying = false;
+  async function replay() {
+    if (replaying || !navigator.onLine) return;
+    replaying = true;
+    try {
+      const d = await idb();
+      const items = (await run(d, 'readonly', (s) => s.getAll())) || [];
+      for (const it of items) {
+        if (Date.now() - it.at > 3 * 86400 * 1000) { await run(d, 'readwrite', (s) => s.delete(it.cid)); continue; }
+        try {
+          const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...it.payload, cid: it.cid }) });
+          if (r.ok || (r.status >= 400 && r.status < 500 && r.status !== 429)) {
+            await run(d, 'readwrite', (s) => s.delete(it.cid));
+            if (r.ok) say('Your saved quote request has been sent. The PackersHub team will contact you shortly.');
+          }
+        } catch { break; /* still offline */ }
+      }
+      d.close();
+    } catch { /* IndexedDB unavailable */ }
+    replaying = false;
+  }
+
+  // ---------- service worker ----------
+  if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    let wantReload = false;
+    let waitingWorker = null;
+    const announce = (w) => { waitingWorker = w; say('A new version of PackersHub is ready.', true); };
+
+    refreshBtn.addEventListener('click', () => {
+      wantReload = true;
+      if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      setTimeout(() => location.reload(), 2500); // safety net if the browser never reports the change
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (wantReload) location.reload(); });
+    navigator.serviceWorker.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'LEAD_SENT' && e.data.ok) say('Your saved quote request has been sent. The PackersHub team will contact you shortly.');
+    });
+
+    addEventListener('load', async () => {
+      try {
+        const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+        if (reg.waiting && navigator.serviceWorker.controller) announce(reg.waiting);
+        reg.addEventListener('updatefound', () => {
+          const w = reg.installing;
+          if (w) w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) announce(w); });
+        });
+        const check = () => reg.update().catch(() => {});
+        setInterval(check, 30 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      } catch { /* the site works without it */ }
+      replay();
+    });
+  } else {
+    addEventListener('load', replay);
+  }
+
+  // ---------- install ----------
+  const banner = $('[data-pwa-install]');
+  const steps = $('[data-pwa-steps]');
+  const yes = $('[data-pwa-yes]');
+  const ua = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const iosSafari = isIOS && /safari/i.test(ua) && !/crios|fxios|edgios|opios|instagram|fban|fbav/i.test(ua);
+  let deferred = null;
+  const installable = () => !standalone && !state.installed && (deferred || iosSafari);
+  const recently = () => state.dismissedAt && Date.now() - state.dismissedAt < 14 * 86400 * 1000;
+  const openers = document.querySelectorAll('[data-pwa-install-open]');
+  const showOpeners = () => openers.forEach((o) => { o.hidden = !installable(); });
+  const offer = () => { if (installable() && !recently()) banner.hidden = false; showOpeners(); };
+  const maybeOffer = () => {
+    if (!installable()) return;
+    if (state.views >= 2) offer();
+    else setTimeout(offer, 25000);
+    showOpeners();
+  };
+
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; maybeOffer(); });
+  if (iosSafari) maybeOffer();
+
+  yes.addEventListener('click', async () => {
+    if (deferred) {
+      deferred.prompt();
+      const choice = await deferred.userChoice.catch(() => null);
+      deferred = null;
+      banner.hidden = true;
+      if (choice && choice.outcome === 'accepted') { state.installed = true; save(); gtag('event', 'pwa_install_accepted'); }
+      else { state.dismissedAt = Date.now(); save(); }
+      showOpeners();
+    } else {
+      steps.hidden = false; // iPhone: show the Add to Home Screen steps
+      yes.hidden = true;
+    }
+  });
+  $('[data-pwa-no]').addEventListener('click', () => { banner.hidden = true; state.dismissedAt = Date.now(); save(); });
+  openers.forEach((o) => o.addEventListener('click', () => { banner.hidden = false; if (!deferred) { steps.hidden = false; yes.hidden = true; } }));
+  addEventListener('appinstalled', () => { state.installed = true; save(); banner.hidden = true; deferred = null; showOpeners(); gtag('event', 'pwa_installed'); });
+</script>

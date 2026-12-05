@@ -1,0 +1,11 @@
+---
+// /blog/page/2/ ... /blog/page/N/ (page 1 is /blog/).
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { blogPageCount } from '../../../lib/content.js';
+
+export function getStaticPaths() {
+  return Array.from({ length: Math.max(0, blogPageCount() - 1) }, (_, i) => ({ params: { page: String(i + 2) }, props: { page: i + 2 } }));
+}
+const { page } = Astro.props;
+---
+<BlogIndex {page} />

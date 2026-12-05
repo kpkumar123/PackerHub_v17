@@ -1,0 +1,17 @@
+---
+// Other areas of the same city, as plain links (internal linking between the area pages).
+import { areaPath } from '../data/areas.js';
+const { city, area, siblings } = Astro.props;
+---
+<section class="band lsl" aria-labelledby="near-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{city.name} · {city.stateName}</p>
+      <h2 class="sec-title" id="near-h">Other areas we serve in {city.name}</h2>
+    </div>
+    <ul class="chips">
+      {siblings.map((a) => <li><a class="chip" href={areaPath(city, a)}>{a.name}</a></li>)}
+      <li><a class="chip" href={`/${city.state}/${city.slug}/`}>All of {city.name}</a></li>
+    </ul>
+  </div>
+</section>

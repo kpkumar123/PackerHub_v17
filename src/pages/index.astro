@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import StateTiles from '../components/StateTiles.astro';
+import Directory from '../components/Directory.astro';
+import TopCities from '../components/TopCities.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import FAQ from '../components/FAQ.astro';
+import Reviews from '../components/Reviews.astro';
+import Prose from '../components/Prose.astro';
+import Answer from '../components/Answer.astro';
+import Plans from '../components/Plans.astro';
+import Steps from '../components/Steps.astro';
+import Updated from '../components/Updated.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ToolsBand from '../components/ToolsBand.astro';
+import { SITE } from '../config/site.js';
+import { states } from '../data/states.js';
+import { cities } from '../data/cities.js';
+import { faq } from '../data/faq.js';
+import { homeContent } from '../lib/content.js';
+import { homeMeta } from '../lib/seo.js';
+import { homeAnswer, homeFaq } from '../lib/answers.js';
+import { stateUrl } from '../lib/paths.js';
+import { graph, webpage, itemList, faqPage } from '../lib/schema.js';
+
+const fm = homeContent?.frontmatter ?? {};
+const meta = homeMeta();
+const title = fm.title ?? meta.title;
+const description = fm.description ?? meta.description;
+const faqs = fm.faq ?? (faq.length ? faq : homeFaq());
+
+const board = {
+  title: 'Service network',
+  rows: [
+    { label: `${SITE.address.locality} HQ`, meta: SITE.address.region, origin: true },
+    ...states.map((s) => ({
+      label: s.name,
+      href: stateUrl(s),
+      meta: `${cities.filter((c) => c.state === s.slug).length} cities`,
+    })),
+  ],
+};
+
+const schema = graph(
+  webpage({ path: '/', title, description, type: 'WebPage', modified: fm.updated }),
+  itemList('https://www.packershub.in/#states', 'States served', states.map((s) => ({ name: s.name, path: stateUrl(s) }))),
+  faqPage('/', faqs)
+);
+---
+<BaseLayout {title} {description} path="/" {schema} modified={fm.updated} geo={{ region: 'IN-AP', placename: SITE.address.locality, lat: SITE.hq.lat, lng: SITE.hq.lng }}>
+  <Hero
+    h1={fm.h1 ?? 'Packers and Movers in South India'}
+    lede={fm.lede ?? SITE.entity}
+    {board}
+    image={fm.image ?? SITE.heroImages.home.src}
+    imageAlt={fm.imageAlt ?? SITE.heroImages.home.alt}
+    imageWidth={fm.image ? undefined : SITE.heroImages.home.width}
+    imageHeight={fm.image ? undefined : SITE.heroImages.home.height}
+  />
+  <Answer text={homeAnswer()} />
+  <Services />
+  <ToolsBand />
+  <StateTiles />
+  <TopCities />
+  <Plans />
+  <Steps />
+  {homeContent && (
+    <section class="band band-paper">
+      <div class="wrap"><Prose entry={homeContent} /></div>
+    </section>
+  )}
+  <Directory />
+  <TrustStrip />
+  <QuoteForm />
+  <FAQ items={faqs} />
+  <Reviews />
+  <Updated date={fm.updated} />
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+// Four entry points to the online tools. On a city or area page the estimator link opens with that city already chosen.
+import Icon from './Icon.astro';
+const { city = null, area = null } = Astro.props;
+const q = city ? `?from=${city.slug}${area ? `&area=${area.slug}` : ''}` : '';
+const where = area ? `${area.name}, ${city.name}` : city ? city.name : null;
+---
+<section class="band band-paper tools-band" aria-labelledby="tools-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Plan online</p>
+      <h2 class="sec-title" id="tools-h">{where ? `Plan your move in ${where}` : 'Plan your move online'}</h2>
+    </div>
+    <ul class="tool-cards">
+      <li>
+        <a href={`/moving-cost-estimator/${q}`}>
+          <Icon name="calc" />
+          <h3>Instant cost estimate</h3>
+          <p>Choose house size, floors and distance. See a price range for all three plans and the truck that fits.</p>
+        </a>
+      </li>
+      <li>
+        <a href={`/moving-cost-estimator/${q}#scanner`}>
+          <Icon name="camera" />
+          <h3>Room and item scanner</h3>
+          <p>Photograph your rooms and let the scanner list the items, or tick them yourself. The list sets the truck size.</p>
+        </a>
+      </li>
+      <li>
+        <a href="/ai-video-survey/">
+          <Icon name="video" />
+          <h3>AI video survey</h3>
+          <p>Walk through your home with your phone. The AI counts the furniture and appliances from the video, and the video stays on your phone.</p>
+        </a>
+      </li>
+      <li>
+        <a href="/track-your-move/">
+          <Icon name="truck" />
+          <h3>Track your move</h3>
+          <p>Enter your booking ID to see each stage and, once loading is done, where your truck is.</p>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

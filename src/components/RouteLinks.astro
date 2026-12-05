@@ -1,0 +1,31 @@
+---
+// A list of route cards (from -> to, distance, transit time, 1 BHK starting price). Used on route pages, the routes hub and city pages.
+// Prices are computed from the origin city's own rate card (see lib/routes.js), GST extra.
+import { routePlans, routeLabel } from '../lib/routes.js';
+import { inr } from '../lib/estimator.js';
+const { list = [], heading = 'More moving routes', eyebrow = 'Routes', id = 'routes-h', paper = true } = Astro.props;
+---
+{list.length > 0 && (
+  <section class:list={['band', { 'band-paper': paper }]} aria-labelledby={id}>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">{eyebrow}</p>
+        <h2 class="sec-title" id={id}>{heading}</h2>
+      </div>
+      <ul class="rt-list">
+        {list.map((r) => {
+          const p = routePlans(r);
+          return (
+            <li>
+              <a href={r.path} title={`Packers and movers ${routeLabel(r)}`}>
+                <strong>{routeLabel(r)}</strong>
+                <span class="rt-meta">{r.distanceKm} km · {r.transitTime}</span>
+                {p && <span class="rt-price">1 BHK from {inr(p.basic)}</span>}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}

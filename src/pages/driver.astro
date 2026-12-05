@@ -1,0 +1,124 @@
+---
+// Driver page: the driver opens it on the truck phone, signs in with the booking ID and the 4-digit PIN the office gave,
+// and shares the live position until the move is delivered. Not indexed, not linked from the site.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Updated from '../components/Updated.astro';
+import { SITE } from '../config/site.js';
+import { graph, webpage } from '../lib/schema.js';
+
+const path = '/driver/';
+const title = 'Driver check-in | PackersHub';
+const description = 'For PackersHub drivers only. Sign in with the booking ID and PIN to share the truck position and mark each stage of the move.';
+const schema = graph(webpage({ path, title, description }));
+---
+<BaseLayout {title} {description} {path} {schema} noindex={true}>
+  <section class="band tool-head">
+    <div class="wrap">
+      <h1 class="sec-title" style="font-size:clamp(2rem,1.2rem+3vw,3.4rem)">Driver check-in</h1>
+      <p class="sec-note">Sign in with the booking ID and 4-digit PIN from the office. Keep this page open while you drive; your position is shared only until you mark the move delivered.</p>
+    </div>
+  </section>
+  <section class="band band-paper">
+    <div class="wrap trk">
+      <form class="form" id="drv-form" novalidate>
+        <div class="fgrid trk-grid">
+          <div class="field"><label for="d-id">Booking ID</label><input id="d-id" name="id" type="text" autocomplete="off" autocapitalize="characters" placeholder="TRK-ABC123" maxlength="10" /></div>
+          <div class="field"><label for="d-pin">PIN</label><input id="d-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" /></div>
+        </div>
+        <p class="err" id="d-err" role="alert"></p>
+        <div class="form-foot"><button class="btn btn-brake" type="submit"><Icon name="target" /> Sign in</button></div>
+      </form>
+
+      <div class="drv" id="drv" hidden>
+        <p class="trk-id" id="drv-title"></p>
+        <p class="trk-note" id="drv-state" role="status" aria-live="polite"></p>
+        <div class="drv-btns">
+          <button class="btn btn-ink" type="button" data-stage="loaded">Goods loaded</button>
+          <button class="btn btn-ink" type="button" data-stage="in_transit">On the road</button>
+          <button class="btn btn-brake" type="button" data-stage="delivered">Delivered</button>
+        </div>
+        <button class="btn btn-route drv-stop" type="button" id="drv-stop">Pause sharing</button>
+      </div>
+    </div>
+  </section>
+  <Updated />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('drv-form');
+  const err = document.getElementById('d-err');
+  const panel = document.getElementById('drv');
+  const state = document.getElementById('drv-state');
+  let id = '';
+  let pin = '';
+  let watch = null;
+  let lastSent = 0;
+  let lock = null;
+  let status = '';
+
+  const post = async (path, body) => {
+    const r = await fetch(`/api/track/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, pin, ...body }) });
+    return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
+  };
+
+  const say = (t) => { state.textContent = t; };
+
+  function stopSharing(msg) {
+    if (watch != null) navigator.geolocation.clearWatch(watch);
+    watch = null;
+    if (lock) { lock.release().catch(() => {}); lock = null; }
+    if (msg) say(msg);
+    document.getElementById('drv-stop').textContent = 'Start sharing';
+  }
+
+  async function startSharing() {
+    if (!('geolocation' in navigator)) { say('This phone cannot share its location.'); return; }
+    try { if ('wakeLock' in navigator) lock = await navigator.wakeLock.request('screen'); } catch (_) { /* optional */ }
+    document.getElementById('drv-stop').textContent = 'Pause sharing';
+    say('Asking for location permission...');
+    watch = navigator.geolocation.watchPosition(
+      async (pos) => {
+        if (Date.now() - lastSent < 15000) return;
+        lastSent = Date.now();
+        const r = await post('ping', { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy });
+        if (r.ok) say(`Sharing your position. Last sent ${new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}.`);
+        else if (r.status === 409) say('Tap "Goods loaded" first. Position is shared only after loading.');
+        else say('Could not send the position. Check your internet.');
+      },
+      () => say('Location is blocked. Allow location for this page in the browser settings.'),
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 }
+    );
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    id = form.elements.id.value.trim().toUpperCase();
+    pin = form.elements.pin.value.replace(/\D/g, '');
+    if (!/^TRK-[A-Z0-9]{6}$/.test(id) || pin.length !== 4) { err.textContent = 'Enter the booking ID and the 4-digit PIN.'; return; }
+    const r = await post('me', {});
+    if (r.status === 403) { err.textContent = 'Wrong PIN or booking ID.'; return; }
+    if (r.status === 429) { err.textContent = 'Too many wrong tries. Wait 15 minutes.'; return; }
+    if (r.status === 503) { err.textContent = 'Tracking is not switched on. Tell the office.'; return; }
+    if (!r.ok) { err.textContent = 'Booking not found.'; return; }
+    err.textContent = '';
+    form.hidden = true;
+    panel.hidden = false;
+    document.getElementById('drv-title').textContent = `Booking ${id}`;
+    status = r.data.status || '';
+    say(status ? `Current stage: ${status.replace('_', ' ')}.` : 'Signed in.');
+    if (status === 'loaded' || status === 'in_transit') startSharing();
+  });
+
+  panel.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-stage]');
+    if (!b) return;
+    const r = await post('stage', { status: b.dataset.stage });
+    if (!r.ok) { say(r.status === 409 ? 'That stage is already past.' : 'Could not update. Check your internet.'); return; }
+    status = r.data.status;
+    if (status === 'delivered') { stopSharing('Delivered. Sharing has stopped. Thank you.'); document.getElementById('drv-stop').hidden = true; return; }
+    say(`Stage set: ${status.replace('_', ' ')}.`);
+    if (watch == null) startSharing();
+  });
+  document.getElementById('drv-stop').addEventListener('click', () => { if (watch != null) stopSharing('Sharing paused.'); else startSharing(); });
+</script>

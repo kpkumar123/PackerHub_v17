@@ -1,0 +1,171 @@
+---
+// The three floating buttons — AI chat, WhatsApp, Call now — plus the chat panel.
+import Icon from './Icon.astro';
+import { SITE, telHref, waHref } from '../config/site.js';
+import { chatbot } from '../data/chatbot.js';
+
+const cfg = {
+  greeting: chatbot.greeting,
+  fallback: chatbot.fallback,
+  intents: chatbot.intents,
+  wa: SITE.whatsapp,
+  // /api/chat answers with the AI when ANTHROPIC_API_KEY is set; otherwise it returns 503 and the built-in rules below answer.
+  endpoint: import.meta.env.PUBLIC_CHAT_ENDPOINT || '/api/chat',
+};
+---
+<div class="fab" role="group" aria-label="Contact PackersHub">
+  <button type="button" class="fab-chat" data-chat-open aria-expanded="false" aria-controls="chat-panel">
+    <Icon name="chat" /> AI chat
+  </button>
+  <a class="fab-wa" href={waHref('Hello PackersHub, I need packers and movers.')} target="_blank" rel="noopener">
+    <Icon name="whatsapp" /> WhatsApp
+  </a>
+  <a class="fab-call" href={telHref()}>
+    <Icon name="phone" /> Call now
+  </a>
+</div>
+
+<section class="chat" id="chat-panel" role="dialog" aria-label={chatbot.title} hidden data-cfg={JSON.stringify(cfg)}>
+  <div class="chat-head on-dark">
+    <h2>{chatbot.title}</h2>
+    <button type="button" class="chat-x" data-chat-close aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-log" role="log" aria-live="polite" data-chat-log></div>
+  <div class="chat-chips" data-chat-chips>
+    {chatbot.chips.map((c) => <button type="button">{c}</button>)}
+  </div>
+  <form class="chat-form" data-chat-form>
+    <label class="sr" for="chat-input">Your message</label>
+    <input id="chat-input" type="text" autocomplete="off" placeholder="Type your message" />
+    <button type="submit">Send</button>
+  </form>
+  <a class="btn btn-wa chat-hand" data-chat-hand href={waHref('Hello PackersHub, I need packers and movers.')} target="_blank" rel="noopener">
+    {chatbot.handoffLabel}
+  </a>
+</section>
+
+<script>
+  const panel = document.getElementById('chat-panel');
+  const opener = document.querySelector('[data-chat-open]');
+  if (panel && opener) {
+    const cfg = JSON.parse(panel.dataset.cfg);
+    const log = panel.querySelector('[data-chat-log]');
+    const form = panel.querySelector('[data-chat-form]');
+    const input = panel.querySelector('#chat-input');
+    const hand = panel.querySelector('[data-chat-hand]');
+    const chips = panel.querySelector('[data-chat-chips]');
+    const history = [];
+    let lastUser = '';
+    // City, area and near-town pages carry a [data-local-agent] card: its slugs go to /api/chat, its facts answer when the AI is off.
+    const local = document.querySelector('[data-local-agent]');
+    let lctx = null, lfacts = null;
+    try { if (local) { lctx = JSON.parse(local.dataset.ctx); lfacts = JSON.parse(local.dataset.facts); } } catch (_) { /* generic chat */ }
+    if (lfacts) {
+      cfg.greeting = lfacts.greeting;
+      chips.innerHTML = '';
+      lfacts.chips.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; chips.appendChild(b); });
+    }
+
+    const add = (text, who) => {
+      const d = document.createElement('div');
+      d.className = 'msg' + (who === 'me' ? ' me' : '');
+      d.textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      history.push({ who, text });
+      return d;
+    };
+
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const hits = (text, k) =>
+      /^[a-z0-9 ]+$/i.test(k) ? new RegExp('\\b' + esc(k) + '\\b', 'i').test(text) : text.toLowerCase().includes(k.toLowerCase());
+    const match = (text) =>
+      (lfacts && lfacts.intents.find((i) => i.keywords.some((k) => hits(text, k)))) || cfg.intents.find((i) => i.keywords.some((k) => hits(text, k)));
+
+    const setHandoff = () => {
+      const msg = lastUser ? 'Hello PackersHub. ' + lastUser : 'Hello PackersHub, I need packers and movers.';
+      hand.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg);
+    };
+
+    const links = {
+      quote: ['#quote', 'Open the enquiry form'],
+      estimate: ['/moving-cost-estimator/', 'Open the cost estimator'],
+      track: ['/track-your-move/', 'Track your move'],
+      trust: ['/trust/', 'How we verify movers'],
+    };
+    const actionLink = (kind) => {
+      const [href, label] = links[kind];
+      const a = document.createElement('a');
+      a.className = 'btn btn-ink';
+      a.href = href;
+      a.textContent = label;
+      a.addEventListener('click', close);
+      const d = document.createElement('div');
+      d.className = 'msg';
+      d.appendChild(a);
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    };
+
+    const reply = async (text) => {
+      const past = history.slice(-10);
+      const wait = add('…', 'bot');
+      let answer = '';
+      let action = '';
+      if (cfg.endpoint) {
+        try {
+          const ctl = new AbortController();
+          const t = setTimeout(() => ctl.abort(), 8000);
+          const r = await fetch(cfg.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: text, history: past, ...(lctx ? { ctx: lctx } : {}) }),
+            signal: ctl.signal,
+          });
+          clearTimeout(t);
+          answer = (await r.json()).reply || '';
+        } catch (_) { /* fall back to the rules below */ }
+      }
+      if (!answer) {
+        const i = match(text);
+        answer = i ? i.reply : cfg.fallback;
+        action = i && i.action ? i.action : '';
+      }
+      history.pop();
+      wait.textContent = answer;
+      history.push({ who: 'bot', text: answer });
+      if (links[action]) actionLink(action);
+    };
+
+    const send = (text) => {
+      if (!text) return;
+      add(text, 'me');
+      lastUser = text;
+      setHandoff();
+      reply(text);
+    };
+
+    function open() {
+      panel.hidden = false;
+      opener.setAttribute('aria-expanded', 'true');
+      if (!log.children.length) add(cfg.greeting, 'bot');
+      input.focus();
+    }
+    function close() {
+      panel.hidden = true;
+      opener.setAttribute('aria-expanded', 'false');
+    }
+
+    opener.addEventListener('click', () => (panel.hidden ? open() : close()));
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('[data-agent-ask]');
+      if (!b) return;
+      if (panel.hidden) open();
+      send(b.dataset.agentAsk);
+    });
+    panel.querySelector('[data-chat-close]').addEventListener('click', () => { close(); opener.focus(); });
+    panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); opener.focus(); } });
+    form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value.trim(); input.value = ''; send(v); });
+    chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) send(b.textContent); });
+  }
+</script>

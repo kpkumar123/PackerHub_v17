@@ -1,0 +1,33 @@
+{
+  // One Cloudflare Worker = the static site (Workers Static Assets) + the /api/* Worker.
+  // Deploy with:  npm run deploy   (the KV namespace is created automatically on the first deploy, see docs/WORKERS-SETUP.md)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "packershub",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-11-23",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only /api/* wakes the Worker. Every page, _headers and _redirects are served from the CDN without running code.
+    "run_worker_first": ["/api/*"],
+    // Serve dist/404.html (Astro's 404 page) for unknown URLs.
+    "not_found_handling": "404-page"
+  },
+
+  "placement": { "mode": "smart" },
+
+  // Leads, tracking, payments and rate limits live in this KV namespace (binding name PH_KV, used by src/server/*).
+  // No "id" on purpose: current Wrangler creates the namespace on the first deploy and remembers it, so there is nothing to paste.
+  "kv_namespaces": [
+    { "binding": "PH_KV" }
+  ],
+
+  // Hourly housekeeping hook: scheduled() in src/worker.ts.
+  "triggers": { "crons": ["0 * * * *"] },
+
+  // Secrets (RAZORPAY_*, WHATSAPP_*, ANTHROPIC_API_KEY, STAFF_TOKEN, TWILIO_AUTH_TOKEN, TEAM_PHONE ...) never go here: `npx wrangler secret put NAME`
+  // or Workers > Settings > Variables and Secrets. Full list in .env.example.
+  "observability": { "enabled": true }
+}

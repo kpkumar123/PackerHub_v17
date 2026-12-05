@@ -1,0 +1,61 @@
+---
+// /packers-and-movers-routes/ : every city-to-city route page, grouped by the state the move starts in.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Answer from './Answer.astro';
+import RouteLinks from './RouteLinks.astro';
+import QuoteForm from './QuoteForm.astro';
+import FAQ from './FAQ.astro';
+import Updated from './Updated.astro';
+import { SITE } from '../config/site.js';
+import { states } from '../data/states.js';
+import { cities } from '../data/cities.js';
+import { routes, routePlans, routesHubPath, routeLabel } from '../lib/routes.js';
+import { inr } from '../lib/estimator.js';
+import { graph, webpage, breadcrumbs, itemList, faqPage } from '../lib/schema.js';
+
+const path = routesHubPath;
+const title = 'City to City Packers and Movers Routes | PackersHub';
+const description = `${routes.length} intercity moving routes across Andhra Pradesh, Telangana, Tamil Nadu, Karnataka and Kerala, with distance, delivery time and starting prices.`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Moving routes', path }];
+const byKm = [...routes].sort((a, b) => a.distanceKm - b.distanceKm);
+const shortest = byKm[0];
+const longest = byKm[byKm.length - 1];
+const prices = routes.map((r) => routePlans(r)?.basic).filter(Boolean).sort((a, b) => a - b);
+const answer = `PackersHub runs ${routes.length} city-to-city moving routes across South India, from ${routeLabel(shortest)} (${shortest.distanceKm} km) to ${routeLabel(longest)} (${longest.distanceKm} km). A 1 BHK on the Basic plan starts between ${inr(prices[0])} and ${inr(prices[prices.length - 1])} depending on the route, GST extra, and a written quote follows a free survey.`;
+const faqs = [
+  {
+    q: 'How are the route prices calculated?',
+    a: `Each route page prices the move from the starting city's published rate table at the route distance, the same rate card the free cost estimator uses. GST is extra, and the written quote after a video survey fixes the final figure.`,
+  },
+  {
+    q: 'How long do these moves take?',
+    a: `${routeLabel(shortest)} (${shortest.distanceKm} km) is ${/same day/i.test(shortest.transitTime) ? 'usually delivered the same day' : `usually delivered in ${shortest.transitTime}`}, while ${routeLabel(longest)} (${longest.distanceKm} km) takes ${longest.transitTime}. Each route page lists its own transit time.`,
+  },
+  {
+    q: 'Can I book a route that is not listed here?',
+    a: `Yes. ${SITE.name} covers ${cities.length} cities in five states, and the cost estimator prices a move between any two of them. Call or WhatsApp ${SITE.phoneDisplay} for a free quote.`,
+  },
+];
+const groups = states
+  .map((s) => ({ s, list: routes.filter((r) => r.from.state === s.slug) }))
+  .filter((g) => g.list.length);
+const schema = graph(
+  webpage({ path, title, description, crumbs: true, modified: SITE.contentUpdated, type: 'CollectionPage' }),
+  breadcrumbs(crumbs),
+  itemList(`${SITE.url}${path}#routes`, 'City to city moving routes', routes.map((r) => ({ name: routeLabel(r), path: r.path }))),
+  faqPage(path, faqs)
+);
+---
+<BaseLayout {title} {description} {path} {schema} modified={SITE.contentUpdated}>
+  <Breadcrumbs items={crumbs} />
+  <Hero h1="City to City Packers and Movers Routes" lede={`${routes.length} routes across five South Indian states. Pick your route for the distance, delivery time and starting prices.`} waText="Hello PackersHub, I need packers and movers between two cities." />
+  <Answer text={answer} />
+  {groups.map((g, i) => (
+    <RouteLinks list={g.list} heading={`Routes starting in ${g.s.name}`} eyebrow={`${g.list.length} routes`} id={`rt-${g.s.slug}-h`} paper={i % 2 === 0} />
+  ))}
+  <QuoteForm heading="Get a free quote for your route" />
+  <FAQ items={faqs} />
+  <Updated date={SITE.contentUpdated} />
+</BaseLayout>

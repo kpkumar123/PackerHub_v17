@@ -1,0 +1,26 @@
+---
+// "Moving guides" block for a city page (city) or a state page (state): links to the blog posts written for that place.
+import BlogCard from './BlogCard.astro';
+import { blogByCity, blogByState } from '../lib/content.js';
+const { city, state, limit = 12 } = Astro.props;
+const all = city ? blogByCity(city.slug) : blogByState(state.slug);
+const posts = all.slice(0, limit);
+const place = city ? city.name : state.name;
+---
+{posts.length > 0 && (
+  <section class="band band-paper" aria-labelledby="cityblog-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Moving guides</p>
+        <h2 class="sec-title" id="cityblog-h">Moving guides for {place}</h2>
+        <p class="sec-note">{all.length} written {all.length === 1 ? 'guide' : 'guides'} on costs, packing, checklists and routes in {place}.</p>
+      </div>
+      <ul class="posts">
+        {posts.map((p) => <BlogCard post={p} showCity={!city} level={3} />)}
+      </ul>
+      {state && !city && (
+        <p class="more"><a class="btn btn-ink" href={`/blog/state/${state.slug}/`}>All {all.length} {state.name} guides</a></p>
+      )}
+    </div>
+  </section>
+)}

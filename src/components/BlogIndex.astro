@@ -1,0 +1,57 @@
+---
+// Paginated blog listing (page 1 is /blog/, later pages are /blog/page/N/).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import BlogCard from './BlogCard.astro';
+import QuoteForm from './QuoteForm.astro';
+import { SITE } from '../config/site.js';
+import { states } from '../data/states.js';
+import { blogPosts, blogPage, blogPageCount, blogByState } from '../lib/content.js';
+import { graph, webpage, breadcrumbs, itemList } from '../lib/schema.js';
+
+const { page = 1 } = Astro.props;
+const total = blogPageCount();
+const all = blogPosts();
+const posts = blogPage(page);
+const path = page === 1 ? '/blog/' : `/blog/page/${page}/`;
+const title = page === 1 ? `Moving Guides and Tips | ${SITE.name}` : `Moving Guides and Tips, Page ${page} | ${SITE.name}`;
+const description = page === 1
+  ? `${all.length} moving guides for 100 cities in Andhra Pradesh, Telangana, Tamil Nadu, Karnataka and Kerala: costs, packing, checklists and routes.`
+  : `Page ${page} of ${total} of ${SITE.name} moving guides: city-wise costs, packing advice, checklists and intercity routes across South India.`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }, ...(page > 1 ? [{ name: `Page ${page}`, path }] : [])];
+const schema = graph(
+  webpage({ path, title, description, type: 'CollectionPage', crumbs: true }),
+  breadcrumbs(crumbs),
+  itemList(`${SITE.url}${path}#posts`, 'Moving guides', posts.map((p) => ({ name: p.frontmatter.title, path: `/blog/${p.slug}/` })))
+);
+const pages = Array.from({ length: total }, (_, i) => i + 1);
+const href = (n) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
+---
+<BaseLayout {title} {description} {path} {schema}>
+  <Breadcrumbs items={crumbs} />
+  <section class="band blog-head">
+    <div class="wrap">
+      <p class="eyebrow">Moving guides</p>
+      <h1 class="sec-title">{page === 1 ? 'Moving guides and tips for South India' : `Moving guides and tips, page ${page}`}</h1>
+      <p class="qa"><strong>Quick answer:</strong> {all.length} written guides cover packers and movers costs, packing, checklists, office moves and intercity routes for 100 cities in five states. Pick your state to see every guide for it.</p>
+      <ul class="chips" aria-label="Browse by state">
+        {states.map((s) => <li><a class="chip" href={`/blog/state/${s.slug}/`}>{s.name} <small>{blogByState(s.slug).length}</small></a></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="band band-paper" aria-label="Guides">
+    <div class="wrap">
+      <ul class="posts">
+        {posts.map((p) => <BlogCard post={p} level={2} />)}
+      </ul>
+      {total > 1 && (
+        <nav class="pager" aria-label="Blog pages">
+          {page > 1 && <a class="pg" rel="prev" href={href(page - 1)}>Newer</a>}
+          {pages.map((n) => n === page ? <span class="pg on" aria-current="page">{n}</span> : <a class="pg" href={href(n)}>{n}</a>)}
+          {page < total && <a class="pg" rel="next" href={href(page + 1)}>Older</a>}
+        </nav>
+      )}
+    </div>
+  </section>
+  <QuoteForm />
+</BaseLayout>

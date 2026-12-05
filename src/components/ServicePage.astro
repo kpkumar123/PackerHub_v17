@@ -1,0 +1,157 @@
+---
+// One service page (/{slug}/): data from src/data/service-pages.js. Same section-band layout as the city and route pages.
+// Nothing here is invented: highlights, steps and FAQs are the written copy in service-pages.js, prices are never shown
+// (the page links to each city's own price table), and the schema has no offers, ratings or review counts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Answer from './Answer.astro';
+import Plans from './Plans.astro';
+import TrustStrip from './TrustStrip.astro';
+import QuoteForm from './QuoteForm.astro';
+import FAQ from './FAQ.astro';
+import Reviews from './Reviews.astro';
+import Updated from './Updated.astro';
+import Icon from './Icon.astro';
+import { SITE, telHref, waHref } from '../config/site.js';
+import { states } from '../data/states.js';
+import { stateUrl } from '../lib/paths.js';
+import { servicePages, servicePath } from '../data/service-pages.js';
+import { graph, webpage, breadcrumbs, faqPage } from '../lib/schema.js';
+
+const { service } = Astro.props;
+const path = servicePath(service);
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Services', path: '/services/' },
+  { name: service.shortName, path },
+];
+const related = service.related.map((slug) => servicePages.find((s) => s.slug === slug)).filter(Boolean);
+const waText = `Hello PackersHub, I need ${service.shortName.toLowerCase()} service. Please call me.`;
+
+// Service node: no offers, no price, no rating. Prices live on the city pages and in the written quote.
+const serviceNode = {
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: service.name,
+  serviceType: service.shortName,
+  description: service.definition,
+  url,
+  provider: { '@id': `${SITE.url}/#business` },
+  areaServed: states.map((s) => ({ '@type': 'State', name: s.name, containedInPlace: { '@type': 'Country', name: 'India' } })),
+  availableChannel: {
+    '@type': 'ServiceChannel',
+    servicePhone: { '@type': 'ContactPoint', telephone: SITE.phone, contactType: 'customer service' },
+    serviceUrl: url,
+  },
+};
+const schema = graph(
+  webpage({ path, title: service.metaTitle, description: service.metaDescription, crumbs: true, modified: service.updated, mainEntity: `${url}#service` }),
+  breadcrumbs(crumbs),
+  serviceNode,
+  faqPage(path, service.faqs)
+);
+const board = {
+  title: service.shortName,
+  rows: [
+    { label: 'Free survey first', meta: 'then a written quote', origin: true },
+    { label: 'GST', meta: 'extra, shown separately' },
+    { label: 'Coverage', meta: '100 cities, 5 states' },
+    { label: 'Call or WhatsApp', meta: SITE.phoneDisplay },
+  ],
+};
+---
+<BaseLayout title={service.metaTitle} description={service.metaDescription} {path} {schema} modified={service.updated}>
+  <Breadcrumbs items={crumbs} />
+  <Hero h1={service.h1} lede={service.lede} {board} {waText} />
+  <Answer text={service.definition} />
+
+  <section class="band" aria-labelledby="svc-inc-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What you get</p>
+        <h2 class="sec-title" id="svc-inc-h">What {service.shortName.toLowerCase()} includes</h2>
+      </div>
+      <ul class="checks">
+        {service.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+      <div class="rt-ctas">
+        <a class="btn btn-brake" href={telHref()}><Icon name="phone" /> Call {SITE.phoneDisplay}</a>
+        <a class="btn btn-wa" href={waHref(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="svc-steps-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Process</p>
+        <h2 class="sec-title" id="svc-steps-h">How {service.shortName.toLowerCase()} works, step by step</h2>
+      </div>
+      <ol class="steps">
+        {service.process.map((s) => <li><h3>{s.title}</h3><p>{s.desc}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {service.plans && <Plans heading="Packing plans for this service" />}
+
+  <section class="band" aria-labelledby="svc-inputs-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">For an accurate quote</p>
+        <h2 class="sec-title" id="svc-inputs-h">What to tell us when you ask for a quote</h2>
+        <p class="sec-note">The more of this you share, the closer the first quote is to the written one. The free survey fixes the final amount. GST is extra.</p>
+      </div>
+      <ul class="checks">
+        {service.quoteInputs.map((q) => <li>{q}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="svc-where-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Where</p>
+        <h2 class="sec-title" id="svc-where-h">Where we offer {service.shortName.toLowerCase()}</h2>
+        <p class="sec-note">PackersHub covers 100 cities in five South Indian states. Starting prices for each city are on its own page.</p>
+      </div>
+      <ul class="chips">
+        {states.map((s) => <li><a class="chip" href={stateUrl(s)}>Packers and movers in {s.name}</a></li>)}
+        <li><a class="chip" href="/moving-cost-estimator/">Moving cost estimator</a></li>
+        <li><a class="chip" href="/transit-insurance-and-claims/">Transit insurance and claims</a></li>
+        <li><a class="chip" href="/track-your-move/">Track your move</a></li>
+      </ul>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="band" aria-labelledby="svc-rel-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Related services</p>
+          <h2 class="sec-title" id="svc-rel-h">Other PackersHub services</h2>
+        </div>
+        <ul class="tool-cards">
+          {related.map((r) => (
+            <li>
+              <a href={servicePath(r)}>
+                <Icon name={r.icon} />
+                <h3>{r.shortName}</h3>
+                <p>{r.lede}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="sec-note" style="margin-top:1rem"><a href="/services/">See all PackersHub services</a></p>
+      </div>
+    </section>
+  )}
+
+  <TrustStrip />
+  <QuoteForm heading={`Get a free quote for ${service.shortName.toLowerCase()}`} />
+  <FAQ items={service.faqs} />
+  <Reviews />
+  <Updated date={service.updated} />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+// Answer-first block: one self-contained paragraph right under the hero. Also the speakable target (.qa).
+const { text, label = 'Quick answer' } = Astro.props;
+---
+{text && (
+  <section class="band qa-band" aria-label={label}>
+    <div class="wrap">
+      <p class="qa"><strong>{label}:</strong> {text}</p>
+    </div>
+  </section>
+)}

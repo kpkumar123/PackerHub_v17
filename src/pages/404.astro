@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { states } from '../data/states.js';
+import { stateUrl } from '../lib/paths.js';
+---
+<BaseLayout title="Page not found | PackersHub" description="This page does not exist. Go to the PackersHub home page or pick a state." path="/404/" noindex>
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1 class="sec-title" style="font-size:clamp(2.2rem,1.2rem+3.4vw,4rem)">Page not found</h1>
+      <p>The page you opened does not exist or has moved. Start from the home page or choose a state.</p>
+      <ul class="chips">
+        <li><a class="chip" href="/">Home</a></li>
+        {states.map((s) => <li><a class="chip" href={stateUrl(s)}>{s.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

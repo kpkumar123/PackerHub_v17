@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>PackersHub Admin</title>
+<style>
+:root{--ink:#2a2a2a;--paper:#f2f2f2;--line:#c0c0c0;--acc:#f5a524;--red:#e10600;--ok:#1e7a3c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:.7rem 1rem;display:flex;gap:1rem;align-items:center;border-bottom:4px solid var(--acc)}
+header b{font-size:1.1rem}header span{flex:1;opacity:.7}
+button,.btn{font:600 14px system-ui;padding:.5rem .9rem;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;border-radius:4px}
+button.p{background:var(--ink);color:#fff}button.d{border-color:var(--red);color:var(--red)}button:disabled{opacity:.5}
+input,textarea,select{width:100%;font:inherit;padding:.45rem .6rem;border:2px solid var(--line);border-radius:4px;background:#fff}
+label{display:block;font-weight:700;font-size:13px;margin:.6rem 0 .2rem}
+#login{max-width:22rem;margin:12vh auto;background:#fff;padding:1.5rem;border:2px solid var(--ink)}
+#app{display:none;grid-template-columns:16rem 1fr;min-height:calc(100vh - 3.4rem)}
+nav{background:#fff;border-right:2px solid var(--line);padding:.8rem;overflow:auto;max-height:calc(100vh - 3.4rem)}
+nav h3{margin:1rem 0 .3rem;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#666}
+nav a{display:block;padding:.3rem .5rem;border-radius:4px;cursor:pointer;color:var(--ink);text-decoration:none;word-break:break-all}
+nav a:hover,nav a.on{background:var(--acc)}
+main{padding:1rem;max-width:60rem}
+#ed{min-height:55vh;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.bar{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0;align-items:center}
+.c{font-weight:400;color:#666}.bad{color:var(--red)}#msg{padding:.5rem .8rem;margin:.5rem 0;display:none;border-left:5px solid var(--ok);background:#fff}#msg.e{border-color:var(--red)}
+@media(max-width:760px){#app{grid-template-columns:1fr}nav{max-height:14rem;border-right:0;border-bottom:2px solid var(--line)}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>PackersHub Admin</b><span id="who"></span><button id="out" hidden>Log out</button></header>
+<form id="login"><h2 style="margin-top:0">Admin login</h2><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><div class="bar"><button class="p" type="submit">Log in</button></div><div id="lm" class="bad"></div></form>
+<div id="app"><nav id="nav"></nav><main><div id="msg" role="status"></div><div id="pane"><h2>Welcome</h2><p>Pick a page, blog post or data file on the left. Every Save is committed to GitHub and the live site rebuilds in about 1 to 2 minutes.</p></div></main></div>
+<script src="/admin/admin.js"></script></body></html>

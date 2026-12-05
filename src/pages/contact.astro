@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import Updated from '../components/Updated.astro';
+import { SITE, telHref, waHref, mapHref, mapEmbed } from '../config/site.js';
+import { graph, webpage, breadcrumbs } from '../lib/schema.js';
+import { clip } from '../lib/seo.js';
+
+const path = '/contact/';
+const title = `Contact ${SITE.name} | ${SITE.address.locality}`;
+const description = clip(`Call or WhatsApp ${SITE.phoneDisplay}. Office: ${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}.`, 158);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path }];
+const a = SITE.address;
+const schema = graph(webpage({ path, title, description, type: 'ContactPage', crumbs: true }), breadcrumbs(crumbs));
+---
+<BaseLayout {title} {description} {path} {schema} geo={{ region: 'IN-AP', placename: a.locality, lat: SITE.hq.lat, lng: SITE.hq.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 class="sec-title" style="font-size:clamp(2.2rem,1.2rem+3.4vw,4rem)">Contact {SITE.name}</h1>
+      <div class="ccards">
+        <div class="ccard"><Icon name="phone" /><div><h2>Phone</h2><p><a href={telHref()}>{SITE.phoneDisplay}</a></p></div></div>
+        <div class="ccard"><Icon name="whatsapp" /><div><h2>WhatsApp</h2><p><a href={waHref()} target="_blank" rel="noopener">{SITE.phoneDisplay}</a></p></div></div>
+        <div class="ccard"><Icon name="mail" /><div><h2>Email</h2><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div></div>
+        <div class="ccard"><Icon name="pin" /><div><h2>Office</h2><address><p><strong>{SITE.name}</strong><br />{a.street}, {a.locality}, {a.region} {a.postalCode}, India</p></address></div></div>
+        <div class="ccard"><Icon name="route" /><div><h2>Hours</h2><p>Every day, all day. Call or WhatsApp any time.</p></div></div>
+      </div>
+      <h2 class="sec-title map-h">Find the {SITE.name} office in {a.locality}</h2>
+      <p class="sec-note">{SITE.name} serves {a.locality} from {a.street}. <a href={mapHref()} target="_blank" rel="noopener">Get directions on Google Maps</a>.</p>
+      <div class="map">
+        <iframe title={`Map of the ${SITE.name} office, ${a.street}, ${a.locality}`} src={mapEmbed()} width="600" height="400" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <QuoteForm />
+  <Updated />
+</BaseLayout>

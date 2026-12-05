@@ -1,0 +1,26 @@
+---
+import { reviews } from '../data/reviews.js';
+const { heading = 'Customer reviews' } = Astro.props;
+const shown = reviews.slice(0, 6);
+---
+{reviews.length >= 5 && (
+  <section class="band band-paper" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Reviews</p>
+        <h2 class="sec-title" id="rev-h">{heading}</h2>
+      </div>
+      <ul class="reviews">
+        {shown.map((r) => (
+          <li>
+            <blockquote class="review">
+              <span class="stars" role="img" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}</span>
+              <p>{r.text}</p>
+              <footer>{r.name}{r.city ? `, ${r.city}` : ''}</footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

@@ -1,0 +1,23 @@
+---
+const { heading = 'Which packing plan should I choose?' } = Astro.props;
+---
+<section class="band" aria-labelledby="plans-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Plans</p>
+      <h2 class="sec-title" id="plans-h">{heading}</h2>
+      <p class="sec-note">Three packing plans are priced on every city page. Exact inclusions and rupee prices are listed for your city.</p>
+    </div>
+    <div class="prose">
+      <table>
+        <caption class="sr">PackersHub packing plans compared</caption>
+        <thead><tr><th scope="col">Plan</th><th scope="col">What it covers</th><th scope="col">Price against Basic</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Basic</th><td>Wrapping, standard cartons, loading, transport and unloading.</td><td>Base rate</td></tr>
+          <tr><th scope="row">Fully Packing</th><td>Everything in Basic, plus individual bubble wrap and labelling.</td><td>About 35% more</td></tr>
+          <tr><th scope="row">Premium</th><td>Everything in Fully Packing, plus custom crating and unpacking.</td><td>About 65% more</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

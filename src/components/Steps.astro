@@ -1,0 +1,15 @@
+---
+import { steps } from '../lib/answers.js';
+const { heading = 'How a PackersHub move works' } = Astro.props;
+---
+<section class="band band-paper" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Process</p>
+      <h2 class="sec-title" id="steps-h">{heading}</h2>
+    </div>
+    <ol class="steps">
+      {steps.map((s) => <li><h3>{s.h}</h3><p>{s.t}</p></li>)}
+    </ol>
+  </div>
+</section>

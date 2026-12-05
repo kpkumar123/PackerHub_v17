@@ -1,0 +1,8 @@
+# Local development secrets for `npm run dev:edge` (wrangler dev). Copy to .dev.vars (git-ignored). Never commit real values.
+# The full list of variables and what each one does is in .env.example.
+ADMIN_PASSWORD=change-me
+SESSION_SECRET=any-long-random-text
+STAFF_TOKEN=change-me-too
+# AI phone agent (optional): see docs/VOICE-AGENT-SETUP.md
+TWILIO_AUTH_TOKEN=
+TEAM_PHONE=

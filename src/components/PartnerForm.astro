@@ -1,0 +1,68 @@
+---
+// Partner (franchise / fleet) enquiry form for /franchise/. No server call: it opens WhatsApp with the details filled in,
+// the same way the page's WhatsApp link works, so nothing is stored and nothing can fail silently.
+import Icon from './Icon.astro';
+import { SITE } from '../config/site.js';
+---
+<section class="band band-paper" id="partner-enquiry" aria-labelledby="partner-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Partner enquiry</p>
+      <h2 class="sec-title" id="partner-h">Tell us about your city and your business</h2>
+      <p class="sec-note">Fill this in and WhatsApp opens with your details ready to send. The team calls you to discuss the terms.</p>
+    </div>
+    <form class="form" id="partner-form" novalidate data-wa={SITE.whatsapp}>
+      <div class="fgrid">
+        <div class="field f-3">
+          <label for="p-name">Your name</label>
+          <input id="p-name" name="name" type="text" autocomplete="name" required aria-describedby="p-name-e" />
+          <p class="err" id="p-name-e" role="alert"></p>
+        </div>
+        <div class="field f-3">
+          <label for="p-phone">Mobile number</label>
+          <input id="p-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" required aria-describedby="p-phone-e" />
+          <p class="err" id="p-phone-e" role="alert"></p>
+        </div>
+        <div class="field f-3">
+          <label for="p-city">City you are interested in</label>
+          <input id="p-city" name="city" type="text" autocomplete="off" required aria-describedby="p-city-e" />
+          <p class="err" id="p-city-e" role="alert"></p>
+        </div>
+        <div class="field f-3">
+          <label for="p-model">Partnership type</label>
+          <select id="p-model" name="model">
+            <option>City partner or franchise</option>
+            <option>Fleet or vendor partner</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field f-12">
+          <label for="p-bg">Your current business (vehicles, team, years in transport)</label>
+          <textarea id="p-bg" name="background" rows="3" maxlength="500"></textarea>
+        </div>
+      </div>
+      <div class="form-foot"><button class="btn btn-brake" type="submit"><Icon name="target" /> Send on WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+<script>
+  const f = document.getElementById('partner-form');
+  if (f) {
+    const q = (n) => f.querySelector(`[name="${n}"]`);
+    const err = (id, msg) => { const e = document.getElementById(id); if (e) e.textContent = msg; };
+    f.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const name = q('name').value.trim();
+      const digits = q('phone').value.replace(/\D/g, '');
+      const phone = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits.length === 11 && digits.startsWith('0') ? digits.slice(1) : digits;
+      const city = q('city').value.trim();
+      err('p-name-e', name.length < 2 ? 'Please enter your name.' : '');
+      err('p-phone-e', /^[6-9]\d{9}$/.test(phone) ? '' : 'Enter a 10-digit mobile number.');
+      err('p-city-e', city.length < 2 ? 'Please enter the city.' : '');
+      if (name.length < 2 || !/^[6-9]\d{9}$/.test(phone) || city.length < 2) return;
+      const bg = q('background').value.trim().replace(/\s+/g, ' ').slice(0, 500);
+      const text = `Partnership enquiry for PackersHub\nName: ${name}\nMobile: ${phone}\nCity: ${city}\nType: ${q('model').value}` + (bg ? `\nBackground: ${bg}` : '');
+      window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  }
+</script>

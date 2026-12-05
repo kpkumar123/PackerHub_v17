@@ -1,0 +1,546 @@
+---
+// Instant Moving Cost Estimator + Smart Truck Size Recommender + Room/Item Scanner, one tool.
+// Prices come from each city's own price table (src/lib/rates.js). Assumptions live in src/data/estimator-config.js.
+// The photo scanner needs the /api/scan function and ANTHROPIC_API_KEY; without them the item checklist still works.
+import Icon from './Icon.astro';
+import { cities } from '../data/cities.js';
+import { states } from '../data/states.js';
+import { itemGroups } from '../data/items.js';
+import { rateCards } from '../lib/rates.js';
+import { SITE } from '../config/site.js';
+import { CONFIG } from '../data/estimator-config.js';
+
+// The same tool powers /moving-cost-estimator/ and /ai-video-survey/ (video scan listed first, own heading).
+const {
+  eyebrow = 'Free tool',
+  heading = 'Estimate your move',
+  note = 'Three steps, no phone number needed. Prices come from the rate table of the city you move from. GST is extra.',
+  videoFirst = false,
+} = Astro.props;
+
+const sizes = [
+  ['1 BHK', 'Flat or house'],
+  ['2 BHK', 'Flat or house'],
+  ['3 BHK', 'Flat or house'],
+  ['Villa', 'Large home'],
+  ['Bike', 'Per vehicle'],
+  ['Car', 'Per vehicle'],
+];
+// Cards without the Warehouse row: the tool does not price storage.
+const cards = Object.fromEntries(Object.entries(rateCards).map(([k, c]) => [k, { near: c.near, far: c.far }]));
+const data = {
+  cards,
+  cities: cities.map((c) => ({ slug: c.slug, name: c.name, state: c.stateName, lat: c.lat, lng: c.lng })),
+  wa: SITE.whatsapp,
+  fleet: CONFIG.fleet,
+};
+const floors = [['0', 'Ground floor'], ['1', '1st floor'], ['2', '2nd floor'], ['3', '3rd floor'], ['4', '4th floor'], ['5', '5th floor or higher']];
+---
+<section class="band band-paper est-band" id="estimator" aria-labelledby="est-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="sec-title" id="est-h">{heading}</h2>
+      <p class="sec-note">{note}</p>
+    </div>
+
+    <form class="est" id="est-form" novalidate>
+      <fieldset class="est-step">
+        <legend><span class="est-n" aria-hidden="true">1</span> Where and what</legend>
+        <div class="fgrid est-grid">
+          <div class="field">
+            <label for="e-from">Moving from</label>
+            <select id="e-from" name="from" required>
+              <option value="">Select city</option>
+              {states.map((s) => (
+                <optgroup label={s.name}>
+                  {cities.filter((c) => c.state === s.slug).map((c) => <option value={c.slug}>{c.name}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+          <div class="field">
+            <label for="e-to">Moving to</label>
+            <select id="e-to" name="to" required>
+              <option value="">Select city</option>
+              <option value="same">Same city (local move)</option>
+              {states.map((s) => (
+                <optgroup label={s.name}>
+                  {cities.filter((c) => c.state === s.slug).map((c) => <option value={c.slug}>{c.name}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+          <div class="field">
+            <label for="e-km">Exact distance in km (optional)</label>
+            <input id="e-km" name="km" type="number" inputmode="numeric" min="1" max="3000" placeholder="We estimate it" />
+          </div>
+        </div>
+
+        <div class="est-sizes" role="radiogroup" aria-label="What are you moving">
+          {sizes.map(([k, sub], i) => (
+            <label class="est-size">
+              <input type="radio" name="size" value={k} checked={i === 0} />
+              <span><strong>{k}</strong><small>{sub}</small></span>
+            </label>
+          ))}
+        </div>
+
+        <div class="fgrid est-grid est-floors" data-houses>
+          <div class="field">
+            <label for="e-ff">Pickup floor</label>
+            <select id="e-ff" name="ff">{floors.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+          </div>
+          <div class="field">
+            <label for="e-fl">Lift at pickup</label>
+            <select id="e-fl" name="fl"><option value="1">Lift available</option><option value="0">No lift</option></select>
+          </div>
+          <div class="field">
+            <label for="e-tf">Delivery floor</label>
+            <select id="e-tf" name="tf">{floors.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+          </div>
+          <div class="field">
+            <label for="e-tl">Lift at delivery</label>
+            <select id="e-tl" name="tl"><option value="1">Lift available</option><option value="0">No lift</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="est-step" id="scanner" data-houses>
+        <legend><span class="est-n" aria-hidden="true">2</span> Your items (optional, makes the truck size exact)</legend>
+
+        <div class={`scan${videoFirst ? ' vfirst' : ''}`} data-scan hidden>
+          <div class="scan-row scan-video" data-survey hidden>
+            <label class="btn btn-ink scan-btn" for="survey-file"><Icon name="video" /> Scan a walk-through video with AI</label>
+            <input id="survey-file" class="sr" type="file" accept="video/*" />
+            <p class="scan-note">Record or pick a video of your home: walk slowly, about 10 to 20 seconds per room, with wardrobes open and appliances in view (up to 4 minutes). The video stays on your phone. Only about a dozen still pictures cut from it are sent to an AI service for this one check, and PackersHub does not store them. Check the list afterwards: the AI can miss or mis-count items.</p>
+          </div>
+          <div class="scan-row">
+            <label class="btn btn-ink scan-btn" for="scan-file"><Icon name="camera" /> Scan room photos with AI</label>
+            <input id="scan-file" class="sr" type="file" accept="image/*" multiple capture="environment" />
+            <p class="scan-note">Take 1 to 4 photos of one room at a time. The scanner lists the furniture and appliances it can see; check the list afterwards. Photos are sent to an AI service for this one check and are not stored by PackersHub.</p>
+          </div>
+          <ul class="scan-thumbs" data-thumbs></ul>
+          <p class="scan-status" data-scan-status role="status" aria-live="polite"></p>
+          <p class="scan-extra" data-scan-extra hidden></p>
+        </div>
+        <p class="scan-off" data-scan-off>The photo scanner is not switched on yet. Tick your items below instead.</p>
+
+        <details class="est-items" open>
+          <summary>Item checklist <small data-items-sum>0 items</small></summary>
+          {itemGroups.map((g) => (
+            <div class="ig">
+              <h3>{g.name}</h3>
+              <ul>
+                {g.items.map((it) => (
+                  <li data-item={it.id}>
+                    <span>{it.name}<small>about {it.cft} cu ft each</small></span>
+                    <div class="stepper">
+                      <button type="button" data-id={it.id} data-d="-1" aria-label={`Fewer: ${it.name}`}>−</button>
+                      <output data-q={it.id} aria-live="polite">0</output>
+                      <button type="button" data-id={it.id} data-d="1" aria-label={`More: ${it.name}`}>+</button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <button type="button" class="est-clear" data-clear>Clear the list</button>
+        </details>
+      </fieldset>
+
+      <fieldset class="est-step est-out">
+        <legend><span class="est-n" aria-hidden="true">3</span> Your estimate</legend>
+        <p class="est-empty" data-empty>Choose the city you move from, the city you move to and what you are moving. The estimate appears here.</p>
+        <div class="est-res" data-result hidden aria-live="polite">
+          <p class="est-head" data-head></p>
+          <p class="est-sub" data-sub></p>
+          <div class="prose">
+            <table>
+              <caption class="sr">Estimated price range by plan</caption>
+              <thead><tr><th scope="col">Plan</th><th scope="col">Estimated range</th></tr></thead>
+              <tbody data-plans></tbody>
+            </table>
+          </div>
+          <div class="truck" data-truck></div>
+          <ul class="est-notes" data-notes></ul>
+          <p class="est-fine">Indicative range, not a quote. The free survey fixes the written quote. GST is extra.</p>
+
+          <div class="est-send">
+            <h3>Send this estimate to PackersHub</h3>
+            <div class="fgrid">
+              <div class="field"><label for="e-name">Your name</label><input id="e-name" name="name" type="text" autocomplete="name" /></div>
+              <div class="field"><label for="e-phone">Mobile number</label><input id="e-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" /></div>
+            </div>
+            <p class="err" data-send-err role="alert"></p>
+            <div class="est-actions">
+              <button class="btn btn-brake" type="button" data-send><Icon name="whatsapp" /> Book a free survey</button>
+              <a class="btn btn-ink" data-wa target="_blank" rel="noopener"><Icon name="whatsapp" /> Share on WhatsApp</a>
+            </div>
+            <p class="form-done est-done" data-done role="status" aria-live="polite" tabindex="-1" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+    <script type="application/json" id="est-data" set:html={JSON.stringify(data)} />
+  </div>
+</section>
+
+<script>
+  import { estimate, roadKm, inr, PLANS, PLAN_NAMES } from '../lib/estimator.js';
+  import { itemById } from '../data/items.js';
+  import { CONFIG } from '../data/estimator-config.js';
+
+  const root = document.getElementById('estimator');
+  if (root) {
+    const data = JSON.parse(document.getElementById('est-data').textContent);
+    const bySlug = Object.fromEntries(data.cities.map((c) => [c.slug, c]));
+    const $ = (s) => root.querySelector(s);
+    const form = $('#est-form');
+    const qty = {};
+    let last = null;
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const val = (n) => form.elements[n].value;
+    const sizeNow = () => form.querySelector('input[name="size"]:checked').value;
+
+    // ---- items ----
+    const sumItems = () => Object.values(qty).reduce((t, n) => t + n, 0);
+    const paintItems = () => {
+      root.querySelectorAll('[data-q]').forEach((o) => { o.textContent = String(qty[o.dataset.q] || 0); });
+      const n = sumItems();
+      $('[data-items-sum]').textContent = `${n} item${n === 1 ? '' : 's'}`;
+    };
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-id]');
+      if (b) {
+        const id = b.dataset.id;
+        qty[id] = Math.max(0, Math.min(50, (qty[id] || 0) + Number(b.dataset.d)));
+        if (!qty[id]) delete qty[id];
+        paintItems();
+        render();
+      }
+      if (e.target.closest('[data-clear]')) {
+        Object.keys(qty).forEach((k) => delete qty[k]);
+        paintItems();
+        render();
+      }
+    });
+
+    // ---- distance ----
+    function distance() {
+      const from = bySlug[val('from')];
+      const to = val('to') === 'same' ? from : bySlug[val('to')];
+      if (!from || !to) return null;
+      const typed = Number(val('km'));
+      if (typed >= 1) return { km: Math.round(typed), how: 'the distance you entered' };
+      if (to === from) return { km: CONFIG.defaultLocalKm, how: 'a typical local move' };
+      return { km: roadKm(from, to), how: 'an approximate road distance' };
+    }
+
+    // ---- render the estimate ----
+    function render() {
+      const from = bySlug[val('from')];
+      const d = distance();
+      const card = from && data.cards[from.slug];
+      const houses = sizeNow() !== 'Bike' && sizeNow() !== 'Car';
+      root.querySelectorAll('[data-houses]').forEach((el) => { el.hidden = !houses; });
+      if (!d || !card) {
+        $('[data-empty]').hidden = false;
+        $('[data-result]').hidden = true;
+        last = null;
+        return;
+      }
+      const r = estimate(
+        { size: sizeNow(), km: d.km, fromFloor: Number(val('ff')), fromLift: val('fl') === '1', toFloor: Number(val('tf')), toLift: val('tl') === '1', items: qty },
+        card,
+        itemById
+      );
+      last = { r, d, from, to: val('to') === 'same' ? from : bySlug[val('to')] };
+      $('[data-empty]').hidden = true;
+      $('[data-result]').hidden = false;
+      $('[data-head]').textContent = `${inr(r.plans.basic.low)} to ${inr(r.plans.basic.high)} on the Basic plan`;
+      $('[data-sub]').textContent = `${r.pricedSize}${r.pricedSize !== r.size ? ' (from your item list)' : ''}, ${d.km} km (${d.how}), from ${from.name}. GST extra.`;
+      $('[data-plans]').innerHTML = PLANS.map(
+        (p) => `<tr><th scope="row">${PLAN_NAMES[p]}</th><td>${inr(r.plans[p].low)} to ${inr(r.plans[p].high)}</td></tr>`
+      ).join('');
+
+      const t = r.trucks;
+      if (t) {
+        const names = t.vehicles.map((v) => `${v.count} x ${esc(v.name)}`).join(' + ');
+        const src = r.volumeSource === 'items' ? `${sumItems()} items, about ${r.volume} cu ft packed` : `a typical ${r.size} load, about ${r.volume} cu ft`;
+        $('[data-truck]').innerHTML =
+          `<h3>Truck we would send</h3><p class="truck-name">${names}</p>` +
+          `<div class="meter" role="img" aria-label="Truck about ${t.fillPct} percent full"><span style="width:${t.fillPct}%"></span></div>` +
+          `<p class="truck-meta">About ${t.fillPct}% full for ${src}.${t.bigger ? ` If you add more, the next size is ${esc(t.bigger.name)}.` : ''} The survey confirms the vehicle.</p>`;
+      } else {
+        $('[data-truck]').innerHTML = `<h3>Vehicle</h3><p class="truck-meta">A ${r.size === 'Bike' ? 'bike' : 'car'} travels on its own rate and is loaded with the household truck or a separate carrier. The survey confirms which.</p>`;
+      }
+      $('[data-notes]').innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join('');
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', (e) => e.preventDefault());
+
+    // ---- send / share ----
+    const summary = () => {
+      if (!last) return '';
+      const { r, d, from, to } = last;
+      const items = Object.entries(qty).map(([id, n]) => `${itemById[id]?.name || id} x${n}`).join(', ');
+      return [
+        `Moving estimate (${from.name} to ${to.name}, ${d.km} km): ${r.pricedSize}.`,
+        `Basic ${inr(r.plans.basic.low)}-${inr(r.plans.basic.high)}, Fully ${inr(r.plans.full.low)}-${inr(r.plans.full.high)}, Premium ${inr(r.plans.premium.low)}-${inr(r.plans.premium.high)} (GST extra).`,
+        r.trucks ? `Truck: ${r.trucks.vehicles.map((v) => `${v.count} x ${v.name}`).join(' + ')}.` : '',
+        items ? `Items: ${items}.` : '',
+      ].filter(Boolean).join(' ');
+    };
+    const waLink = () => `https://wa.me/${data.wa}?text=${encodeURIComponent('Hello PackersHub. ' + summary())}`;
+    $('[data-wa]').addEventListener('click', (e) => { if (!last) e.preventDefault(); else e.currentTarget.href = waLink(); });
+    $('[data-wa]').href = `https://wa.me/${data.wa}`;
+
+    $('[data-send]').addEventListener('click', async () => {
+      const errEl = $('[data-send-err]');
+      const done = $('[data-done]');
+      if (!last) return;
+      const phone = val('phone').replace(/[\s-]/g, '').replace(/^(\+91|91|0)(?=\d{10}$)/, '');
+      const name = val('name').trim();
+      errEl.textContent = !name ? 'Enter your name.' : !/^[6-9]\d{9}$/.test(phone) ? 'Enter a 10-digit mobile number.' : '';
+      if (errEl.textContent) return;
+      const btn = $('[data-send]');
+      btn.disabled = true;
+      let res = null;
+      let netFail = false;
+      const payload = {
+        name, phone, from: `${last.from.name}, ${last.from.state}`, to: `${last.to.name}, ${last.to.state}`, type: last.r.size,
+        note: summary(), page: location.pathname, website: '', source: 'estimator',
+        cid: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(16).slice(2),
+      };
+      try {
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 9000);
+        const r = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: ctl.signal,
+        });
+        clearTimeout(t);
+        if (r.ok) res = await r.json();
+      } catch (_) { netFail = true; /* fall back to the phone outbox or WhatsApp */ }
+      btn.disabled = false;
+      done.hidden = false;
+      if (res && res.ok) {
+        done.textContent = `Request ${res.id} received. ${res.whatsapp ? 'A confirmation is on its way to your WhatsApp. ' : ''}A verified mover and the PackersHub team will contact you to fix the free survey.`;
+      } else if (netFail && window.phQueueLead && (await window.phQueueLead(payload))) {
+        done.textContent = 'There is no internet right now. Your estimate request is saved on this phone and will be sent automatically when you are back online.';
+      } else {
+        done.innerHTML = 'We could not reach the booking server. Tap <strong>Share on WhatsApp</strong> to send this estimate to the team, or call us.';
+      }
+      done.focus();
+    });
+
+    // ---- prefill from the address (?from=nellore&to=hyderabad&size=2+BHK) ----
+    const q = new URLSearchParams(location.search);
+    if (bySlug[q.get('from')]) form.elements.from.value = q.get('from');
+    if (bySlug[q.get('to')]) form.elements.to.value = q.get('to');
+    const wantSize = q.get('size');
+    const radio = wantSize && [...form.querySelectorAll('input[name="size"]')].find((r) => r.value === wantSize);
+    if (radio) radio.checked = true;
+
+    // ---- AI room scanner ----
+    const scan = $('[data-scan]');
+    const status = $('[data-scan-status]');
+    const thumbs = $('[data-thumbs]');
+    fetch('/api/scan', { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : { enabled: false }))
+      .then((j) => {
+        if (j && j.enabled) { scan.hidden = false; $('[data-scan-off]').hidden = true; }
+      })
+      .catch(() => {});
+
+    // Shrink a photo to at most 1280 px on the long side (JPEG) before it leaves the phone.
+    const shrink = (file) =>
+      new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k);
+          c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL('image/jpeg', 0.8);
+          resolve({ url, data: dataUrl.split(',')[1] });
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
+        img.src = url;
+      });
+
+    $('#scan-file').addEventListener('change', async (e) => {
+      const files = [...e.target.files].slice(0, 4);
+      e.target.value = '';
+      if (!files.length) return;
+      thumbs.innerHTML = '';
+      status.textContent = 'Reading your photos...';
+      let shots;
+      try {
+        shots = await Promise.all(files.map(shrink));
+      } catch (_) {
+        status.textContent = 'One of the photos could not be read. Try JPEG or PNG photos.';
+        return;
+      }
+      shots.forEach((s) => {
+        const li = document.createElement('li');
+        const im = document.createElement('img');
+        im.src = s.url; im.alt = 'Room photo to scan'; im.width = 72; im.height = 72;
+        li.appendChild(im);
+        thumbs.appendChild(li);
+      });
+      status.textContent = 'Scanning for furniture and appliances. This takes 10 to 20 seconds...';
+      try {
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 50000);
+        const r = await fetch('/api/scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ images: shots.map((s) => ({ media_type: 'image/jpeg', data: s.data })) }),
+          signal: ctl.signal,
+        });
+        clearTimeout(t);
+        const j = await r.json();
+        if (!r.ok || !j.items) throw new Error(j.error || 'scan failed');
+        let added = 0;
+        for (const it of j.items) {
+          if (!itemById[it.id] || !(it.qty > 0)) continue;
+          qty[it.id] = Math.min(50, (qty[it.id] || 0) + Math.round(it.qty));
+          added += Math.round(it.qty);
+        }
+        paintItems();
+        render();
+        status.textContent = added
+          ? `Added ${added} item${added === 1 ? '' : 's'} to the checklist below. Please check the counts and fix anything the scanner missed.`
+          : 'The scanner could not find items it was sure about. Tick them in the checklist below.';
+      } catch (_) {
+        status.textContent = 'The scan did not work this time. Tick your items in the checklist below instead.';
+      } finally {
+        shots.forEach((s) => URL.revokeObjectURL(s.url));
+      }
+    });
+
+    // ---- AI video survey ----
+    // The video is read on this device. Only 4 to 12 still frames (JPEG, at most 1024 px) are sent to /api/survey.
+    const vrow = $('[data-survey]');
+    const extra = $('[data-scan-extra]');
+    fetch('/api/survey', { headers: { Accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : { enabled: false }))
+      .then((j) => {
+        if (j && j.enabled) { scan.hidden = false; $('[data-scan-off]').hidden = true; vrow.hidden = false; }
+      })
+      .catch(() => {});
+
+    const waitFor = (el, ev, ms) =>
+      new Promise((resolve, reject) => {
+        const done = (fn, arg) => { clearTimeout(timer); el.removeEventListener(ev, onOk); el.removeEventListener('error', onBad); fn(arg); };
+        const onOk = () => done(resolve);
+        const onBad = () => done(reject, new Error('unreadable'));
+        const timer = setTimeout(() => done(reject, new Error('unreadable')), ms);
+        el.addEventListener(ev, onOk);
+        el.addEventListener('error', onBad);
+      });
+
+    async function framesFrom(file) {
+      const url = URL.createObjectURL(file);
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+      try {
+        await waitFor(v, 'loadeddata', 20000);
+        const dur = v.duration;
+        if (!v.videoWidth || !isFinite(dur) || dur < 1) throw new Error('unreadable');
+        if (dur > 240) throw new Error('long');
+        const n = Math.max(4, Math.min(12, Math.round(dur / 3)));
+        const k = Math.min(1, 1024 / Math.max(v.videoWidth, v.videoHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(v.videoWidth * k);
+        c.height = Math.round(v.videoHeight * k);
+        const g = c.getContext('2d');
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          v.currentTime = Math.min(dur - 0.05, ((i + 0.5) * dur) / n);
+          await waitFor(v, 'seeked', 8000);
+          g.drawImage(v, 0, 0, c.width, c.height);
+          let d = c.toDataURL('image/jpeg', 0.72).split(',')[1];
+          if (d.length > 1500000) d = c.toDataURL('image/jpeg', 0.5).split(',')[1];
+          out.push({ media_type: 'image/jpeg', data: d });
+        }
+        return out;
+      } finally {
+        URL.revokeObjectURL(url);
+        v.removeAttribute('src');
+        v.load();
+      }
+    }
+
+    $('#survey-file').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      thumbs.innerHTML = '';
+      extra.hidden = true;
+      status.textContent = 'Reading your video on this phone. The video itself is not uploaded...';
+      let frames;
+      try {
+        frames = await framesFrom(file);
+      } catch (err) {
+        status.textContent = err && err.message === 'long'
+          ? 'That video is longer than 4 minutes. Please record a shorter one, about 10 to 20 seconds per room.'
+          : 'This video could not be read in the browser. Try a shorter video, or scan room photos instead.';
+        return;
+      }
+      frames.forEach((f) => {
+        const li = document.createElement('li');
+        const im = document.createElement('img');
+        im.src = `data:image/jpeg;base64,${f.data}`; im.alt = 'Frame taken from your video'; im.width = 72; im.height = 72;
+        li.appendChild(im);
+        thumbs.appendChild(li);
+      });
+      status.textContent = `Took ${frames.length} pictures from your video. The AI is counting furniture and appliances. This takes 20 to 40 seconds...`;
+      try {
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 70000);
+        const r = await fetch('/api/survey', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ frames }),
+          signal: ctl.signal,
+        });
+        clearTimeout(t);
+        const j = await r.json();
+        if (r.status === 429) { status.textContent = 'Too many video scans from this connection in the last hour. Please try again later, or tick your items below.'; return; }
+        if (!r.ok || !j.items) throw new Error(j.error || 'survey failed');
+        let added = 0;
+        for (const it of j.items) {
+          if (!itemById[it.id] || !(it.qty > 0)) continue;
+          qty[it.id] = Math.min(50, (qty[it.id] || 0) + Math.round(it.qty));
+          added += Math.round(it.qty);
+        }
+        paintItems();
+        render();
+        const rooms = (j.rooms || []).length;
+        status.textContent = added
+          ? `Added ${added} item${added === 1 ? '' : 's'}${rooms ? ` from ${rooms} room${rooms === 1 ? '' : 's'}` : ''} to the checklist below. Please check the counts and fix anything the AI missed. Scanned the same home twice? Use Clear the list first.`
+          : 'The AI could not find items it was sure about in this video. Tick them in the checklist below, or try again with slower, closer shots.';
+        const bits = [];
+        if ((j.rooms || []).length) bits.push(`Rooms seen: ${j.rooms.join(', ')}.`);
+        if ((j.other || []).length) bits.push(`Big items that are not in the checklist (tell us in the quote form): ${j.other.join(', ')}.`);
+        extra.textContent = bits.join(' ');
+        extra.hidden = !bits.length;
+      } catch (_) {
+        status.textContent = 'The video scan did not work this time. Tick your items in the checklist below instead.';
+      }
+    });
+
+    paintItems();
+    render();
+  }
+</script>

@@ -1,0 +1,65 @@
+---
+// Collapsible internal-link footer for every city, area and near-town page (HTML5 <details> / <summary>, no JavaScript needed).
+//   Section A: 15 local area links inside the same city (the set rotates from page to page, so each page links to a different 15).
+//   Section B: "Near Our Service Locations", up to 15 links to the towns around the city (src/data/nearby-towns.json).
+//              It is left out for a city that has no near-town list yet.
+// The links are real <a> elements inside the HTML, so a collapsed panel is still crawled; nothing is injected by script.
+// Rules built in: no link points at the page it is on, every target exists (scripts/test-local.mjs walks every page), anchor text varies.
+import { footerAreaLinks, footerNearLinks } from '../lib/local.js';
+import { SITE } from '../config/site.js';
+
+const { city, area = null, town = null } = Astro.props;
+const C = city.name;
+const A = footerAreaLinks(city, area);
+const B = footerNearLinks(city, town);
+
+const nameA = `Popular Areas We Serve in ${C}`;
+const nameB = `Near Our Service Locations`;
+const ld = (name, links) => ({
+  '@type': 'ItemList',
+  name: `${name} (${C})`,
+  numberOfItems: links.length,
+  itemListElement: links.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.text, url: `${SITE.url}${l.href}` })),
+});
+const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': [ld(nameA, A), ...(B.length ? [ld(nameB, B)] : [])] }).replace(/</g, '\\u003c');
+---
+<section class="band lsl lf" id="service-locations" aria-label={`Areas and nearby towns around ${town ? town.name + ', ' : area ? area.name + ', ' : ''}${C}`} data-city={C}>
+  <div class="wrap lf-grid">
+    <details class="lf-card lf-acc" id="lf-a">
+      <summary>
+        <span class="lf-sum">
+          <span class="eyebrow">{C} · {city.stateName}</span>
+          <h2 class="lf-title">{nameA}</h2>
+          <span class="lf-count">{A.length} areas</span>
+        </span>
+      </summary>
+      <nav aria-label={nameA}>
+        <ul class="lf-list">
+          {A.map((l) => <li><a href={l.href} title={l.title}>{l.text}</a></li>)}
+        </ul>
+      </nav>
+    </details>
+
+    {B.length > 0 && (
+      <details class="lf-card lf-acc" id="lf-b">
+        <summary>
+          <span class="lf-sum">
+            <span class="eyebrow">Towns around {C}</span>
+            <h2 class="lf-title">{nameB}</h2>
+            <span class="lf-count">{B.length} locations</span>
+          </span>
+        </summary>
+        <nav aria-label={nameB}>
+          <ul class="lf-list">
+            {B.map((l) => <li><a href={l.href} title={l.title}>{l.text}</a></li>)}
+          </ul>
+        </nav>
+      </details>
+    )}
+  </div>
+  <script type="application/ld+json" set:html={schema} />
+</section>
+<script>
+  // Wide screens: start with both panels open. Phones stay collapsed. The links are in the HTML either way.
+  if (window.matchMedia('(min-width: 900px)').matches) document.querySelectorAll('details.lf-acc').forEach((d) => d.setAttribute('open', ''));
+</script>

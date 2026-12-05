@@ -1,0 +1,6482 @@
+{
+ "visakhapatnam": [
+  {
+   "name": "Daspalla Hills",
+   "slug": "daspalla-hills"
+  },
+  {
+   "name": "Lawsons Bay Colony",
+   "slug": "lawsons-bay-colony"
+  },
+  {
+   "name": "Waltair Uplands",
+   "slug": "waltair-uplands"
+  },
+  {
+   "name": "Yendada",
+   "slug": "yendada"
+  },
+  {
+   "name": "Madhurawada",
+   "slug": "madhurawada"
+  },
+  {
+   "name": "Rushikonda",
+   "slug": "rushikonda"
+  },
+  {
+   "name": "Dwaraka Nagar",
+   "slug": "dwaraka-nagar"
+  },
+  {
+   "name": "Gajuwaka",
+   "slug": "gajuwaka"
+  },
+  {
+   "name": "Siripuram",
+   "slug": "siripuram"
+  },
+  {
+   "name": "MVP Colony",
+   "slug": "mvp-colony"
+  },
+  {
+   "name": "Seethammadhara",
+   "slug": "seethammadhara"
+  },
+  {
+   "name": "Akkayyapalem",
+   "slug": "akkayyapalem"
+  },
+  {
+   "name": "Gopalapatnam",
+   "slug": "gopalapatnam"
+  },
+  {
+   "name": "Pendurthi",
+   "slug": "pendurthi"
+  },
+  {
+   "name": "Kurmannapalem",
+   "slug": "kurmannapalem"
+  }
+ ],
+ "vijayawada": [
+  {
+   "name": "Benz Circle",
+   "slug": "benz-circle"
+  },
+  {
+   "name": "Gurunanak Colony",
+   "slug": "gurunanak-colony"
+  },
+  {
+   "name": "Labbipet",
+   "slug": "labbipet"
+  },
+  {
+   "name": "Tadepalli",
+   "slug": "tadepalli"
+  },
+  {
+   "name": "Mangalagiri",
+   "slug": "mangalagiri"
+  },
+  {
+   "name": "Kanuru",
+   "slug": "kanuru"
+  },
+  {
+   "name": "MG Road",
+   "slug": "mg-road"
+  },
+  {
+   "name": "Patamata",
+   "slug": "patamata"
+  },
+  {
+   "name": "Governorpet",
+   "slug": "governorpet"
+  },
+  {
+   "name": "Gunadala",
+   "slug": "gunadala"
+  },
+  {
+   "name": "Satyanarayanapuram",
+   "slug": "satyanarayanapuram"
+  },
+  {
+   "name": "Bhavanipuram",
+   "slug": "bhavanipuram"
+  },
+  {
+   "name": "Poranki",
+   "slug": "poranki"
+  },
+  {
+   "name": "Gollapudi",
+   "slug": "gollapudi"
+  },
+  {
+   "name": "Ajit Singh Nagar",
+   "slug": "ajit-singh-nagar"
+  }
+ ],
+ "guntur": [
+  {
+   "name": "Lakshmipuram",
+   "slug": "lakshmipuram"
+  },
+  {
+   "name": "Brodipet",
+   "slug": "brodipet"
+  },
+  {
+   "name": "SVN Colony",
+   "slug": "svn-colony"
+  },
+  {
+   "name": "Gorantla",
+   "slug": "gorantla"
+  },
+  {
+   "name": "Amaravathi Road",
+   "slug": "amaravathi-road"
+  },
+  {
+   "name": "Vidyanagar",
+   "slug": "vidyanagar"
+  },
+  {
+   "name": "Arundalpet",
+   "slug": "arundalpet"
+  },
+  {
+   "name": "Old Guntur",
+   "slug": "old-guntur"
+  },
+  {
+   "name": "Nallapadu",
+   "slug": "nallapadu"
+  },
+  {
+   "name": "Pattabhipuram",
+   "slug": "pattabhipuram"
+  },
+  {
+   "name": "Koritapadu",
+   "slug": "koritapadu"
+  },
+  {
+   "name": "Syamala Nagar",
+   "slug": "syamala-nagar"
+  },
+  {
+   "name": "Pedakakani",
+   "slug": "pedakakani"
+  },
+  {
+   "name": "Gujjanagundla",
+   "slug": "gujjanagundla"
+  },
+  {
+   "name": "Etukuru",
+   "slug": "etukuru"
+  }
+ ],
+ "nellore": [
+  {
+   "name": "Magunta Layout",
+   "slug": "magunta-layout"
+  },
+  {
+   "name": "Haranathapuram",
+   "slug": "haranathapuram"
+  },
+  {
+   "name": "Dargamitta",
+   "slug": "dargamitta"
+  },
+  {
+   "name": "Pogathota",
+   "slug": "pogathota"
+  },
+  {
+   "name": "Balaji Nagar",
+   "slug": "balaji-nagar"
+  },
+  {
+   "name": "Vedayapalem",
+   "slug": "vedayapalem"
+  },
+  {
+   "name": "Stonehousepet",
+   "slug": "stonehousepet"
+  },
+  {
+   "name": "Nawabpet",
+   "slug": "nawabpet"
+  },
+  {
+   "name": "Muthukur Road",
+   "slug": "muthukur-road"
+  },
+  {
+   "name": "Podalakur Road",
+   "slug": "podalakur-road"
+  },
+  {
+   "name": "Mini Bypass Road",
+   "slug": "mini-bypass-road"
+  },
+  {
+   "name": "Ramji Nagar",
+   "slug": "ramji-nagar"
+  },
+  {
+   "name": "VRC Centre",
+   "slug": "vrc-centre"
+  },
+  {
+   "name": "GT Road",
+   "slug": "gt-road"
+  },
+  {
+   "name": "Childrens Park Area",
+   "slug": "childrens-park-area"
+  },
+  {
+   "name": "Ayyappa Gudi Centre",
+   "slug": "ayyappa-gudi-centre"
+  },
+  {
+   "name": "Buja Buja Nellore",
+   "slug": "buja-buja-nellore"
+  },
+  {
+   "name": "BV Nagar",
+   "slug": "bv-nagar"
+  },
+  {
+   "name": "Current Office Centre",
+   "slug": "current-office-centre"
+  },
+  {
+   "name": "ISKCON City",
+   "slug": "iskcon-city"
+  },
+  {
+   "name": "Jagadish Nagar",
+   "slug": "jagadish-nagar"
+  },
+  {
+   "name": "Kondayapalem",
+   "slug": "kondayapalem"
+  },
+  {
+   "name": "Kovur",
+   "slug": "kovur"
+  },
+  {
+   "name": "Mypadu Road",
+   "slug": "mypadu-road"
+  },
+  {
+   "name": "Padmavathi Centre",
+   "slug": "padmavathi-centre"
+  },
+  {
+   "name": "Ramalingapuram",
+   "slug": "ramalingapuram"
+  },
+  {
+   "name": "Ramesh Reddy Nagar",
+   "slug": "ramesh-reddy-nagar"
+  },
+  {
+   "name": "Ranganayakulapet",
+   "slug": "ranganayakulapet"
+  },
+  {
+   "name": "Santhapet",
+   "slug": "santhapet"
+  },
+  {
+   "name": "Venkatachalam",
+   "slug": "venkatachalam"
+  }
+ ],
+ "kurnool": [
+  {
+   "name": "Gayatri Estate",
+   "slug": "gayatri-estate"
+  },
+  {
+   "name": "Venkata Ramana Colony",
+   "slug": "venkata-ramana-colony"
+  },
+  {
+   "name": "Birla Compound",
+   "slug": "birla-compound"
+  },
+  {
+   "name": "C-Camp",
+   "slug": "c-camp"
+  },
+  {
+   "name": "Nandyal Checkpost",
+   "slug": "nandyal-checkpost"
+  },
+  {
+   "name": "Budhawara Peta",
+   "slug": "budhawara-peta"
+  },
+  {
+   "name": "Joharapuram",
+   "slug": "joharapuram"
+  },
+  {
+   "name": "Abbas Nagar",
+   "slug": "abbas-nagar"
+  },
+  {
+   "name": "Kallur",
+   "slug": "kallur"
+  },
+  {
+   "name": "Prakash Nagar",
+   "slug": "prakash-nagar"
+  },
+  {
+   "name": "Krishna Nagar",
+   "slug": "krishna-nagar"
+  },
+  {
+   "name": "Bellary Road",
+   "slug": "bellary-road"
+  },
+  {
+   "name": "Raj Vihar Centre",
+   "slug": "raj-vihar-centre"
+  },
+  {
+   "name": "Bangarupeta",
+   "slug": "bangarupeta"
+  },
+  {
+   "name": "STBC College Area",
+   "slug": "stbc-college-area"
+  }
+ ],
+ "rajahmundry": [
+  {
+   "name": "Danavaipeta",
+   "slug": "danavaipeta"
+  },
+  {
+   "name": "Aryapuram",
+   "slug": "aryapuram"
+  },
+  {
+   "name": "Prakash Nagar",
+   "slug": "prakash-nagar"
+  },
+  {
+   "name": "Morampudi",
+   "slug": "morampudi"
+  },
+  {
+   "name": "Lalacheruvu",
+   "slug": "lalacheruvu"
+  },
+  {
+   "name": "Hukumpeta",
+   "slug": "hukumpeta"
+  },
+  {
+   "name": "Innamuri Peta",
+   "slug": "innamuri-peta"
+  },
+  {
+   "name": "Tilak Road",
+   "slug": "tilak-road"
+  },
+  {
+   "name": "Syamala Nagar",
+   "slug": "syamala-nagar"
+  },
+  {
+   "name": "Dowleswaram",
+   "slug": "dowleswaram"
+  },
+  {
+   "name": "Bommuru",
+   "slug": "bommuru"
+  },
+  {
+   "name": "JN Road",
+   "slug": "jn-road"
+  },
+  {
+   "name": "Kambala Cheruvu",
+   "slug": "kambala-cheruvu"
+  },
+  {
+   "name": "Kotagummam",
+   "slug": "kotagummam"
+  },
+  {
+   "name": "Telecom Colony",
+   "slug": "telecom-colony"
+  }
+ ],
+ "tirupati": [
+  {
+   "name": "Balaji Colony",
+   "slug": "balaji-colony"
+  },
+  {
+   "name": "MR Palli",
+   "slug": "mr-palli"
+  },
+  {
+   "name": "Bairagipatteda",
+   "slug": "bairagipatteda"
+  },
+  {
+   "name": "Karakambadi Road",
+   "slug": "karakambadi-road"
+  },
+  {
+   "name": "KT Road",
+   "slug": "kt-road"
+  },
+  {
+   "name": "Srinivasapuram",
+   "slug": "srinivasapuram"
+  },
+  {
+   "name": "Renigunta Road",
+   "slug": "renigunta-road"
+  },
+  {
+   "name": "Leela Mahal Centre",
+   "slug": "leela-mahal-centre"
+  },
+  {
+   "name": "Alipiri",
+   "slug": "alipiri"
+  },
+  {
+   "name": "Korlagunta",
+   "slug": "korlagunta"
+  },
+  {
+   "name": "Bhavani Nagar",
+   "slug": "bhavani-nagar"
+  },
+  {
+   "name": "Tiruchanur Road",
+   "slug": "tiruchanur-road"
+  },
+  {
+   "name": "Khadi Colony",
+   "slug": "khadi-colony"
+  },
+  {
+   "name": "Padmavati Puram",
+   "slug": "padmavati-puram"
+  },
+  {
+   "name": "TUDA Office Area",
+   "slug": "tuda-office-area"
+  }
+ ],
+ "kakinada": [
+  {
+   "name": "Bhanugudi Junction",
+   "slug": "bhanugudi-junction"
+  },
+  {
+   "name": "Sarpavaram Junction",
+   "slug": "sarpavaram-junction"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "Cinema Road",
+   "slug": "cinema-road"
+  },
+  {
+   "name": "Ramanayyapeta",
+   "slug": "ramanayyapeta"
+  },
+  {
+   "name": "Nagamalli Thota",
+   "slug": "nagamalli-thota"
+  },
+  {
+   "name": "Gaigolupadu",
+   "slug": "gaigolupadu"
+  },
+  {
+   "name": "Sambamurthy Nagar",
+   "slug": "sambamurthy-nagar"
+  },
+  {
+   "name": "Turangi",
+   "slug": "turangi"
+  },
+  {
+   "name": "Pratap Nagar",
+   "slug": "pratap-nagar"
+  },
+  {
+   "name": "Subhash Nagar",
+   "slug": "subhash-nagar"
+  },
+  {
+   "name": "NFCL Road",
+   "slug": "nfcl-road"
+  },
+  {
+   "name": "Bank Colony",
+   "slug": "bank-colony"
+  },
+  {
+   "name": "Gandhinagar",
+   "slug": "gandhinagar"
+  },
+  {
+   "name": "Jagannaickpur",
+   "slug": "jagannaickpur"
+  }
+ ],
+ "anantapur": [
+  {
+   "name": "Kamalanagar",
+   "slug": "kamalanagar"
+  },
+  {
+   "name": "Sai Nagar",
+   "slug": "sai-nagar"
+  },
+  {
+   "name": "Kovur Nagar",
+   "slug": "kovur-nagar"
+  },
+  {
+   "name": "Rudrampeta",
+   "slug": "rudrampeta"
+  },
+  {
+   "name": "Housing Board Colony",
+   "slug": "housing-board-colony"
+  },
+  {
+   "name": "Maruthi Nagar",
+   "slug": "maruthi-nagar"
+  },
+  {
+   "name": "Ananthanagar",
+   "slug": "ananthanagar"
+  },
+  {
+   "name": "RTO Office Area",
+   "slug": "rto-office-area"
+  },
+  {
+   "name": "Subash Nagar",
+   "slug": "subash-nagar"
+  },
+  {
+   "name": "Bellary Road",
+   "slug": "bellary-road"
+  },
+  {
+   "name": "Tadipatri Bus Stand Area",
+   "slug": "tadipatri-bus-stand-area"
+  },
+  {
+   "name": "Kakkalapalli",
+   "slug": "kakkalapalli"
+  },
+  {
+   "name": "Guild Colony",
+   "slug": "guild-colony"
+  },
+  {
+   "name": "Sharada Nagar",
+   "slug": "sharada-nagar"
+  },
+  {
+   "name": "Somuladoddi",
+   "slug": "somuladoddi"
+  }
+ ],
+ "kadapa": [
+  {
+   "name": "Co-operative Colony",
+   "slug": "co-operative-colony"
+  },
+  {
+   "name": "Ravindra Nagar",
+   "slug": "ravindra-nagar"
+  },
+  {
+   "name": "NGO Colony",
+   "slug": "ngo-colony"
+  },
+  {
+   "name": "Yerramukkapalli",
+   "slug": "yerramukkapalli"
+  },
+  {
+   "name": "Akkayapalli",
+   "slug": "akkayapalli"
+  },
+  {
+   "name": "Chinnachowk",
+   "slug": "chinnachowk"
+  },
+  {
+   "name": "Christian Lane",
+   "slug": "christian-lane"
+  },
+  {
+   "name": "Aravinda Nagar",
+   "slug": "aravinda-nagar"
+  },
+  {
+   "name": "Maruthi Nagar",
+   "slug": "maruthi-nagar"
+  },
+  {
+   "name": "RIMS Area",
+   "slug": "rims-area"
+  },
+  {
+   "name": "Nabikota",
+   "slug": "nabikota"
+  },
+  {
+   "name": "Utukuru",
+   "slug": "utukuru"
+  },
+  {
+   "name": "Bhagya Nagar",
+   "slug": "bhagya-nagar"
+  },
+  {
+   "name": "Devuni Kadapa",
+   "slug": "devuni-kadapa"
+  },
+  {
+   "name": "Nagarajupalli",
+   "slug": "nagarajupalli"
+  }
+ ],
+ "eluru": [
+  {
+   "name": "RR Peta",
+   "slug": "rr-peta"
+  },
+  {
+   "name": "Powerpet",
+   "slug": "powerpet"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "Satrampadu",
+   "slug": "satrampadu"
+  },
+  {
+   "name": "Sanivarapupeta",
+   "slug": "sanivarapupeta"
+  },
+  {
+   "name": "Xavier Nagar",
+   "slug": "xavier-nagar"
+  },
+  {
+   "name": "Tangellamudi",
+   "slug": "tangellamudi"
+  },
+  {
+   "name": "One Town",
+   "slug": "one-town"
+  },
+  {
+   "name": "Vatluru",
+   "slug": "vatluru"
+  },
+  {
+   "name": "Ameenapet",
+   "slug": "ameenapet"
+  },
+  {
+   "name": "Ramachandra Rao Peta",
+   "slug": "ramachandra-rao-peta"
+  },
+  {
+   "name": "CR Reddy College Area",
+   "slug": "cr-reddy-college-area"
+  },
+  {
+   "name": "Gavaravaram",
+   "slug": "gavaravaram"
+  },
+  {
+   "name": "Chodimella",
+   "slug": "chodimella"
+  },
+  {
+   "name": "Southern Locks",
+   "slug": "southern-locks"
+  }
+ ],
+ "ongole": [
+  {
+   "name": "Lawyerpet",
+   "slug": "lawyerpet"
+  },
+  {
+   "name": "Bhagya Nagar",
+   "slug": "bhagya-nagar"
+  },
+  {
+   "name": "Santhapet",
+   "slug": "santhapet"
+  },
+  {
+   "name": "Trunk Road",
+   "slug": "trunk-road"
+  },
+  {
+   "name": "Kurnool Road",
+   "slug": "kurnool-road"
+  },
+  {
+   "name": "Mangamoor Road",
+   "slug": "mangamoor-road"
+  },
+  {
+   "name": "Anjaiah Road",
+   "slug": "anjaiah-road"
+  },
+  {
+   "name": "Housing Board Colony",
+   "slug": "housing-board-colony"
+  },
+  {
+   "name": "Ramnagar",
+   "slug": "ramnagar"
+  },
+  {
+   "name": "Sujatha Nagar",
+   "slug": "sujatha-nagar"
+  },
+  {
+   "name": "Gopal Nagar",
+   "slug": "gopal-nagar"
+  },
+  {
+   "name": "Pellur",
+   "slug": "pellur"
+  },
+  {
+   "name": "Kothapatnam Road",
+   "slug": "kothapatnam-road"
+  },
+  {
+   "name": "Mukthinuthalapadu",
+   "slug": "mukthinuthalapadu"
+  },
+  {
+   "name": "RIMS Area",
+   "slug": "rims-area"
+  }
+ ],
+ "chittoor": [
+  {
+   "name": "Kongareddy Palli",
+   "slug": "kongareddy-palli"
+  },
+  {
+   "name": "Greamspet",
+   "slug": "greamspet"
+  },
+  {
+   "name": "Mittoor",
+   "slug": "mittoor"
+  },
+  {
+   "name": "Murakambattu",
+   "slug": "murakambattu"
+  },
+  {
+   "name": "Tirupati Road",
+   "slug": "tirupati-road"
+  },
+  {
+   "name": "Kattamanchi",
+   "slug": "kattamanchi"
+  },
+  {
+   "name": "Santapet",
+   "slug": "santapet"
+  },
+  {
+   "name": "Doddapuram",
+   "slug": "doddapuram"
+  },
+  {
+   "name": "Church Gattu Area",
+   "slug": "church-gattu-area"
+  },
+  {
+   "name": "Vellore Road",
+   "slug": "vellore-road"
+  },
+  {
+   "name": "High School Area",
+   "slug": "high-school-area"
+  },
+  {
+   "name": "PCR College Area",
+   "slug": "pcr-college-area"
+  },
+  {
+   "name": "Thotapalyam",
+   "slug": "thotapalyam"
+  },
+  {
+   "name": "Janakarapalli",
+   "slug": "janakarapalli"
+  },
+  {
+   "name": "Narasimha Nagar",
+   "slug": "narasimha-nagar"
+  }
+ ],
+ "machilipatnam": [
+  {
+   "name": "Robertsonpet",
+   "slug": "robertsonpet"
+  },
+  {
+   "name": "Chilakalapudi",
+   "slug": "chilakalapudi"
+  },
+  {
+   "name": "Noble Colony",
+   "slug": "noble-colony"
+  },
+  {
+   "name": "Javvarpet",
+   "slug": "javvarpet"
+  },
+  {
+   "name": "Buttayapeta",
+   "slug": "buttayapeta"
+  },
+  {
+   "name": "Godugupeta",
+   "slug": "godugupeta"
+  },
+  {
+   "name": "Paraspet",
+   "slug": "paraspet"
+  },
+  {
+   "name": "Sukarlabad",
+   "slug": "sukarlabad"
+  },
+  {
+   "name": "Kojjillipeta",
+   "slug": "kojjillipeta"
+  },
+  {
+   "name": "Tarakaturu",
+   "slug": "tarakaturu"
+  },
+  {
+   "name": "Campbell Peta",
+   "slug": "campbell-peta"
+  },
+  {
+   "name": "Edepalli",
+   "slug": "edepalli"
+  },
+  {
+   "name": "Razole Road Area",
+   "slug": "razole-road-area"
+  },
+  {
+   "name": "Baldwin Area",
+   "slug": "baldwin-area"
+  },
+  {
+   "name": "Hussainpalem",
+   "slug": "hussainpalem"
+  }
+ ],
+ "srikakulam": [
+  {
+   "name": "PN Colony",
+   "slug": "pn-colony"
+  },
+  {
+   "name": "Day & Night Junction",
+   "slug": "day-and-night-junction"
+  },
+  {
+   "name": "New Colony",
+   "slug": "new-colony"
+  },
+  {
+   "name": "Balaga",
+   "slug": "balaga"
+  },
+  {
+   "name": "Arasavalli Area",
+   "slug": "arasavalli-area"
+  },
+  {
+   "name": "Gujarathipeta",
+   "slug": "gujarathipeta"
+  },
+  {
+   "name": "Illisupuram",
+   "slug": "illisupuram"
+  },
+  {
+   "name": "Potti Sriramulu Nagar",
+   "slug": "potti-sriramulu-nagar"
+  },
+  {
+   "name": "Peddapaddu",
+   "slug": "peddapaddu"
+  },
+  {
+   "name": "Khazipeta",
+   "slug": "khazipeta"
+  },
+  {
+   "name": "RTC Complex Area",
+   "slug": "rtc-complex-area"
+  },
+  {
+   "name": "Visakha A-Colony",
+   "slug": "visakha-a-colony"
+  },
+  {
+   "name": "HUDCO Colony",
+   "slug": "hudco-colony"
+  },
+  {
+   "name": "Kotta Road",
+   "slug": "kotta-road"
+  },
+  {
+   "name": "Amudalavalasa Road",
+   "slug": "amudalavalasa-road"
+  }
+ ],
+ "vizianagaram": [
+  {
+   "name": "Cantonment",
+   "slug": "cantonment"
+  },
+  {
+   "name": "Phoolbagh",
+   "slug": "phoolbagh"
+  },
+  {
+   "name": "Balaji Nagar",
+   "slug": "balaji-nagar"
+  },
+  {
+   "name": "Ring Road Area",
+   "slug": "ring-road-area"
+  },
+  {
+   "name": "RTC Complex Area",
+   "slug": "rtc-complex-area"
+  },
+  {
+   "name": "Dasannapeta",
+   "slug": "dasannapeta"
+  },
+  {
+   "name": "Baba Mettu",
+   "slug": "baba-mettu"
+  },
+  {
+   "name": "KL Puram",
+   "slug": "kl-puram"
+  },
+  {
+   "name": "Jammu Narayana Puram",
+   "slug": "jammu-narayana-puram"
+  },
+  {
+   "name": "Vuda Colony",
+   "slug": "vuda-colony"
+  },
+  {
+   "name": "Kothapeta",
+   "slug": "kothapeta"
+  },
+  {
+   "name": "Contessa Area",
+   "slug": "contessa-area"
+  },
+  {
+   "name": "Jonnaguddi",
+   "slug": "jonnaguddi"
+  },
+  {
+   "name": "Dupada",
+   "slug": "dupada"
+  },
+  {
+   "name": "Dharmapuri",
+   "slug": "dharmapuri"
+  }
+ ],
+ "nandyal": [
+  {
+   "name": "Srinivasa Nagar",
+   "slug": "srinivasa-nagar"
+  },
+  {
+   "name": "Sanjeeva Nagar",
+   "slug": "sanjeeva-nagar"
+  },
+  {
+   "name": "NGO Colony",
+   "slug": "ngo-colony"
+  },
+  {
+   "name": "Tekke",
+   "slug": "tekke"
+  },
+  {
+   "name": "Nunepalle",
+   "slug": "nunepalle"
+  },
+  {
+   "name": "Padmavathi Nagar",
+   "slug": "padmavathi-nagar"
+  },
+  {
+   "name": "Moolasagaram",
+   "slug": "moolasagaram"
+  },
+  {
+   "name": "Saleem Nagar",
+   "slug": "saleem-nagar"
+  },
+  {
+   "name": "Devanagar",
+   "slug": "devanagar"
+  },
+  {
+   "name": "Rythu Nagaram",
+   "slug": "rythu-nagaram"
+  },
+  {
+   "name": "Chamundeshwari Nagar",
+   "slug": "chamundeshwari-nagar"
+  },
+  {
+   "name": "SPG Grounds Area",
+   "slug": "spg-grounds-area"
+  },
+  {
+   "name": "Bornapalli",
+   "slug": "bornapalli"
+  },
+  {
+   "name": "Atmakur Road",
+   "slug": "atmakur-road"
+  },
+  {
+   "name": "Harinath Nagar",
+   "slug": "harinath-nagar"
+  }
+ ],
+ "madanapalle": [
+  {
+   "name": "CTO Colony",
+   "slug": "cto-colony"
+  },
+  {
+   "name": "Society Colony",
+   "slug": "society-colony"
+  },
+  {
+   "name": "Teacher's Colony",
+   "slug": "teachers-colony"
+  },
+  {
+   "name": "Bangalore Road",
+   "slug": "bangalore-road"
+  },
+  {
+   "name": "Kadiri Road",
+   "slug": "kadiri-road"
+  },
+  {
+   "name": "Anantapur Road",
+   "slug": "anantapur-road"
+  },
+  {
+   "name": "Neeruguttu Palli",
+   "slug": "neeruguttu-palli"
+  },
+  {
+   "name": "Gresi Peta",
+   "slug": "gresi-peta"
+  },
+  {
+   "name": "Post Office Area",
+   "slug": "post-office-area"
+  },
+  {
+   "name": "Industrial Estate",
+   "slug": "industrial-estate"
+  },
+  {
+   "name": "Nimmanapalli Road",
+   "slug": "nimmanapalli-road"
+  },
+  {
+   "name": "Mittameeda Palli",
+   "slug": "mittameeda-palli"
+  },
+  {
+   "name": "Basani Konda",
+   "slug": "basani-konda"
+  },
+  {
+   "name": "Kollabylu",
+   "slug": "kollabylu"
+  },
+  {
+   "name": "Vinayaka Nagar",
+   "slug": "vinayaka-nagar"
+  }
+ ],
+ "proddatur": [
+  {
+   "name": "YMR Colony",
+   "slug": "ymr-colony"
+  },
+  {
+   "name": "Rameshwaram",
+   "slug": "rameshwaram"
+  },
+  {
+   "name": "Holmespet",
+   "slug": "holmespet"
+  },
+  {
+   "name": "Korrapadu Road",
+   "slug": "korrapadu-road"
+  },
+  {
+   "name": "Mydukur Road",
+   "slug": "mydukur-road"
+  },
+  {
+   "name": "Bollavaram",
+   "slug": "bollavaram"
+  },
+  {
+   "name": "Modameedapalli",
+   "slug": "modameedapalli"
+  },
+  {
+   "name": "Jammalamadugu Road",
+   "slug": "jammalamadugu-road"
+  },
+  {
+   "name": "Sivalayam Street Area",
+   "slug": "sivalayam-street-area"
+  },
+  {
+   "name": "Rajiv Nagar",
+   "slug": "rajiv-nagar"
+  },
+  {
+   "name": "Kothapeta",
+   "slug": "kothapeta"
+  },
+  {
+   "name": "Dorasanipalli",
+   "slug": "dorasanipalli"
+  },
+  {
+   "name": "TGV Nagar",
+   "slug": "tgv-nagar"
+  },
+  {
+   "name": "Gautami Nagar",
+   "slug": "gautami-nagar"
+  },
+  {
+   "name": "Chennur Bus Stand Area",
+   "slug": "chennur-bus-stand-area"
+  }
+ ],
+ "bhimavaram": [
+  {
+   "name": "Gunupudi",
+   "slug": "gunupudi"
+  },
+  {
+   "name": "Rayalam",
+   "slug": "rayalam"
+  },
+  {
+   "name": "Chinamiram",
+   "slug": "chinamiram"
+  },
+  {
+   "name": "J P Road",
+   "slug": "j-p-road"
+  },
+  {
+   "name": "Mavullamma Temple Area",
+   "slug": "mavullamma-temple-area"
+  },
+  {
+   "name": "Pippara Road",
+   "slug": "pippara-road"
+  },
+  {
+   "name": "Somaram",
+   "slug": "somaram"
+  },
+  {
+   "name": "Vendra",
+   "slug": "vendra"
+  },
+  {
+   "name": "Narasimha Nagar",
+   "slug": "narasimha-nagar"
+  },
+  {
+   "name": "Housing Board Colony",
+   "slug": "housing-board-colony"
+  },
+  {
+   "name": "Balusumoodi",
+   "slug": "balusumoodi"
+  },
+  {
+   "name": "Dirusumarru Road",
+   "slug": "dirusumarru-road"
+  },
+  {
+   "name": "Gollavanitippa Road",
+   "slug": "gollavanitippa-road"
+  },
+  {
+   "name": "DNR College Area",
+   "slug": "dnr-college-area"
+  },
+  {
+   "name": "Chintalapudi Road",
+   "slug": "chintalapudi-road"
+  }
+ ],
+ "hyderabad": [
+  {
+   "name": "Jubilee Hills",
+   "slug": "jubilee-hills"
+  },
+  {
+   "name": "Banjara Hills",
+   "slug": "banjara-hills"
+  },
+  {
+   "name": "Gachibowli",
+   "slug": "gachibowli"
+  },
+  {
+   "name": "Madhapur",
+   "slug": "madhapur"
+  },
+  {
+   "name": "Kondapur",
+   "slug": "kondapur"
+  },
+  {
+   "name": "Hitech City",
+   "slug": "hitech-city"
+  },
+  {
+   "name": "Kukatpally",
+   "slug": "kukatpally"
+  },
+  {
+   "name": "Ameerpet",
+   "slug": "ameerpet"
+  },
+  {
+   "name": "Secunderabad",
+   "slug": "secunderabad"
+  },
+  {
+   "name": "Dilsukhnagar",
+   "slug": "dilsukhnagar"
+  },
+  {
+   "name": "Begumpet",
+   "slug": "begumpet"
+  },
+  {
+   "name": "Manikonda",
+   "slug": "manikonda"
+  },
+  {
+   "name": "Miyapur",
+   "slug": "miyapur"
+  },
+  {
+   "name": "Uppal",
+   "slug": "uppal"
+  },
+  {
+   "name": "Himayatnagar",
+   "slug": "himayatnagar"
+  },
+  {
+   "name": "Kokapet",
+   "slug": "kokapet"
+  },
+  {
+   "name": "Narsingi",
+   "slug": "narsingi"
+  },
+  {
+   "name": "Financial District",
+   "slug": "financial-district"
+  },
+  {
+   "name": "Tellapur",
+   "slug": "tellapur"
+  },
+  {
+   "name": "Nallagandla",
+   "slug": "nallagandla"
+  },
+  {
+   "name": "Bachupally",
+   "slug": "bachupally"
+  },
+  {
+   "name": "Kompally",
+   "slug": "kompally"
+  },
+  {
+   "name": "Mokila",
+   "slug": "mokila"
+  },
+  {
+   "name": "Gopanpally",
+   "slug": "gopanpally"
+  },
+  {
+   "name": "Shaikpet",
+   "slug": "shaikpet"
+  },
+  {
+   "name": "Attapur",
+   "slug": "attapur"
+  },
+  {
+   "name": "LB Nagar",
+   "slug": "lb-nagar"
+  },
+  {
+   "name": "Sainikpuri",
+   "slug": "sainikpuri"
+  },
+  {
+   "name": "Alwal",
+   "slug": "alwal"
+  },
+  {
+   "name": "Shamshabad",
+   "slug": "shamshabad"
+  }
+ ],
+ "nirmal": [
+  {
+   "name": "Mancherial Road",
+   "slug": "mancherial-road"
+  },
+  {
+   "name": "Khanapur Road",
+   "slug": "khanapur-road"
+  },
+  {
+   "name": "Bhainsa Road",
+   "slug": "bhainsa-road"
+  },
+  {
+   "name": "Shivaji Nagar",
+   "slug": "shivaji-nagar"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Buddha Nagar",
+   "slug": "buddha-nagar"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Natraj Nagar",
+   "slug": "natraj-nagar"
+  },
+  {
+   "name": "AN Reddy Colony",
+   "slug": "an-reddy-colony"
+  },
+  {
+   "name": "Venkatapur Area",
+   "slug": "venkatapur-area"
+  },
+  {
+   "name": "Sofinagar",
+   "slug": "sofinagar"
+  },
+  {
+   "name": "Collectorate Area",
+   "slug": "collectorate-area"
+  },
+  {
+   "name": "Devarakonda Area",
+   "slug": "devarakonda-area"
+  },
+  {
+   "name": "Harihara Nagar",
+   "slug": "harihara-nagar"
+  },
+  {
+   "name": "Housing Board Colony",
+   "slug": "housing-board-colony"
+  }
+ ],
+ "warangal": [
+  {
+   "name": "Hanamkonda",
+   "slug": "hanamkonda"
+  },
+  {
+   "name": "Kazipet Junction",
+   "slug": "kazipet-junction"
+  },
+  {
+   "name": "Subedari",
+   "slug": "subedari"
+  },
+  {
+   "name": "Naimnagar",
+   "slug": "naimnagar"
+  },
+  {
+   "name": "Hunter Road",
+   "slug": "hunter-road"
+  },
+  {
+   "name": "Adalat Centre",
+   "slug": "adalat-centre"
+  },
+  {
+   "name": "Waddepally",
+   "slug": "waddepally"
+  },
+  {
+   "name": "Girmajipet",
+   "slug": "girmajipet"
+  },
+  {
+   "name": "Kishanpura",
+   "slug": "kishanpura"
+  },
+  {
+   "name": "Warangal Chowrasta",
+   "slug": "warangal-chowrasta"
+  },
+  {
+   "name": "Lashkar Bazar",
+   "slug": "lashkar-bazar"
+  },
+  {
+   "name": "Pochamma Maidan",
+   "slug": "pochamma-maidan"
+  },
+  {
+   "name": "Gopalapuram",
+   "slug": "gopalapuram"
+  },
+  {
+   "name": "Mulugu Road",
+   "slug": "mulugu-road"
+  },
+  {
+   "name": "Enumamula",
+   "slug": "enumamula"
+  }
+ ],
+ "nizamabad": [
+  {
+   "name": "Khaleelwadi",
+   "slug": "khaleelwadi"
+  },
+  {
+   "name": "Kanteshwar",
+   "slug": "kanteshwar"
+  },
+  {
+   "name": "Vinayak Nagar",
+   "slug": "vinayak-nagar"
+  },
+  {
+   "name": "Mubaraknagar",
+   "slug": "mubaraknagar"
+  },
+  {
+   "name": "Bodhan Road",
+   "slug": "bodhan-road"
+  },
+  {
+   "name": "Armoor Road",
+   "slug": "armoor-road"
+  },
+  {
+   "name": "Pragathi Nagar",
+   "slug": "pragathi-nagar"
+  },
+  {
+   "name": "Nyalkal Road",
+   "slug": "nyalkal-road"
+  },
+  {
+   "name": "Shivaji Nagar",
+   "slug": "shivaji-nagar"
+  },
+  {
+   "name": "Barkatpura",
+   "slug": "barkatpura"
+  },
+  {
+   "name": "Anand Nagar",
+   "slug": "anand-nagar"
+  },
+  {
+   "name": "Namdev Wada",
+   "slug": "namdev-wada"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Devi Road",
+   "slug": "devi-road"
+  },
+  {
+   "name": "Railway Station Area",
+   "slug": "railway-station-area"
+  }
+ ],
+ "karimnagar": [
+  {
+   "name": "Bhagya Nagar",
+   "slug": "bhagya-nagar"
+  },
+  {
+   "name": "Jyothi Nagar",
+   "slug": "jyothi-nagar"
+  },
+  {
+   "name": "Mukarampura",
+   "slug": "mukarampura"
+  },
+  {
+   "name": "Mankammathota",
+   "slug": "mankammathota"
+  },
+  {
+   "name": "Kothirampur",
+   "slug": "kothirampur"
+  },
+  {
+   "name": "Collectorate Area",
+   "slug": "collectorate-area"
+  },
+  {
+   "name": "Jagtial Road",
+   "slug": "jagtial-road"
+  },
+  {
+   "name": "Tower Circle",
+   "slug": "tower-circle"
+  },
+  {
+   "name": "Court Road",
+   "slug": "court-road"
+  },
+  {
+   "name": "Vavilalapally",
+   "slug": "vavilalapally"
+  },
+  {
+   "name": "Kashmirgadda",
+   "slug": "kashmirgadda"
+  },
+  {
+   "name": "Sapthagiri Colony",
+   "slug": "sapthagiri-colony"
+  },
+  {
+   "name": "Chaitanyapuri",
+   "slug": "chaitanyapuri"
+  },
+  {
+   "name": "Rekurthi",
+   "slug": "rekurthi"
+  },
+  {
+   "name": "Alugunoor",
+   "slug": "alugunoor"
+  }
+ ],
+ "khammam": [
+  {
+   "name": "Wyra Road",
+   "slug": "wyra-road"
+  },
+  {
+   "name": "Yellandu X Road",
+   "slug": "yellandu-x-road"
+  },
+  {
+   "name": "Mamillagudem",
+   "slug": "mamillagudem"
+  },
+  {
+   "name": "Khanapuram Haveli",
+   "slug": "khanapuram-haveli"
+  },
+  {
+   "name": "Rotari Nagar",
+   "slug": "rotari-nagar"
+  },
+  {
+   "name": "Balaji Nagar",
+   "slug": "balaji-nagar"
+  },
+  {
+   "name": "Bank Colony",
+   "slug": "bank-colony"
+  },
+  {
+   "name": "Gandhi Chowk",
+   "slug": "gandhi-chowk"
+  },
+  {
+   "name": "Jubilee Pura",
+   "slug": "jubilee-pura"
+  },
+  {
+   "name": "NST Road",
+   "slug": "nst-road"
+  },
+  {
+   "name": "Nayabazar",
+   "slug": "nayabazar"
+  },
+  {
+   "name": "NSP Colony",
+   "slug": "nsp-colony"
+  },
+  {
+   "name": "Ricemill Area",
+   "slug": "ricemill-area"
+  },
+  {
+   "name": "Sanjeeva Nagar",
+   "slug": "sanjeeva-nagar"
+  },
+  {
+   "name": "Mustafa Nagar",
+   "slug": "mustafa-nagar"
+  }
+ ],
+ "ramagundam": [
+  {
+   "name": "Godavarikhani Chowrasta",
+   "slug": "godavarikhani-chowrasta"
+  },
+  {
+   "name": "NTPC Township",
+   "slug": "ntpc-township"
+  },
+  {
+   "name": "Laxmi Nagar",
+   "slug": "laxmi-nagar"
+  },
+  {
+   "name": "GM Colony",
+   "slug": "gm-colony"
+  },
+  {
+   "name": "FCI Township",
+   "slug": "fci-township"
+  },
+  {
+   "name": "Five Incline Area",
+   "slug": "five-incline-area"
+  },
+  {
+   "name": "Janagaon Area",
+   "slug": "janagaon-area"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Vithal Nagar",
+   "slug": "vithal-nagar"
+  },
+  {
+   "name": "Medipalli",
+   "slug": "medipalli"
+  },
+  {
+   "name": "Malkapur",
+   "slug": "malkapur"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Subash Nagar",
+   "slug": "subash-nagar"
+  },
+  {
+   "name": "Raghavapur",
+   "slug": "raghavapur"
+  },
+  {
+   "name": "Industrial Area",
+   "slug": "industrial-area"
+  }
+ ],
+ "mahbubnagar": [
+  {
+   "name": "Christian Pally",
+   "slug": "christian-pally"
+  },
+  {
+   "name": "Boyapally",
+   "slug": "boyapally"
+  },
+  {
+   "name": "Yenugonda",
+   "slug": "yenugonda"
+  },
+  {
+   "name": "Mettugadda",
+   "slug": "mettugadda"
+  },
+  {
+   "name": "One Town",
+   "slug": "one-town"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "Srinivasa Colony",
+   "slug": "srinivasa-colony"
+  },
+  {
+   "name": "Hanumanpura",
+   "slug": "hanumanpura"
+  },
+  {
+   "name": "Appannapally",
+   "slug": "appannapally"
+  },
+  {
+   "name": "Padmavathi Colony",
+   "slug": "padmavathi-colony"
+  },
+  {
+   "name": "Raichur Road",
+   "slug": "raichur-road"
+  },
+  {
+   "name": "Station Road",
+   "slug": "station-road"
+  },
+  {
+   "name": "New Town",
+   "slug": "new-town"
+  },
+  {
+   "name": "BK Reddy Colony",
+   "slug": "bk-reddy-colony"
+  },
+  {
+   "name": "Veerannapet",
+   "slug": "veerannapet"
+  }
+ ],
+ "nalgonda": [
+  {
+   "name": "Ramagiri",
+   "slug": "ramagiri"
+  },
+  {
+   "name": "Shivaji Nagar",
+   "slug": "shivaji-nagar"
+  },
+  {
+   "name": "Hyderabad Road",
+   "slug": "hyderabad-road"
+  },
+  {
+   "name": "Devarakonda Road",
+   "slug": "devarakonda-road"
+  },
+  {
+   "name": "Clock Tower Area",
+   "slug": "clock-tower-area"
+  },
+  {
+   "name": "Meerbagh Colony",
+   "slug": "meerbagh-colony"
+  },
+  {
+   "name": "VT Colony",
+   "slug": "vt-colony"
+  },
+  {
+   "name": "Subhash Nagar",
+   "slug": "subhash-nagar"
+  },
+  {
+   "name": "Prakasham Bazar",
+   "slug": "prakasham-bazar"
+  },
+  {
+   "name": "NG College Area",
+   "slug": "ng-college-area"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Manyamchalma",
+   "slug": "manyamchalma"
+  },
+  {
+   "name": "Beat Market",
+   "slug": "beat-market"
+  },
+  {
+   "name": "Maruthi Nagar",
+   "slug": "maruthi-nagar"
+  },
+  {
+   "name": "Kanagal Road",
+   "slug": "kanagal-road"
+  }
+ ],
+ "adilabad": [
+  {
+   "name": "Dasnapur",
+   "slug": "dasnapur"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Bhuktapur",
+   "slug": "bhuktapur"
+  },
+  {
+   "name": "KRK Colony",
+   "slug": "krk-colony"
+  },
+  {
+   "name": "Brahmanwadi",
+   "slug": "brahmanwadi"
+  },
+  {
+   "name": "Collectorate Complex Area",
+   "slug": "collectorate-complex-area"
+  },
+  {
+   "name": "Cinema Road",
+   "slug": "cinema-road"
+  },
+  {
+   "name": "Mavala",
+   "slug": "mavala"
+  },
+  {
+   "name": "Belluri Road",
+   "slug": "belluri-road"
+  },
+  {
+   "name": "Kailash Nagar",
+   "slug": "kailash-nagar"
+  },
+  {
+   "name": "Dwaraka Nagar",
+   "slug": "dwaraka-nagar"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "Vinayak Nagar",
+   "slug": "vinayak-nagar"
+  },
+  {
+   "name": "Rickshaw Colony",
+   "slug": "rickshaw-colony"
+  },
+  {
+   "name": "Teacher's Colony",
+   "slug": "teachers-colony"
+  }
+ ],
+ "siddipet": [
+  {
+   "name": "Ensanpally Road",
+   "slug": "ensanpally-road"
+  },
+  {
+   "name": "Hyderabad Road",
+   "slug": "hyderabad-road"
+  },
+  {
+   "name": "Medak Road",
+   "slug": "medak-road"
+  },
+  {
+   "name": "Mustabad Road",
+   "slug": "mustabad-road"
+  },
+  {
+   "name": "Subash Nagar",
+   "slug": "subash-nagar"
+  },
+  {
+   "name": "Bharath Nagar",
+   "slug": "bharath-nagar"
+  },
+  {
+   "name": "Housing Board Colony",
+   "slug": "housing-board-colony"
+  },
+  {
+   "name": "Shivaji Nagar",
+   "slug": "shivaji-nagar"
+  },
+  {
+   "name": "Prashanth Nagar",
+   "slug": "prashanth-nagar"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Kalyani Nagar",
+   "slug": "kalyani-nagar"
+  },
+  {
+   "name": "Court Area",
+   "slug": "court-area"
+  },
+  {
+   "name": "Narsapur Area",
+   "slug": "narsapur-area"
+  },
+  {
+   "name": "Ponnala",
+   "slug": "ponnala"
+  },
+  {
+   "name": "Integrated Market Area",
+   "slug": "integrated-market-area"
+  }
+ ],
+ "miryalaguda": [
+  {
+   "name": "Sagar Road",
+   "slug": "sagar-road"
+  },
+  {
+   "name": "Nalgonda Road",
+   "slug": "nalgonda-road"
+  },
+  {
+   "name": "Reddy Colony",
+   "slug": "reddy-colony"
+  },
+  {
+   "name": "Hanumanpet",
+   "slug": "hanumanpet"
+  },
+  {
+   "name": "Sita Nagar",
+   "slug": "sita-nagar"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "NTR Nagar",
+   "slug": "ntr-nagar"
+  },
+  {
+   "name": "Rajiv Nagar",
+   "slug": "rajiv-nagar"
+  },
+  {
+   "name": "Housing Board Colony",
+   "slug": "housing-board-colony"
+  },
+  {
+   "name": "Court Area",
+   "slug": "court-area"
+  },
+  {
+   "name": "Venkateshwara Colony",
+   "slug": "venkateshwara-colony"
+  },
+  {
+   "name": "Krishna Nagar",
+   "slug": "krishna-nagar"
+  },
+  {
+   "name": "Industrial Estate Area",
+   "slug": "industrial-estate-area"
+  },
+  {
+   "name": "Rice Millers Colony",
+   "slug": "rice-millers-colony"
+  }
+ ],
+ "suryapet": [
+  {
+   "name": "Kudakuda Road",
+   "slug": "kudakuda-road"
+  },
+  {
+   "name": "Khammam Road",
+   "slug": "khammam-road"
+  },
+  {
+   "name": "Jangaon Road",
+   "slug": "jangaon-road"
+  },
+  {
+   "name": "Balaji Nagar",
+   "slug": "balaji-nagar"
+  },
+  {
+   "name": "MG Road",
+   "slug": "mg-road"
+  },
+  {
+   "name": "Vidya Nagar",
+   "slug": "vidya-nagar"
+  },
+  {
+   "name": "Court Area",
+   "slug": "court-area"
+  },
+  {
+   "name": "PSR Bazar",
+   "slug": "psr-bazar"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Tirumala Nagar",
+   "slug": "tirumala-nagar"
+  },
+  {
+   "name": "Srinagar Colony",
+   "slug": "srinagar-colony"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Tech Tower Area",
+   "slug": "tech-tower-area"
+  },
+  {
+   "name": "Kodad Road Junction",
+   "slug": "kodad-road-junction"
+  },
+  {
+   "name": "Bhanupuri Colony",
+   "slug": "bhanupuri-colony"
+  }
+ ],
+ "jagtial": [
+  {
+   "name": "Puranipet",
+   "slug": "puranipet"
+  },
+  {
+   "name": "Dharoor Camp",
+   "slug": "dharoor-camp"
+  },
+  {
+   "name": "Nizamabad Road",
+   "slug": "nizamabad-road"
+  },
+  {
+   "name": "Karimnagar Road",
+   "slug": "karimnagar-road"
+  },
+  {
+   "name": "Korutla Road",
+   "slug": "korutla-road"
+  },
+  {
+   "name": "Subash Nagar",
+   "slug": "subash-nagar"
+  },
+  {
+   "name": "Krishna Nagar",
+   "slug": "krishna-nagar"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "Hanuman Wada",
+   "slug": "hanuman-wada"
+  },
+  {
+   "name": "Vani Nagar",
+   "slug": "vani-nagar"
+  },
+  {
+   "name": "Tower Circle Area",
+   "slug": "tower-circle-area"
+  },
+  {
+   "name": "New Abadi",
+   "slug": "new-abadi"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Integrated Market Area",
+   "slug": "integrated-market-area"
+  }
+ ],
+ "mancherial": [
+  {
+   "name": "ACC Colony",
+   "slug": "acc-colony"
+  },
+  {
+   "name": "IB Chowrasta",
+   "slug": "ib-chowrasta"
+  },
+  {
+   "name": "Bellampally Road",
+   "slug": "bellampally-road"
+  },
+  {
+   "name": "College Road",
+   "slug": "college-road"
+  },
+  {
+   "name": "Laxmi Nagar",
+   "slug": "laxmi-nagar"
+  },
+  {
+   "name": "Ganga Nagar",
+   "slug": "ganga-nagar"
+  },
+  {
+   "name": "Hamali Wada",
+   "slug": "hamali-wada"
+  },
+  {
+   "name": "Rajiv Nagar",
+   "slug": "rajiv-nagar"
+  },
+  {
+   "name": "Chintalapalli",
+   "slug": "chintalapalli"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Boyawada",
+   "slug": "boyawada"
+  },
+  {
+   "name": "Naspur Area",
+   "slug": "naspur-area"
+  },
+  {
+   "name": "Godavari Road",
+   "slug": "godavari-road"
+  },
+  {
+   "name": "CCC Naspur",
+   "slug": "ccc-naspur"
+  }
+ ],
+ "kamareddy": [
+  {
+   "name": "Nizamabad Road",
+   "slug": "nizamabad-road"
+  },
+  {
+   "name": "Hyderabad Road",
+   "slug": "hyderabad-road"
+  },
+  {
+   "name": "Station Road",
+   "slug": "station-road"
+  },
+  {
+   "name": "Subash Nagar",
+   "slug": "subash-nagar"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "Vidya Nagar",
+   "slug": "vidya-nagar"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Tekrial Area",
+   "slug": "tekrial-area"
+  },
+  {
+   "name": "Devanpally",
+   "slug": "devanpally"
+  },
+  {
+   "name": "Kaloji Nagar",
+   "slug": "kaloji-nagar"
+  },
+  {
+   "name": "NGO Colony",
+   "slug": "ngo-colony"
+  },
+  {
+   "name": "Integrated Market Road",
+   "slug": "integrated-market-road"
+  },
+  {
+   "name": "Banswada Road",
+   "slug": "banswada-road"
+  },
+  {
+   "name": "Adarsh Nagar",
+   "slug": "adarsh-nagar"
+  }
+ ],
+ "bhongir": [
+  {
+   "name": "Hyderabad Highway Corridor",
+   "slug": "hyderabad-highway-corridor"
+  },
+  {
+   "name": "Yadadri Temple Road",
+   "slug": "yadadri-temple-road"
+  },
+  {
+   "name": "Rayagiri",
+   "slug": "rayagiri"
+  },
+  {
+   "name": "Subash Nagar",
+   "slug": "subash-nagar"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Station Road",
+   "slug": "station-road"
+  },
+  {
+   "name": "Court Area",
+   "slug": "court-area"
+  },
+  {
+   "name": "Valigonda Road",
+   "slug": "valigonda-road"
+  },
+  {
+   "name": "Jagdevpur Road",
+   "slug": "jagdevpur-road"
+  },
+  {
+   "name": "Brahmanwadi",
+   "slug": "brahmanwadi"
+  },
+  {
+   "name": "Rajiv Nagar",
+   "slug": "rajiv-nagar"
+  },
+  {
+   "name": "Housing Board Area",
+   "slug": "housing-board-area"
+  },
+  {
+   "name": "Teacher's Colony",
+   "slug": "teachers-colony"
+  },
+  {
+   "name": "Industrial Estate Area",
+   "slug": "industrial-estate-area"
+  }
+ ],
+ "sangareddy": [
+  {
+   "name": "IIT Kandi Area",
+   "slug": "iit-kandi-area"
+  },
+  {
+   "name": "Pothireddypally Chowrasta",
+   "slug": "pothireddypally-chowrasta"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "NGO Colony",
+   "slug": "ngo-colony"
+  },
+  {
+   "name": "Vidya Nagar",
+   "slug": "vidya-nagar"
+  },
+  {
+   "name": "Old Sangareddy",
+   "slug": "old-sangareddy"
+  },
+  {
+   "name": "Hyderabad Road",
+   "slug": "hyderabad-road"
+  },
+  {
+   "name": "Sadashivpet Road",
+   "slug": "sadashivpet-road"
+  },
+  {
+   "name": "Collectorate Area",
+   "slug": "collectorate-area"
+  },
+  {
+   "name": "Tara College Area",
+   "slug": "tara-college-area"
+  },
+  {
+   "name": "Defense Colony",
+   "slug": "defense-colony"
+  },
+  {
+   "name": "Sai Nagar",
+   "slug": "sai-nagar"
+  },
+  {
+   "name": "Isnapur Corridor",
+   "slug": "isnapur-corridor"
+  },
+  {
+   "name": "Bypass Road Area",
+   "slug": "bypass-road-area"
+  }
+ ],
+ "bodhan": [
+  {
+   "name": "Rakaspet",
+   "slug": "rakaspet"
+  },
+  {
+   "name": "Shakar Nagar",
+   "slug": "shakar-nagar"
+  },
+  {
+   "name": "Nizamabad Road",
+   "slug": "nizamabad-road"
+  },
+  {
+   "name": "Achampally Road",
+   "slug": "achampally-road"
+  },
+  {
+   "name": "Subash Nagar",
+   "slug": "subash-nagar"
+  },
+  {
+   "name": "Ambedkar Nagar",
+   "slug": "ambedkar-nagar"
+  },
+  {
+   "name": "Pandu Chowrasta Area",
+   "slug": "pandu-chowrasta-area"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Gouthami Nagar",
+   "slug": "gouthami-nagar"
+  },
+  {
+   "name": "Station Road",
+   "slug": "station-road"
+  },
+  {
+   "name": "Asif Nagar",
+   "slug": "asif-nagar"
+  },
+  {
+   "name": "Boyawada",
+   "slug": "boyawada"
+  },
+  {
+   "name": "Khajana Colony",
+   "slug": "khajana-colony"
+  },
+  {
+   "name": "Kalyani Nagar",
+   "slug": "kalyani-nagar"
+  },
+  {
+   "name": "Ranjal Road",
+   "slug": "ranjal-road"
+  }
+ ],
+ "kothagudem": [
+  {
+   "name": "Writer Basthee",
+   "slug": "writer-basthee"
+  },
+  {
+   "name": "Coolie Line",
+   "slug": "coolie-line"
+  },
+  {
+   "name": "Babucamp",
+   "slug": "babucamp"
+  },
+  {
+   "name": "Laxmidevipally",
+   "slug": "laxmidevipally"
+  },
+  {
+   "name": "Rudrampur",
+   "slug": "rudrampur"
+  },
+  {
+   "name": "Post Office Area",
+   "slug": "post-office-area"
+  },
+  {
+   "name": "Super Bazar Area",
+   "slug": "super-bazar-area"
+  },
+  {
+   "name": "Bhadrachalam Road",
+   "slug": "bhadrachalam-road"
+  },
+  {
+   "name": "Head Office Area",
+   "slug": "head-office-area"
+  },
+  {
+   "name": "Venkateshwara Colony",
+   "slug": "venkateshwara-colony"
+  },
+  {
+   "name": "MG Road",
+   "slug": "mg-road"
+  },
+  {
+   "name": "Gouthampur",
+   "slug": "gouthampur"
+  },
+  {
+   "name": "Chunchupally",
+   "slug": "chunchupally"
+  },
+  {
+   "name": "Ramavaram",
+   "slug": "ramavaram"
+  },
+  {
+   "name": "Vidyalayam Area",
+   "slug": "vidyalayam-area"
+  }
+ ],
+ "chennai": [
+  {
+   "name": "Adyar",
+   "slug": "adyar"
+  },
+  {
+   "name": "Anna Nagar",
+   "slug": "anna-nagar"
+  },
+  {
+   "name": "T Nagar",
+   "slug": "t-nagar"
+  },
+  {
+   "name": "OMR (Old Mahabalipuram Road)",
+   "slug": "omr-old-mahabalipuram-road"
+  },
+  {
+   "name": "Velachery",
+   "slug": "velachery"
+  },
+  {
+   "name": "Nungambakkam",
+   "slug": "nungambakkam"
+  },
+  {
+   "name": "Mylapore",
+   "slug": "mylapore"
+  },
+  {
+   "name": "Besant Nagar",
+   "slug": "besant-nagar"
+  },
+  {
+   "name": "ECR (East Coast Road)",
+   "slug": "ecr-east-coast-road"
+  },
+  {
+   "name": "Sholinganallur",
+   "slug": "sholinganallur"
+  },
+  {
+   "name": "Tambaram",
+   "slug": "tambaram"
+  },
+  {
+   "name": "Porur",
+   "slug": "porur"
+  },
+  {
+   "name": "Kilpauk",
+   "slug": "kilpauk"
+  },
+  {
+   "name": "Alwarpet",
+   "slug": "alwarpet"
+  },
+  {
+   "name": "Perambur",
+   "slug": "perambur"
+  },
+  {
+   "name": "Boat Club Road",
+   "slug": "boat-club-road"
+  },
+  {
+   "name": "Poes Garden",
+   "slug": "poes-garden"
+  },
+  {
+   "name": "RA Puram",
+   "slug": "ra-puram"
+  },
+  {
+   "name": "Thiruvanmiyur",
+   "slug": "thiruvanmiyur"
+  },
+  {
+   "name": "Perungudi",
+   "slug": "perungudi"
+  },
+  {
+   "name": "Thoraipakkam",
+   "slug": "thoraipakkam"
+  },
+  {
+   "name": "Navalur",
+   "slug": "navalur"
+  },
+  {
+   "name": "Siruseri",
+   "slug": "siruseri"
+  },
+  {
+   "name": "Pallikaranai",
+   "slug": "pallikaranai"
+  },
+  {
+   "name": "Medavakkam",
+   "slug": "medavakkam"
+  },
+  {
+   "name": "Guindy",
+   "slug": "guindy"
+  },
+  {
+   "name": "Mogappair",
+   "slug": "mogappair"
+  },
+  {
+   "name": "Vadapalani",
+   "slug": "vadapalani"
+  },
+  {
+   "name": "Neelankarai",
+   "slug": "neelankarai"
+  },
+  {
+   "name": "Injambakkam",
+   "slug": "injambakkam"
+  }
+ ],
+ "coimbatore": [
+  {
+   "name": "RS Puram",
+   "slug": "rs-puram"
+  },
+  {
+   "name": "Race Course",
+   "slug": "race-course"
+  },
+  {
+   "name": "Gandhipuram",
+   "slug": "gandhipuram"
+  },
+  {
+   "name": "Peelamedu",
+   "slug": "peelamedu"
+  },
+  {
+   "name": "Saravanampatti",
+   "slug": "saravanampatti"
+  },
+  {
+   "name": "Ramanathapuram",
+   "slug": "ramanathapuram"
+  },
+  {
+   "name": "Saibaba Colony",
+   "slug": "saibaba-colony"
+  },
+  {
+   "name": "Vadavalli",
+   "slug": "vadavalli"
+  },
+  {
+   "name": "Singanallur",
+   "slug": "singanallur"
+  },
+  {
+   "name": "Kovaipudur",
+   "slug": "kovaipudur"
+  },
+  {
+   "name": "Thudiyalur",
+   "slug": "thudiyalur"
+  },
+  {
+   "name": "Trichy Road",
+   "slug": "trichy-road"
+  },
+  {
+   "name": "Avinashi Road",
+   "slug": "avinashi-road"
+  },
+  {
+   "name": "Town Hall",
+   "slug": "town-hall"
+  },
+  {
+   "name": "Ganapathy",
+   "slug": "ganapathy"
+  }
+ ],
+ "madurai": [
+  {
+   "name": "Anna Nagar",
+   "slug": "anna-nagar"
+  },
+  {
+   "name": "KK Nagar",
+   "slug": "kk-nagar"
+  },
+  {
+   "name": "Tallakulam",
+   "slug": "tallakulam"
+  },
+  {
+   "name": "Sellur",
+   "slug": "sellur"
+  },
+  {
+   "name": "Koodal Nagar",
+   "slug": "koodal-nagar"
+  },
+  {
+   "name": "Bypass Road",
+   "slug": "bypass-road"
+  },
+  {
+   "name": "Mattuthavani",
+   "slug": "mattuthavani"
+  },
+  {
+   "name": "Simmakkal",
+   "slug": "simmakkal"
+  },
+  {
+   "name": "TVS Nagar",
+   "slug": "tvs-nagar"
+  },
+  {
+   "name": "Subramaniapuram",
+   "slug": "subramaniapuram"
+  },
+  {
+   "name": "Pasumalai",
+   "slug": "pasumalai"
+  },
+  {
+   "name": "Othakadai",
+   "slug": "othakadai"
+  },
+  {
+   "name": "Kalavasal",
+   "slug": "kalavasal"
+  },
+  {
+   "name": "Avaniapuram",
+   "slug": "avaniapuram"
+  },
+  {
+   "name": "Mahalipatti",
+   "slug": "mahalipatti"
+  }
+ ],
+ "tiruchirappalli": [
+  {
+   "name": "Thillai Nagar",
+   "slug": "thillai-nagar"
+  },
+  {
+   "name": "Cantonment",
+   "slug": "cantonment"
+  },
+  {
+   "name": "KK Nagar",
+   "slug": "kk-nagar"
+  },
+  {
+   "name": "Srirangam",
+   "slug": "srirangam"
+  },
+  {
+   "name": "BHEL Township",
+   "slug": "bhel-township"
+  },
+  {
+   "name": "Kattur",
+   "slug": "kattur"
+  },
+  {
+   "name": "Woraiyur",
+   "slug": "woraiyur"
+  },
+  {
+   "name": "Lalgudi Road",
+   "slug": "lalgudi-road"
+  },
+  {
+   "name": "Vayalur Road",
+   "slug": "vayalur-road"
+  },
+  {
+   "name": "TVS Tolgate",
+   "slug": "tvs-tolgate"
+  },
+  {
+   "name": "Central Bus Stand Area",
+   "slug": "central-bus-stand-area"
+  },
+  {
+   "name": "Palakkarai",
+   "slug": "palakkarai"
+  },
+  {
+   "name": "Tennur",
+   "slug": "tennur"
+  },
+  {
+   "name": "Melachintamani",
+   "slug": "melachintamani"
+  },
+  {
+   "name": "Karumandapam",
+   "slug": "karumandapam"
+  }
+ ],
+ "salem": [
+  {
+   "name": "Fairlands",
+   "slug": "fairlands"
+  },
+  {
+   "name": "Alagapuram",
+   "slug": "alagapuram"
+  },
+  {
+   "name": "Hasthampatti",
+   "slug": "hasthampatti"
+  },
+  {
+   "name": "Suramangalam",
+   "slug": "suramangalam"
+  },
+  {
+   "name": "Meyyanur",
+   "slug": "meyyanur"
+  },
+  {
+   "name": "Ammapet",
+   "slug": "ammapet"
+  },
+  {
+   "name": "Gugai",
+   "slug": "gugai"
+  },
+  {
+   "name": "Shevapet",
+   "slug": "shevapet"
+  },
+  {
+   "name": "New Bus Stand Area",
+   "slug": "new-bus-stand-area"
+  },
+  {
+   "name": "Junction Road",
+   "slug": "junction-road"
+  },
+  {
+   "name": "Steel Plant Road",
+   "slug": "steel-plant-road"
+  },
+  {
+   "name": "Kalarampatti",
+   "slug": "kalarampatti"
+  },
+  {
+   "name": "Kannankurichi",
+   "slug": "kannankurichi"
+  },
+  {
+   "name": "Yercaud Foothills",
+   "slug": "yercaud-foothills"
+  },
+  {
+   "name": "Seelanaickenpatti",
+   "slug": "seelanaickenpatti"
+  }
+ ],
+ "tirunelveli": [
+  {
+   "name": "Palayamkottai",
+   "slug": "palayamkottai"
+  },
+  {
+   "name": "Vannarpettai",
+   "slug": "vannarpettai"
+  },
+  {
+   "name": "Perumalpuram",
+   "slug": "perumalpuram"
+  },
+  {
+   "name": "High Ground",
+   "slug": "high-ground"
+  },
+  {
+   "name": "Junction Area",
+   "slug": "junction-area"
+  },
+  {
+   "name": "Melapalayam",
+   "slug": "melapalayam"
+  },
+  {
+   "name": "Thachanallur",
+   "slug": "thachanallur"
+  },
+  {
+   "name": "Pettai",
+   "slug": "pettai"
+  },
+  {
+   "name": "Samathanapuram",
+   "slug": "samathanapuram"
+  },
+  {
+   "name": "NGO Colony",
+   "slug": "ngo-colony"
+  },
+  {
+   "name": "Maharaja Nagar",
+   "slug": "maharaja-nagar"
+  },
+  {
+   "name": "KTC Nagar",
+   "slug": "ktc-nagar"
+  },
+  {
+   "name": "South Bazar",
+   "slug": "south-bazar"
+  },
+  {
+   "name": "Town Area",
+   "slug": "town-area"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  }
+ ],
+ "erode": [
+  {
+   "name": "Perundurai Road",
+   "slug": "perundurai-road"
+  },
+  {
+   "name": "Gandhiji Road",
+   "slug": "gandhiji-road"
+  },
+  {
+   "name": "Sathy Road",
+   "slug": "sathy-road"
+  },
+  {
+   "name": "Brough Road",
+   "slug": "brough-road"
+  },
+  {
+   "name": "Veerappanchatram",
+   "slug": "veerappanchatram"
+  },
+  {
+   "name": "Thindal",
+   "slug": "thindal"
+  },
+  {
+   "name": "Moolapalayam",
+   "slug": "moolapalayam"
+  },
+  {
+   "name": "Karungalpalayam",
+   "slug": "karungalpalayam"
+  },
+  {
+   "name": "Solar Area",
+   "slug": "solar-area"
+  },
+  {
+   "name": "Sampath Nagar",
+   "slug": "sampath-nagar"
+  },
+  {
+   "name": "Kalingarayanpalayam",
+   "slug": "kalingarayanpalayam"
+  },
+  {
+   "name": "Railway Station Area",
+   "slug": "railway-station-area"
+  },
+  {
+   "name": "Surampatti",
+   "slug": "surampatti"
+  },
+  {
+   "name": "Kollampalayam",
+   "slug": "kollampalayam"
+  },
+  {
+   "name": "Palayapalayam",
+   "slug": "palayapalayam"
+  }
+ ],
+ "vellore": [
+  {
+   "name": "Gandhinagar",
+   "slug": "gandhinagar"
+  },
+  {
+   "name": "Sathuvachari",
+   "slug": "sathuvachari"
+  },
+  {
+   "name": "Katpadi",
+   "slug": "katpadi"
+  },
+  {
+   "name": "Saidapet",
+   "slug": "saidapet"
+  },
+  {
+   "name": "Phase 1 & 2 (TNHB)",
+   "slug": "phase-1-and-2-tnhb"
+  },
+  {
+   "name": "Thorapadi",
+   "slug": "thorapadi"
+  },
+  {
+   "name": "Bagayam",
+   "slug": "bagayam"
+  },
+  {
+   "name": "Green Circle Area",
+   "slug": "green-circle-area"
+  },
+  {
+   "name": "Salavanpet",
+   "slug": "salavanpet"
+  },
+  {
+   "name": "Allapuram",
+   "slug": "allapuram"
+  },
+  {
+   "name": "Shenbakkam",
+   "slug": "shenbakkam"
+  },
+  {
+   "name": "Konavattam",
+   "slug": "konavattam"
+  },
+  {
+   "name": "Vasanthapuram",
+   "slug": "vasanthapuram"
+  },
+  {
+   "name": "CMC Hospital Area",
+   "slug": "cmc-hospital-area"
+  },
+  {
+   "name": "Arcot Road Junction",
+   "slug": "arcot-road-junction"
+  }
+ ],
+ "thoothukudi": [
+  {
+   "name": "Millerpuram",
+   "slug": "millerpuram"
+  },
+  {
+   "name": "Bryant Nagar",
+   "slug": "bryant-nagar"
+  },
+  {
+   "name": "Anna Nagar",
+   "slug": "anna-nagar"
+  },
+  {
+   "name": "Chidambaranagar",
+   "slug": "chidambaranagar"
+  },
+  {
+   "name": "Palayamkottai Road",
+   "slug": "palayamkottai-road"
+  },
+  {
+   "name": "Tooveypuram",
+   "slug": "tooveypuram"
+  },
+  {
+   "name": "Meelavittan",
+   "slug": "meelavittan"
+  },
+  {
+   "name": "Thermal Nagar",
+   "slug": "thermal-nagar"
+  },
+  {
+   "name": "Spic Nagar",
+   "slug": "spic-nagar"
+  },
+  {
+   "name": "George Road",
+   "slug": "george-road"
+  },
+  {
+   "name": "Cruz Puram",
+   "slug": "cruz-puram"
+  },
+  {
+   "name": "Polpettai",
+   "slug": "polpettai"
+  },
+  {
+   "name": "Ettayapuram Road",
+   "slug": "ettayapuram-road"
+  },
+  {
+   "name": "Korampallam",
+   "slug": "korampallam"
+  },
+  {
+   "name": "Muthammal Colony",
+   "slug": "muthammal-colony"
+  }
+ ],
+ "dindigul": [
+  {
+   "name": "Spencer Compound",
+   "slug": "spencer-compound"
+  },
+  {
+   "name": "GT Road",
+   "slug": "gt-road"
+  },
+  {
+   "name": "Palani Road",
+   "slug": "palani-road"
+  },
+  {
+   "name": "Bypass Road",
+   "slug": "bypass-road"
+  },
+  {
+   "name": "Trichy Road",
+   "slug": "trichy-road"
+  },
+  {
+   "name": "Round Road",
+   "slug": "round-road"
+  },
+  {
+   "name": "Begambur",
+   "slug": "begambur"
+  },
+  {
+   "name": "RM Colony",
+   "slug": "rm-colony"
+  },
+  {
+   "name": "Nehruji Nagar",
+   "slug": "nehruji-nagar"
+  },
+  {
+   "name": "Balakrishnapuram",
+   "slug": "balakrishnapuram"
+  },
+  {
+   "name": "Nagal Nagar",
+   "slug": "nagal-nagar"
+  },
+  {
+   "name": "Siluvathur Road",
+   "slug": "siluvathur-road"
+  },
+  {
+   "name": "Seelapadi",
+   "slug": "seelapadi"
+  },
+  {
+   "name": "Chettinaickenpatti",
+   "slug": "chettinaickenpatti"
+  },
+  {
+   "name": "Industrial Estate Area",
+   "slug": "industrial-estate-area"
+  }
+ ],
+ "thanjavur": [
+  {
+   "name": "Medical College Road",
+   "slug": "medical-college-road"
+  },
+  {
+   "name": "Yagappa Nagar",
+   "slug": "yagappa-nagar"
+  },
+  {
+   "name": "Srinivasapuram",
+   "slug": "srinivasapuram"
+  },
+  {
+   "name": "Nanjikottai Road",
+   "slug": "nanjikottai-road"
+  },
+  {
+   "name": "New Bus Stand Area",
+   "slug": "new-bus-stand-area"
+  },
+  {
+   "name": "Old Bus Stand Area",
+   "slug": "old-bus-stand-area"
+  },
+  {
+   "name": "Karanthai",
+   "slug": "karanthai"
+  },
+  {
+   "name": "Ramanathan Hospital Area",
+   "slug": "ramanathan-hospital-area"
+  },
+  {
+   "name": "Gandhiji Road",
+   "slug": "gandhiji-road"
+  },
+  {
+   "name": "Punnainallur Road",
+   "slug": "punnainallur-road"
+  },
+  {
+   "name": "Trichy Branch Road",
+   "slug": "trichy-branch-road"
+  },
+  {
+   "name": "Rajah Serfoji College Area",
+   "slug": "rajah-serfoji-college-area"
+  },
+  {
+   "name": "Reddipalayam",
+   "slug": "reddipalayam"
+  },
+  {
+   "name": "Mariamman Kovil Area",
+   "slug": "mariamman-kovil-area"
+  },
+  {
+   "name": "Vilar Road",
+   "slug": "vilar-road"
+  }
+ ],
+ "cuddalore": [
+  {
+   "name": "Manjakuppam",
+   "slug": "manjakuppam"
+  },
+  {
+   "name": "Pudupalayam",
+   "slug": "pudupalayam"
+  },
+  {
+   "name": "Semmandalam",
+   "slug": "semmandalam"
+  },
+  {
+   "name": "OT (Old Town)",
+   "slug": "ot-old-town"
+  },
+  {
+   "name": "Thirupapuliyar",
+   "slug": "thirupapuliyar"
+  },
+  {
+   "name": "Kondur",
+   "slug": "kondur"
+  },
+  {
+   "name": "Nellikuppam Road",
+   "slug": "nellikuppam-road"
+  },
+  {
+   "name": "Beach Road",
+   "slug": "beach-road"
+  },
+  {
+   "name": "Sellankuppam",
+   "slug": "sellankuppam"
+  },
+  {
+   "name": "Devanampattinam",
+   "slug": "devanampattinam"
+  },
+  {
+   "name": "Koothapakkam",
+   "slug": "koothapakkam"
+  },
+  {
+   "name": "Vadalur Road Corridor",
+   "slug": "vadalur-road-corridor"
+  },
+  {
+   "name": "Pachankuppam",
+   "slug": "pachankuppam"
+  },
+  {
+   "name": "Vilva Nagar",
+   "slug": "vilva-nagar"
+  },
+  {
+   "name": "Silver Beach Area",
+   "slug": "silver-beach-area"
+  }
+ ],
+ "sivakasi": [
+  {
+   "name": "Sattur Road",
+   "slug": "sattur-road"
+  },
+  {
+   "name": "Virudhunagar Road",
+   "slug": "virudhunagar-road"
+  },
+  {
+   "name": "Srivilliputhur Road",
+   "slug": "srivilliputhur-road"
+  },
+  {
+   "name": "Reserve Line",
+   "slug": "reserve-line"
+  },
+  {
+   "name": "Paraipatti",
+   "slug": "paraipatti"
+  },
+  {
+   "name": "Viswanatham",
+   "slug": "viswanatham"
+  },
+  {
+   "name": "Thiruthangal",
+   "slug": "thiruthangal"
+  },
+  {
+   "name": "Kamarajar Road",
+   "slug": "kamarajar-road"
+  },
+  {
+   "name": "Coronation Colony",
+   "slug": "coronation-colony"
+  },
+  {
+   "name": "Velayutham Road",
+   "slug": "velayutham-road"
+  },
+  {
+   "name": "NGO Colony",
+   "slug": "ngo-colony"
+  },
+  {
+   "name": "Anna Nagar",
+   "slug": "anna-nagar"
+  },
+  {
+   "name": "Palaniandavarpuram Colony",
+   "slug": "palaniandavarpuram-colony"
+  },
+  {
+   "name": "Satchiyapuram",
+   "slug": "satchiyapuram"
+  },
+  {
+   "name": "PKN Road",
+   "slug": "pkn-road"
+  }
+ ],
+ "karur": [
+  {
+   "name": "Gandhigramam",
+   "slug": "gandhigramam"
+  },
+  {
+   "name": "Light House Corner",
+   "slug": "light-house-corner"
+  },
+  {
+   "name": "Sengunthapuram",
+   "slug": "sengunthapuram"
+  },
+  {
+   "name": "Thanthonimalai",
+   "slug": "thanthonimalai"
+  },
+  {
+   "name": "Ramanujam Nagar",
+   "slug": "ramanujam-nagar"
+  },
+  {
+   "name": "Vengamedu",
+   "slug": "vengamedu"
+  },
+  {
+   "name": "Jawahar Bazaar",
+   "slug": "jawahar-bazaar"
+  },
+  {
+   "name": "Covai Road",
+   "slug": "covai-road"
+  },
+  {
+   "name": "Salem Bypass Road",
+   "slug": "salem-bypass-road"
+  },
+  {
+   "name": "Pasupathipalayam",
+   "slug": "pasupathipalayam"
+  },
+  {
+   "name": "Sanapiratti",
+   "slug": "sanapiratti"
+  },
+  {
+   "name": "Velayuthampalayam Road",
+   "slug": "velayuthampalayam-road"
+  },
+  {
+   "name": "Rayanur",
+   "slug": "rayanur"
+  },
+  {
+   "name": "Kamaraj Nagar",
+   "slug": "kamaraj-nagar"
+  },
+  {
+   "name": "Twin Towers Area",
+   "slug": "twin-towers-area"
+  }
+ ],
+ "tiruvannamalai": [
+  {
+   "name": "Girivalam Path Corridor",
+   "slug": "girivalam-path-corridor"
+  },
+  {
+   "name": "Chengam Road",
+   "slug": "chengam-road"
+  },
+  {
+   "name": "Vellore Road",
+   "slug": "vellore-road"
+  },
+  {
+   "name": "Polur Road",
+   "slug": "polur-road"
+  },
+  {
+   "name": "Avalurpet Road",
+   "slug": "avalurpet-road"
+  },
+  {
+   "name": "Thamarai Nagar",
+   "slug": "thamarai-nagar"
+  },
+  {
+   "name": "Ramana Ashram Area",
+   "slug": "ramana-ashram-area"
+  },
+  {
+   "name": "Kanchi Road",
+   "slug": "kanchi-road"
+  },
+  {
+   "name": "Vengikal",
+   "slug": "vengikal"
+  },
+  {
+   "name": "Tindivanam Road",
+   "slug": "tindivanam-road"
+  },
+  {
+   "name": "Mathalangula Street",
+   "slug": "mathalangula-street"
+  },
+  {
+   "name": "Gandhi Nagar",
+   "slug": "gandhi-nagar"
+  },
+  {
+   "name": "Railway Station Area",
+   "slug": "railway-station-area"
+  },
+  {
+   "name": "Kubera Lingam Area",
+   "slug": "kubera-lingam-area"
+  },
+  {
+   "name": "Thenimalai",
+   "slug": "thenimalai"
+  }
+ ],
+ "hosur": [
+  {
+   "name": "Rayakottai Road",
+   "slug": "rayakottai-road"
+  },
+  {
+   "name": "Bangalore Highway Corridor",
+   "slug": "bangalore-highway-corridor"
+  },
+  {
+   "name": "Denkanikottai Road",
+   "slug": "denkanikottai-road"
+  },
+  {
+   "name": "Mookandapalli",
+   "slug": "mookandapalli"
+  },
+  {
+   "name": "Sipcot Phase 1 & 2",
+   "slug": "sipcot-phase-1-and-2"
+  },
+  {
+   "name": "Avalapalli Road",
+   "slug": "avalapalli-road"
+  },
+  {
+   "name": "Mathigiri",
+   "slug": "mathigiri"
+  },
+  {
+   "name": "Kamaraj Nagar",
+   "slug": "kamaraj-nagar"
+  },
+  {
+   "name": "Titan Township",
+   "slug": "titan-township"
+  },
+  {
+   "name": "HUDCO Colony",
+   "slug": "hudco-colony"
+  },
+  {
+   "name": "Shanthi Nagar",
+   "slug": "shanthi-nagar"
+  },
+  {
+   "name": "Bagalur Road",
+   "slug": "bagalur-road"
+  },
+  {
+   "name": "Chennathur",
+   "slug": "chennathur"
+  },
+  {
+   "name": "Thally Road",
+   "slug": "thally-road"
+  },
+  {
+   "name": "Onnalvadi",
+   "slug": "onnalvadi"
+  }
+ ],
+ "nagercoil": [
+  {
+   "name": "KP Road",
+   "slug": "kp-road"
+  },
+  {
+   "name": "Court Road",
+   "slug": "court-road"
+  },
+  {
+   "name": "Chettikulam",
+   "slug": "chettikulam"
+  },
+  {
+   "name": "Vetoornimadam",
+   "slug": "vetoornimadam"
+  },
+  {
+   "name": "Ozhuginasery",
+   "slug": "ozhuginasery"
+  },
+  {
+   "name": "Parvathipuram",
+   "slug": "parvathipuram"
+  },
+  {
+   "name": "Kottar",
+   "slug": "kottar"
+  },
+  {
+   "name": "Asambu Road",
+   "slug": "asambu-road"
+  },
+  {
+   "name": "Beach Road",
+   "slug": "beach-road"
+  },
+  {
+   "name": "PWD Office Area",
+   "slug": "pwd-office-area"
+  },
+  {
+   "name": "Ramanputhoor",
+   "slug": "ramanputhoor"
+  },
+  {
+   "name": "Vadiveeswaram",
+   "slug": "vadiveeswaram"
+  },
+  {
+   "name": "Singarathope",
+   "slug": "singarathope"
+  },
+  {
+   "name": "Nagercoil Junction Area",
+   "slug": "nagercoil-junction-area"
+  },
+  {
+   "name": "Christopher Nagar",
+   "slug": "christopher-nagar"
+  }
+ ],
+ "kanchipuram": [
+  {
+   "name": "Orikkai",
+   "slug": "orikkai"
+  },
+  {
+   "name": "Little Kanchipuram",
+   "slug": "little-kanchipuram"
+  },
+  {
+   "name": "Big Kanchipuram",
+   "slug": "big-kanchipuram"
+  },
+  {
+   "name": "Olimugamadupet",
+   "slug": "olimugamadupet"
+  },
+  {
+   "name": "Ennaikaran",
+   "slug": "ennaikaran"
+  },
+  {
+   "name": "Gandhi Road",
+   "slug": "gandhi-road"
+  },
+  {
+   "name": "Railway Station Area",
+   "slug": "railway-station-area"
+  },
+  {
+   "name": "Collectorate Area",
+   "slug": "collectorate-area"
+  },
+  {
+   "name": "Thenambakkam",
+   "slug": "thenambakkam"
+  },
+  {
+   "name": "Sevilimedu",
+   "slug": "sevilimedu"
+  },
+  {
+   "name": "Pillaiyarpalayam",
+   "slug": "pillaiyarpalayam"
+  },
+  {
+   "name": "Nethaji Nagar",
+   "slug": "nethaji-nagar"
+  },
+  {
+   "name": "Pallavan Nagar",
+   "slug": "pallavan-nagar"
+  },
+  {
+   "name": "Vandavasi Road",
+   "slug": "vandavasi-road"
+  },
+  {
+   "name": "Chennai Highway Corridor",
+   "slug": "chennai-highway-corridor"
+  }
+ ],
+ "kumbakonam": [
+  {
+   "name": "John Selvaraj Nagar",
+   "slug": "john-selvaraj-nagar"
+  },
+  {
+   "name": "Sakkottai",
+   "slug": "sakkottai"
+  },
+  {
+   "name": "Palakkarai",
+   "slug": "palakkarai"
+  },
+  {
+   "name": "Thanjavur Road",
+   "slug": "thanjavur-road"
+  },
+  {
+   "name": "Chennai Highway Junction",
+   "slug": "chennai-highway-junction"
+  },
+  {
+   "name": "Asur",
+   "slug": "asur"
+  },
+  {
+   "name": "Motilal Street",
+   "slug": "motilal-street"
+  },
+  {
+   "name": "Nageswaran North Street",
+   "slug": "nageswaran-north-street"
+  },
+  {
+   "name": "Railway Station Area",
+   "slug": "railway-station-area"
+  },
+  {
+   "name": "Srinivasanallur",
+   "slug": "srinivasanallur"
+  },
+  {
+   "name": "Swamimalai Road",
+   "slug": "swamimalai-road"
+  },
+  {
+   "name": "Darasuram",
+   "slug": "darasuram"
+  },
+  {
+   "name": "Melacauvery",
+   "slug": "melacauvery"
+  },
+  {
+   "name": "Ullur",
+   "slug": "ullur"
+  },
+  {
+   "name": "Valayapettai",
+   "slug": "valayapettai"
+  }
+ ],
+ "tiruppur": [
+  {
+   "name": "Khaderpet",
+   "slug": "khaderpet"
+  },
+  {
+   "name": "Avinashi Road",
+   "slug": "avinashi-road"
+  },
+  {
+   "name": "Palladam Road",
+   "slug": "palladam-road"
+  },
+  {
+   "name": "Dharapuram Road",
+   "slug": "dharapuram-road"
+  },
+  {
+   "name": "College Road",
+   "slug": "college-road"
+  },
+  {
+   "name": "PN Road",
+   "slug": "pn-road"
+  },
+  {
+   "name": "Kangayam Road",
+   "slug": "kangayam-road"
+  },
+  {
+   "name": "Rayapuram",
+   "slug": "rayapuram"
+  },
+  {
+   "name": "Boyampalayam",
+   "slug": "boyampalayam"
+  },
+  {
+   "name": "Nallur",
+   "slug": "nallur"
+  },
+  {
+   "name": "Gandhi Nagar",
+   "slug": "gandhi-nagar"
+  },
+  {
+   "name": "Valipalayam",
+   "slug": "valipalayam"
+  },
+  {
+   "name": "Angeripalayam",
+   "slug": "angeripalayam"
+  },
+  {
+   "name": "Perumanallur Road",
+   "slug": "perumanallur-road"
+  },
+  {
+   "name": "Thennampalayam",
+   "slug": "thennampalayam"
+  }
+ ],
+ "bengaluru": [
+  {
+   "name": "Indiranagar",
+   "slug": "indiranagar"
+  },
+  {
+   "name": "Jayanagar",
+   "slug": "jayanagar"
+  },
+  {
+   "name": "Koramangala",
+   "slug": "koramangala"
+  },
+  {
+   "name": "Whitefield",
+   "slug": "whitefield"
+  },
+  {
+   "name": "HSR Layout",
+   "slug": "hsr-layout"
+  },
+  {
+   "name": "Sadashivanagar",
+   "slug": "sadashivanagar"
+  },
+  {
+   "name": "Malleshwaram",
+   "slug": "malleshwaram"
+  },
+  {
+   "name": "Electronic City",
+   "slug": "electronic-city"
+  },
+  {
+   "name": "Marathahalli",
+   "slug": "marathahalli"
+  },
+  {
+   "name": "Rajajinagar",
+   "slug": "rajajinagar"
+  },
+  {
+   "name": "Bannerghatta Road",
+   "slug": "bannerghatta-road"
+  },
+  {
+   "name": "JP Nagar",
+   "slug": "jp-nagar"
+  },
+  {
+   "name": "Bellandur",
+   "slug": "bellandur"
+  },
+  {
+   "name": "Hebbal",
+   "slug": "hebbal"
+  },
+  {
+   "name": "Lavelle Road",
+   "slug": "lavelle-road"
+  },
+  {
+   "name": "Sarjapur Road",
+   "slug": "sarjapur-road"
+  },
+  {
+   "name": "Yelahanka",
+   "slug": "yelahanka"
+  },
+  {
+   "name": "Devanahalli",
+   "slug": "devanahalli"
+  },
+  {
+   "name": "Kanakapura Road",
+   "slug": "kanakapura-road"
+  },
+  {
+   "name": "Hennur Road",
+   "slug": "hennur-road"
+  },
+  {
+   "name": "Thanisandra",
+   "slug": "thanisandra"
+  },
+  {
+   "name": "Hoodi",
+   "slug": "hoodi"
+  },
+  {
+   "name": "Varthur",
+   "slug": "varthur"
+  },
+  {
+   "name": "KR Puram",
+   "slug": "kr-puram"
+  },
+  {
+   "name": "Banashankari",
+   "slug": "banashankari"
+  },
+  {
+   "name": "Yeshwanthpur",
+   "slug": "yeshwanthpur"
+  },
+  {
+   "name": "Domlur",
+   "slug": "domlur"
+  },
+  {
+   "name": "Sahakara Nagar",
+   "slug": "sahakara-nagar"
+  },
+  {
+   "name": "Frazer Town",
+   "slug": "frazer-town"
+  },
+  {
+   "name": "Basavanagudi",
+   "slug": "basavanagudi"
+  },
+  {
+   "name": "Brookefield",
+   "slug": "brookefield"
+  },
+  {
+   "name": "Panathur",
+   "slug": "panathur"
+  },
+  {
+   "name": "Kadugodi",
+   "slug": "kadugodi"
+  },
+  {
+   "name": "Rajarajeshwari Nagar",
+   "slug": "rajarajeshwari-nagar"
+  },
+  {
+   "name": "BTM Layout",
+   "slug": "btm-layout"
+  },
+  {
+   "name": "CV Raman Nagar",
+   "slug": "cv-raman-nagar"
+  },
+  {
+   "name": "Vijayanagar",
+   "slug": "vijayanagar"
+  },
+  {
+   "name": "Cooke Town",
+   "slug": "cooke-town"
+  },
+  {
+   "name": "RT Nagar",
+   "slug": "rt-nagar"
+  },
+  {
+   "name": "Kalyan Nagar",
+   "slug": "kalyan-nagar"
+  }
+ ],
+ "mysuru": [
+  {
+   "name": "Gokulam",
+   "slug": "gokulam"
+  },
+  {
+   "name": "Jayalakshmipuram",
+   "slug": "jayalakshmipuram"
+  },
+  {
+   "name": "Kuvempunagar",
+   "slug": "kuvempunagar"
+  },
+  {
+   "name": "Vijayanagar (1st to 4th Stages)",
+   "slug": "vijayanagar-1st-to-4th-stages"
+  },
+  {
+   "name": "Yadavagiri",
+   "slug": "yadavagiri"
+  },
+  {
+   "name": "Siddartha Layout",
+   "slug": "siddartha-layout"
+  },
+  {
+   "name": "Saraswathipuram",
+   "slug": "saraswathipuram"
+  },
+  {
+   "name": "Hebbal Industrial Area",
+   "slug": "hebbal-industrial-area"
+  },
+  {
+   "name": "Devaraja Mohalla (Commercial)",
+   "slug": "devaraja-mohalla-commercial"
+  },
+  {
+   "name": "Ramakrishnanagar",
+   "slug": "ramakrishnanagar"
+  },
+  {
+   "name": "JLB Road",
+   "slug": "jlb-road"
+  },
+  {
+   "name": "NVR Layout",
+   "slug": "nvr-layout"
+  },
+  {
+   "name": "Bogadi",
+   "slug": "bogadi"
+  },
+  {
+   "name": "Srirampura",
+   "slug": "srirampura"
+  },
+  {
+   "name": "Vidyaranyapuram",
+   "slug": "vidyaranyapuram"
+  }
+ ],
+ "hubballi": [
+  {
+   "name": "Shirur Park",
+   "slug": "shirur-park"
+  },
+  {
+   "name": "Vidyanagar",
+   "slug": "vidyanagar"
+  },
+  {
+   "name": "Keshwapur",
+   "slug": "keshwapur"
+  },
+  {
+   "name": "Gokul Road",
+   "slug": "gokul-road"
+  },
+  {
+   "name": "Akshay Colony",
+   "slug": "akshay-colony"
+  },
+  {
+   "name": "Deshpande Nagar",
+   "slug": "deshpande-nagar"
+  },
+  {
+   "name": "Lingaraj Nagar",
+   "slug": "lingaraj-nagar"
+  },
+  {
+   "name": "Club Road",
+   "slug": "club-road"
+  },
+  {
+   "name": "Navanagar",
+   "slug": "navanagar"
+  },
+  {
+   "name": "Rajendra Nagar",
+   "slug": "rajendra-nagar"
+  },
+  {
+   "name": "Ravi Nagar",
+   "slug": "ravi-nagar"
+  },
+  {
+   "name": "Bhavani Nagar",
+   "slug": "bhavani-nagar"
+  },
+  {
+   "name": "Eureka Junction (Commercial)",
+   "slug": "eureka-junction-commercial"
+  },
+  {
+   "name": "Kusugal Road",
+   "slug": "kusugal-road"
+  },
+  {
+   "name": "Ganesh Colony",
+   "slug": "ganesh-colony"
+  }
+ ],
+ "mangaluru": [
+  {
+   "name": "Bejai",
+   "slug": "bejai"
+  },
+  {
+   "name": "Kadri",
+   "slug": "kadri"
+  },
+  {
+   "name": "Chilimbi",
+   "slug": "chilimbi"
+  },
+  {
+   "name": "Urwa Stores",
+   "slug": "urwa-stores"
+  },
+  {
+   "name": "Attavar",
+   "slug": "attavar"
+  },
+  {
+   "name": "Falnir",
+   "slug": "falnir"
+  },
+  {
+   "name": "Kuntikan",
+   "slug": "kuntikan"
+  },
+  {
+   "name": "Ashoknagar",
+   "slug": "ashoknagar"
+  },
+  {
+   "name": "Mannagudda",
+   "slug": "mannagudda"
+  },
+  {
+   "name": "Derebail",
+   "slug": "derebail"
+  },
+  {
+   "name": "Lalbagh (Commercial)",
+   "slug": "lalbagh-commercial"
+  },
+  {
+   "name": "Hampankatta",
+   "slug": "hampankatta"
+  },
+  {
+   "name": "Surathkal (NITK Zone)",
+   "slug": "surathkal-nitk-zone"
+  },
+  {
+   "name": "Jeppu",
+   "slug": "jeppu"
+  },
+  {
+   "name": "Bondel",
+   "slug": "bondel"
+  }
+ ],
+ "belagavi": [
+  {
+   "name": "Tilakwadi",
+   "slug": "tilakwadi"
+  },
+  {
+   "name": "Bhagya Nagar",
+   "slug": "bhagya-nagar"
+  },
+  {
+   "name": "Hindwadi",
+   "slug": "hindwadi"
+  },
+  {
+   "name": "Angol",
+   "slug": "angol"
+  },
+  {
+   "name": "Shahapur",
+   "slug": "shahapur"
+  },
+  {
+   "name": "Khade Bazar (Commercial)",
+   "slug": "khade-bazar-commercial"
+  },
+  {
+   "name": "Nehru Nagar",
+   "slug": "nehru-nagar"
+  },
+  {
+   "name": "Camp Area",
+   "slug": "camp-area"
+  },
+  {
+   "name": "Jadhav Nagar",
+   "slug": "jadhav-nagar"
+  },
+  {
+   "name": "Hanuman Nagar",
+   "slug": "hanuman-nagar"
+  },
+  {
+   "name": "Sadashiv Nagar",
+   "slug": "sadashiv-nagar"
+  },
+  {
+   "name": "RPD Cross Area",
+   "slug": "rpd-cross-area"
+  },
+  {
+   "name": "Kudachi",
+   "slug": "kudachi"
+  },
+  {
+   "name": "Chidambar Nagar",
+   "slug": "chidambar-nagar"
+  },
+  {
+   "name": "Ganeshpur",
+   "slug": "ganeshpur"
+  }
+ ],
+ "kalaburagi": [
+  {
+   "name": "Brahmpur",
+   "slug": "brahmpur"
+  },
+  {
+   "name": "Sedam Road Area",
+   "slug": "sedam-road-area"
+  },
+  {
+   "name": "Adarsh Nagar",
+   "slug": "adarsh-nagar"
+  },
+  {
+   "name": "NGO's Colony",
+   "slug": "ngos-colony"
+  },
+  {
+   "name": "Sangameshwar Nagar",
+   "slug": "sangameshwar-nagar"
+  },
+  {
+   "name": "Super Market Area (Commercial)",
+   "slug": "super-market-area-commercial"
+  },
+  {
+   "name": "Shanti Nagar",
+   "slug": "shanti-nagar"
+  },
+  {
+   "name": "PDA College Road",
+   "slug": "pda-college-road"
+  },
+  {
+   "name": "Venus Colony",
+   "slug": "venus-colony"
+  },
+  {
+   "name": "Khuba Plot",
+   "slug": "khuba-plot"
+  },
+  {
+   "name": "Godutai Nagar",
+   "slug": "godutai-nagar"
+  },
+  {
+   "name": "Anand Nagar",
+   "slug": "anand-nagar"
+  },
+  {
+   "name": "Jewargi Road Area",
+   "slug": "jewargi-road-area"
+  },
+  {
+   "name": "Aiwan-E-Shahi Area",
+   "slug": "aiwan-e-shahi-area"
+  },
+  {
+   "name": "Santosh Colony",
+   "slug": "santosh-colony"
+  }
+ ],
+ "davanagere": [
+  {
+   "name": "MCC B Block",
+   "slug": "mcc-b-block"
+  },
+  {
+   "name": "Vidyanagar",
+   "slug": "vidyanagar"
+  },
+  {
+   "name": "Kuvempu Nagar",
+   "slug": "kuvempu-nagar"
+  },
+  {
+   "name": "Nittuvalli",
+   "slug": "nittuvalli"
+  },
+  {
+   "name": "Vinobha Nagar",
+   "slug": "vinobha-nagar"
+  },
+  {
+   "name": "PJ Extension (Commercial)",
+   "slug": "pj-extension-commercial"
+  },
+  {
+   "name": "Hadadi Road Area",
+   "slug": "hadadi-road-area"
+  },
+  {
+   "name": "KB Extension",
+   "slug": "kb-extension"
+  },
+  {
+   "name": "Shamanur Area",
+   "slug": "shamanur-area"
+  },
+  {
+   "name": "Anjaneya Layout",
+   "slug": "anjaneya-layout"
+  },
+  {
+   "name": "S Nijalingappa Layout",
+   "slug": "s-nijalingappa-layout"
+  },
+  {
+   "name": "SS Layout",
+   "slug": "ss-layout"
+  },
+  {
+   "name": "Dental College Road",
+   "slug": "dental-college-road"
+  },
+  {
+   "name": "Lokikere Industrial Area",
+   "slug": "lokikere-industrial-area"
+  },
+  {
+   "name": "Harihar Road Corridor",
+   "slug": "harihar-road-corridor"
+  }
+ ],
+ "ballari": [
+  {
+   "name": "Gandhinagar",
+   "slug": "gandhinagar"
+  },
+  {
+   "name": "Cantonment Area",
+   "slug": "cantonment-area"
+  },
+  {
+   "name": "Vidyanagar",
+   "slug": "vidyanagar"
+  },
+  {
+   "name": "Infantry Road Corridor",
+   "slug": "infantry-road-corridor"
+  },
+  {
+   "name": "Parvathi Nagar",
+   "slug": "parvathi-nagar"
+  },
+  {
+   "name": "Kappagal Road Area",
+   "slug": "kappagal-road-area"
+  },
+  {
+   "name": "Bangalore Road Area",
+   "slug": "bangalore-road-area"
+  },
+  {
+   "name": "Patel Nagar",
+   "slug": "patel-nagar"
+  },
+  {
+   "name": "Royal Colony",
+   "slug": "royal-colony"
+  },
+  {
+   "name": "Devi Nagar",
+   "slug": "devi-nagar"
+  },
+  {
+   "name": "Satyanarayanapet",
+   "slug": "satyanarayanapet"
+  },
+  {
+   "name": "Cowl Bazaar",
+   "slug": "cowl-bazaar"
+  },
+  {
+   "name": "Sudha Cross (Commercial)",
+   "slug": "sudha-cross-commercial"
+  },
+  {
+   "name": "Siruguppa Road Area",
+   "slug": "siruguppa-road-area"
+  },
+  {
+   "name": "Moka Road Layouts",
+   "slug": "moka-road-layouts"
+  }
+ ],
+ "vijayapura": [
+  {
+   "name": "Adarsh Nagar",
+   "slug": "adarsh-nagar"
+  },
+  {
+   "name": "Ashram Road Area",
+   "slug": "ashram-road-area"
+  },
+  {
+   "name": "Banjara Nagar",
+   "slug": "banjara-nagar"
+  },
+  {
+   "name": "Solapur Road Corridor",
+   "slug": "solapur-road-corridor"
+  },
+  {
+   "name": "Gachinakatti Colony",
+   "slug": "gachinakatti-colony"
+  },
+  {
+   "name": "Godavari Nagar",
+   "slug": "godavari-nagar"
+  },
+  {
+   "name": "Keerthi Nagar",
+   "slug": "keerthi-nagar"
+  },
+  {
+   "name": "Shahu Nagar",
+   "slug": "shahu-nagar"
+  },
+  {
+   "name": "Jal Nagar",
+   "slug": "jal-nagar"
+  },
+  {
+   "name": "Vivek Nagar",
+   "slug": "vivek-nagar"
+  },
+  {
+   "name": "Bagalkot Road Area",
+   "slug": "bagalkot-road-area"
+  },
+  {
+   "name": "BLDE College Road",
+   "slug": "blde-college-road"
+  },
+  {
+   "name": "MG Road (Commercial)",
+   "slug": "mg-road-commercial"
+  },
+  {
+   "name": "Shivaji Nagar",
+   "slug": "shivaji-nagar"
+  },
+  {
+   "name": "Jnanayogashrama Zone",
+   "slug": "jnanayogashrama-zone"
+  }
+ ],
+ "shivamogga": [
+  {
+   "name": "Jayanagar",
+   "slug": "jayanagar"
+  },
+  {
+   "name": "Kuvempu Nagar",
+   "slug": "kuvempu-nagar"
+  },
+  {
+   "name": "Gopala Gowda Extension",
+   "slug": "gopala-gowda-extension"
+  },
+  {
+   "name": "Vinoba Nagar",
+   "slug": "vinoba-nagar"
+  },
+  {
+   "name": "Vidyanagar",
+   "slug": "vidyanagar"
+  },
+  {
+   "name": "NT Road Corridor",
+   "slug": "nt-road-corridor"
+  },
+  {
+   "name": "Savalanga Road Area",
+   "slug": "savalanga-road-area"
+  },
+  {
+   "name": "BH Road Corridor (Commercial)",
+   "slug": "bh-road-corridor-commercial"
+  },
+  {
+   "name": "Sharavathi Nagar",
+   "slug": "sharavathi-nagar"
+  },
+  {
+   "name": "Ravindra Nagar",
+   "slug": "ravindra-nagar"
+  },
+  {
+   "name": "Rajendra Nagar",
+   "slug": "rajendra-nagar"
+  },
+  {
+   "name": "Basavanagudi",
+   "slug": "basavanagudi"
+  },
+  {
+   "name": "Gandhi Nagar",
+   "slug": "gandhi-nagar"
+  },
+  {
+   "name": "Kashipura",
+   "slug": "kashipura"
+  },
+  {
+   "name": "Alkola",
+   "slug": "alkola"
+  }
+ ],
+ "tumakuru": [
+  {
+   "name": "Siddaganga Extension",
+   "slug": "siddaganga-extension"
+  },
+  {
+   "name": "SS Puram",
+   "slug": "ss-puram"
+  },
+  {
+   "name": "SIT Back Gate Area",
+   "slug": "sit-back-gate-area"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "Vidyanagar",
+   "slug": "vidyanagar"
+  },
+  {
+   "name": "Kyathsandra",
+   "slug": "kyathsandra"
+  },
+  {
+   "name": "Jayanagar",
+   "slug": "jayanagar"
+  },
+  {
+   "name": "Maralur Extension",
+   "slug": "maralur-extension"
+  },
+  {
+   "name": "Batwadi",
+   "slug": "batwadi"
+  },
+  {
+   "name": "Melekote Industrial Area",
+   "slug": "melekote-industrial-area"
+  },
+  {
+   "name": "BH Road Corridor (Commercial)",
+   "slug": "bh-road-corridor-commercial"
+  },
+  {
+   "name": "Gubbi Veeranna Road",
+   "slug": "gubbi-veeranna-road"
+  },
+  {
+   "name": "Kuvempu Nagar",
+   "slug": "kuvempu-nagar"
+  },
+  {
+   "name": "Someshwara Extension",
+   "slug": "someshwara-extension"
+  },
+  {
+   "name": "Saraswathipuram",
+   "slug": "saraswathipuram"
+  }
+ ],
+ "raichur": [
+  {
+   "name": "Nijalingappa Colony",
+   "slug": "nijalingappa-colony"
+  },
+  {
+   "name": "NGO's Colony",
+   "slug": "ngos-colony"
+  },
+  {
+   "name": "Vidya Nagar",
+   "slug": "vidya-nagar"
+  },
+  {
+   "name": "Basaveshwara Colony",
+   "slug": "basaveshwara-colony"
+  },
+  {
+   "name": "Lingasugur Road Corridor",
+   "slug": "lingasugur-road-corridor"
+  },
+  {
+   "name": "Hyderabad Road Area",
+   "slug": "hyderabad-road-area"
+  },
+  {
+   "name": "Station Road (Commercial)",
+   "slug": "station-road-commercial"
+  },
+  {
+   "name": "Arab Mohalla",
+   "slug": "arab-mohalla"
+  },
+  {
+   "name": "IDSMT Layout",
+   "slug": "idsmt-layout"
+  },
+  {
+   "name": "Zahirabad Area",
+   "slug": "zahirabad-area"
+  },
+  {
+   "name": "Androon Killa",
+   "slug": "androon-killa"
+  },
+  {
+   "name": "Sath Kachehri Area",
+   "slug": "sath-kachehri-area"
+  },
+  {
+   "name": "Gunj Road Area",
+   "slug": "gunj-road-area"
+  },
+  {
+   "name": "Askihal",
+   "slug": "askihal"
+  },
+  {
+   "name": "Jawahar Nagar",
+   "slug": "jawahar-nagar"
+  }
+ ],
+ "bidar": [
+  {
+   "name": "Adarsh Nagar",
+   "slug": "adarsh-nagar"
+  },
+  {
+   "name": "Chidri Road Area",
+   "slug": "chidri-road-area"
+  },
+  {
+   "name": "Mailoor Cross Zone",
+   "slug": "mailoor-cross-zone"
+  },
+  {
+   "name": "Gandhi Gunj (Commercial)",
+   "slug": "gandhi-gunj-commercial"
+  },
+  {
+   "name": "Udgir Road Area",
+   "slug": "udgir-road-area"
+  },
+  {
+   "name": "Pratap Nagar",
+   "slug": "pratap-nagar"
+  },
+  {
+   "name": "Shiva Nagar",
+   "slug": "shiva-nagar"
+  },
+  {
+   "name": "Naubad Industrial Area",
+   "slug": "naubad-industrial-area"
+  },
+  {
+   "name": "Kumbarwada",
+   "slug": "kumbarwada"
+  },
+  {
+   "name": "Shahpur Gate Area",
+   "slug": "shahpur-gate-area"
+  },
+  {
+   "name": "Gumpa Area",
+   "slug": "gumpa-area"
+  },
+  {
+   "name": "New Adarsh Nagar",
+   "slug": "new-adarsh-nagar"
+  },
+  {
+   "name": "Multani Colony",
+   "slug": "multani-colony"
+  },
+  {
+   "name": "Guru Nagar",
+   "slug": "guru-nagar"
+  },
+  {
+   "name": "Bank Colony",
+   "slug": "bank-colony"
+  }
+ ],
+ "hosapete": [
+  {
+   "name": "NC Colony",
+   "slug": "nc-colony"
+  },
+  {
+   "name": "Dam Road Area",
+   "slug": "dam-road-area"
+  },
+  {
+   "name": "College Road Layouts",
+   "slug": "college-road-layouts"
+  },
+  {
+   "name": "MJ Nagar",
+   "slug": "mj-nagar"
+  },
+  {
+   "name": "Ranipet",
+   "slug": "ranipet"
+  },
+  {
+   "name": "Chittawadgi",
+   "slug": "chittawadgi"
+  },
+  {
+   "name": "Station Road (Commercial)",
+   "slug": "station-road-commercial"
+  },
+  {
+   "name": "Patel Nagar",
+   "slug": "patel-nagar"
+  },
+  {
+   "name": "Tungabhadra Dam Site Zone",
+   "slug": "tungabhadra-dam-site-zone"
+  },
+  {
+   "name": "Basaveshwar Layout",
+   "slug": "basaveshwar-layout"
+  },
+  {
+   "name": "Amaravathi",
+   "slug": "amaravathi"
+  },
+  {
+   "name": "SP Office Road Area",
+   "slug": "sp-office-road-area"
+  },
+  {
+   "name": "Nehru Colony",
+   "slug": "nehru-colony"
+  },
+  {
+   "name": "Gandhi Nagar",
+   "slug": "gandhi-nagar"
+  },
+  {
+   "name": "Kariganur Industrial Zone",
+   "slug": "kariganur-industrial-zone"
+  }
+ ],
+ "hassan": [
+  {
+   "name": "Kuvempu Nagar",
+   "slug": "kuvempu-nagar"
+  },
+  {
+   "name": "Vidyanagar",
+   "slug": "vidyanagar"
+  },
+  {
+   "name": "Hemavathi Nagar",
+   "slug": "hemavathi-nagar"
+  },
+  {
+   "name": "RC Road Corridor",
+   "slug": "rc-road-corridor"
+  },
+  {
+   "name": "BM Road Corridor (Commercial)",
+   "slug": "bm-road-corridor-commercial"
+  },
+  {
+   "name": "Channapatna Common Area",
+   "slug": "channapatna-common-area"
+  },
+  {
+   "name": "Shankaripuram",
+   "slug": "shankaripuram"
+  },
+  {
+   "name": "KR Puram",
+   "slug": "kr-puram"
+  },
+  {
+   "name": "Hassan Industrial Area",
+   "slug": "hassan-industrial-area"
+  },
+  {
+   "name": "Rangoli Halli Layouts",
+   "slug": "rangoli-halli-layouts"
+  },
+  {
+   "name": "Dairy Circle Zone",
+   "slug": "dairy-circle-zone"
+  },
+  {
+   "name": "Vijayanagar",
+   "slug": "vijayanagar"
+  },
+  {
+   "name": "its-Gate Layouts",
+   "slug": "its-gate-layouts"
+  },
+  {
+   "name": "Pension Mohalla",
+   "slug": "pension-mohalla"
+  },
+  {
+   "name": "Malnad College Zone",
+   "slug": "malnad-college-zone"
+  }
+ ],
+ "gadag": [
+  {
+   "name": "Pala Badami Road Area",
+   "slug": "pala-badami-road-area"
+  },
+  {
+   "name": "Vidyaranya Nagar",
+   "slug": "vidyaranya-nagar"
+  },
+  {
+   "name": "Mulgund Road Layouts",
+   "slug": "mulgund-road-layouts"
+  },
+  {
+   "name": "Sambhapur Road Zone",
+   "slug": "sambhapur-road-zone"
+  },
+  {
+   "name": "Betageri Commercial Area",
+   "slug": "betageri-commercial-area"
+  },
+  {
+   "name": "Masari Area",
+   "slug": "masari-area"
+  },
+  {
+   "name": "HUDCO Colony",
+   "slug": "hudco-colony"
+  },
+  {
+   "name": "Station Road Axis",
+   "slug": "station-road-axis"
+  },
+  {
+   "name": "Rajiv Gandhi Nagar",
+   "slug": "rajiv-gandhi-nagar"
+  },
+  {
+   "name": "Adarsh Nagar",
+   "slug": "adarsh-nagar"
+  },
+  {
+   "name": "Veerabhadreshwar Nagar",
+   "slug": "veerabhadreshwar-nagar"
+  },
+  {
+   "name": "Panchakshari Nagar",
+   "slug": "panchakshari-nagar"
+  },
+  {
+   "name": "Hubli-Gadag Road Corridor",
+   "slug": "hubli-gadag-road-corridor"
+  },
+  {
+   "name": "Hulkoti Zone",
+   "slug": "hulkoti-zone"
+  },
+  {
+   "name": "Gandhi Nagar",
+   "slug": "gandhi-nagar"
+  }
+ ],
+ "udupi": [
+  {
+   "name": "Kunjibettu",
+   "slug": "kunjibettu"
+  },
+  {
+   "name": "Manipal (University & IT Zone)",
+   "slug": "manipal-university-and-it-zone"
+  },
+  {
+   "name": "Ambalpady",
+   "slug": "ambalpady"
+  },
+  {
+   "name": "Kasturba Nagar",
+   "slug": "kasturba-nagar"
+  },
+  {
+   "name": "Vidyaratna Nagar",
+   "slug": "vidyaratna-nagar"
+  },
+  {
+   "name": "Indrali",
+   "slug": "indrali"
+  },
+  {
+   "name": "Santhekatte",
+   "slug": "santhekatte"
+  },
+  {
+   "name": "Brahmagiri",
+   "slug": "brahmagiri"
+  },
+  {
+   "name": "Malpe Port Area (Commercial)",
+   "slug": "malpe-port-area-commercial"
+  },
+  {
+   "name": "Kinnimulki",
+   "slug": "kinnimulki"
+  },
+  {
+   "name": "Udupi-Agumbe Highway Zone",
+   "slug": "udupi-agumbe-highway-zone"
+  },
+  {
+   "name": "Maruthi Veethika",
+   "slug": "maruthi-veethika"
+  },
+  {
+   "name": "Shiribeedu",
+   "slug": "shiribeedu"
+  },
+  {
+   "name": "Thenkapeth",
+   "slug": "thenkapeth"
+  },
+  {
+   "name": "Kodavoor",
+   "slug": "kodavoor"
+  }
+ ],
+ "chitradurga": [
+  {
+   "name": "Kelagote",
+   "slug": "kelagote"
+  },
+  {
+   "name": "JCR Extension",
+   "slug": "jcr-extension"
+  },
+  {
+   "name": "Medehalli Road Area",
+   "slug": "medehalli-road-area"
+  },
+  {
+   "name": "BD Road Corridor (Commercial)",
+   "slug": "bd-road-corridor-commercial"
+  },
+  {
+   "name": "VP Layout",
+   "slug": "vp-layout"
+  },
+  {
+   "name": "Church Corner Zone",
+   "slug": "church-corner-zone"
+  },
+  {
+   "name": "Holalkere Road Layouts",
+   "slug": "holalkere-road-layouts"
+  },
+  {
+   "name": "IUDP Layout",
+   "slug": "iudp-layout"
+  },
+  {
+   "name": "Challakere Road Corridor",
+   "slug": "challakere-road-corridor"
+  },
+  {
+   "name": "Vidya Nagar",
+   "slug": "vidya-nagar"
+  },
+  {
+   "name": "Babu Jagjivan Ram Nagar",
+   "slug": "babu-jagjivan-ram-nagar"
+  },
+  {
+   "name": "KSRTC Bus Stand Zone",
+   "slug": "ksrtc-bus-stand-zone"
+  },
+  {
+   "name": "Kyadigere Road",
+   "slug": "kyadigere-road"
+  },
+  {
+   "name": "Mahaveer Nagar",
+   "slug": "mahaveer-nagar"
+  },
+  {
+   "name": "SBI Colony",
+   "slug": "sbi-colony"
+  }
+ ],
+ "kolar": [
+  {
+   "name": "Kuvempu Nagar",
+   "slug": "kuvempu-nagar"
+  },
+  {
+   "name": "Keelu Kote",
+   "slug": "keelu-kote"
+  },
+  {
+   "name": "MB Road Corridor (Commercial)",
+   "slug": "mb-road-corridor-commercial"
+  },
+  {
+   "name": "PC Extension",
+   "slug": "pc-extension"
+  },
+  {
+   "name": "Fort Area",
+   "slug": "fort-area"
+  },
+  {
+   "name": "Tekal Road Layouts",
+   "slug": "tekal-road-layouts"
+  },
+  {
+   "name": "Tamaka Industrial Area",
+   "slug": "tamaka-industrial-area"
+  },
+  {
+   "name": "Gandhinagar",
+   "slug": "gandhinagar"
+  },
+  {
+   "name": "Gulpet",
+   "slug": "gulpet"
+  },
+  {
+   "name": "Shahapur Area",
+   "slug": "shahapur-area"
+  },
+  {
+   "name": "Karanjikatte",
+   "slug": "karanjikatte"
+  },
+  {
+   "name": "Teacher's Colony",
+   "slug": "teachers-colony"
+  },
+  {
+   "name": "APMC Market Zone",
+   "slug": "apmc-market-zone"
+  },
+  {
+   "name": "Bangarapet Road Axis",
+   "slug": "bangarapet-road-axis"
+  },
+  {
+   "name": "Mekala Layout",
+   "slug": "mekala-layout"
+  }
+ ],
+ "mandya": [
+  {
+   "name": "VV Nagar",
+   "slug": "vv-nagar"
+  },
+  {
+   "name": "Subhash Nagar",
+   "slug": "subhash-nagar"
+  },
+  {
+   "name": "Vidya Nagar",
+   "slug": "vidya-nagar"
+  },
+  {
+   "name": "Ashok Nagar",
+   "slug": "ashok-nagar"
+  },
+  {
+   "name": "Maddur Road Corridor",
+   "slug": "maddur-road-corridor"
+  },
+  {
+   "name": "MC Road Axis (Commercial)",
+   "slug": "mc-road-axis-commercial"
+  },
+  {
+   "name": "Guthalu Colony",
+   "slug": "guthalu-colony"
+  },
+  {
+   "name": "Chamundeshwari Nagar",
+   "slug": "chamundeshwari-nagar"
+  },
+  {
+   "name": "Bandigowda Layout",
+   "slug": "bandigowda-layout"
+  },
+  {
+   "name": "Holalu Road Area",
+   "slug": "holalu-road-area"
+  },
+  {
+   "name": "Hosahalli Layouts",
+   "slug": "hosahalli-layouts"
+  },
+  {
+   "name": "Swarnasandra",
+   "slug": "swarnasandra"
+  },
+  {
+   "name": "Nehru Nagar",
+   "slug": "nehru-nagar"
+  },
+  {
+   "name": "Kallahalli",
+   "slug": "kallahalli"
+  },
+  {
+   "name": "PES College Zone",
+   "slug": "pes-college-zone"
+  }
+ ],
+ "thiruvananthapuram": [
+  {
+   "name": "Kowdiar",
+   "slug": "kowdiar"
+  },
+  {
+   "name": "Sasthamangalam",
+   "slug": "sasthamangalam"
+  },
+  {
+   "name": "Kazhakkoottam (Technopark Zone)",
+   "slug": "kazhakkoottam-technopark-zone"
+  },
+  {
+   "name": "Pattom",
+   "slug": "pattom"
+  },
+  {
+   "name": "Vellayambalam",
+   "slug": "vellayambalam"
+  },
+  {
+   "name": "Kumarapuram",
+   "slug": "kumarapuram"
+  },
+  {
+   "name": "Vattiyoorkavu",
+   "slug": "vattiyoorkavu"
+  },
+  {
+   "name": "Peroorkada",
+   "slug": "peroorkada"
+  },
+  {
+   "name": "Jagathy",
+   "slug": "jagathy"
+  },
+  {
+   "name": "Sreekaryam",
+   "slug": "sreekaryam"
+  },
+  {
+   "name": "Thycaud",
+   "slug": "thycaud"
+  },
+  {
+   "name": "Kesavadasapuram",
+   "slug": "kesavadasapuram"
+  },
+  {
+   "name": "Ambalamukku",
+   "slug": "ambalamukku"
+  },
+  {
+   "name": "Palayam (Commercial)",
+   "slug": "palayam-commercial"
+  },
+  {
+   "name": "Vizhinjam Area",
+   "slug": "vizhinjam-area"
+  }
+ ],
+ "kochi": [
+  {
+   "name": "Panampilly Nagar",
+   "slug": "panampilly-nagar"
+  },
+  {
+   "name": "Edappally",
+   "slug": "edappally"
+  },
+  {
+   "name": "Kakkanad (Infopark Zone)",
+   "slug": "kakkanad-infopark-zone"
+  },
+  {
+   "name": "Marine Drive",
+   "slug": "marine-drive"
+  },
+  {
+   "name": "Kadavanthra",
+   "slug": "kadavanthra"
+  },
+  {
+   "name": "Vyttila",
+   "slug": "vyttila"
+  },
+  {
+   "name": "Kaloor",
+   "slug": "kaloor"
+  },
+  {
+   "name": "Palarivattom",
+   "slug": "palarivattom"
+  },
+  {
+   "name": "Fort Kochi",
+   "slug": "fort-kochi"
+  },
+  {
+   "name": "Mattancherry",
+   "slug": "mattancherry"
+  },
+  {
+   "name": "Elamakkara",
+   "slug": "elamakkara"
+  },
+  {
+   "name": "Cheranallur",
+   "slug": "cheranallur"
+  },
+  {
+   "name": "Thammanam",
+   "slug": "thammanam"
+  },
+  {
+   "name": "Thevara",
+   "slug": "thevara"
+  },
+  {
+   "name": "MG Road (Commercial)",
+   "slug": "mg-road-commercial"
+  }
+ ],
+ "kozhikode": [
+  {
+   "name": "Nadakkavu",
+   "slug": "nadakkavu"
+  },
+  {
+   "name": "Chevayur",
+   "slug": "chevayur"
+  },
+  {
+   "name": "Palazhi (Cyberpark Zone)",
+   "slug": "palazhi-cyberpark-zone"
+  },
+  {
+   "name": "Thondayad",
+   "slug": "thondayad"
+  },
+  {
+   "name": "Karaparamba",
+   "slug": "karaparamba"
+  },
+  {
+   "name": "Eranhipalam",
+   "slug": "eranhipalam"
+  },
+  {
+   "name": "Mavoor Road (Commercial)",
+   "slug": "mavoor-road-commercial"
+  },
+  {
+   "name": "Calicut Beach Area",
+   "slug": "calicut-beach-area"
+  },
+  {
+   "name": "Mankavu",
+   "slug": "mankavu"
+  },
+  {
+   "name": "Panniyankara",
+   "slug": "panniyankara"
+  },
+  {
+   "name": "Pottammal",
+   "slug": "pottammal"
+  },
+  {
+   "name": "Civil Station Area",
+   "slug": "civil-station-area"
+  },
+  {
+   "name": "West Hill",
+   "slug": "west-hill"
+  },
+  {
+   "name": "Meenchanda",
+   "slug": "meenchanda"
+  },
+  {
+   "name": "Kottooli",
+   "slug": "kottooli"
+  }
+ ],
+ "thrissur": [
+  {
+   "name": "Patturaikkal",
+   "slug": "patturaikkal"
+  },
+  {
+   "name": "Ayyanthole",
+   "slug": "ayyanthole"
+  },
+  {
+   "name": "Ramavarmapuram",
+   "slug": "ramavarmapuram"
+  },
+  {
+   "name": "Punkunnam",
+   "slug": "punkunnam"
+  },
+  {
+   "name": "Kolazhy",
+   "slug": "kolazhy"
+  },
+  {
+   "name": "Kuriachira",
+   "slug": "kuriachira"
+  },
+  {
+   "name": "Chembukkavu",
+   "slug": "chembukkavu"
+  },
+  {
+   "name": "Round West (Commercial)",
+   "slug": "round-west-commercial"
+  },
+  {
+   "name": "Ollur Industrial Zone",
+   "slug": "ollur-industrial-zone"
+  },
+  {
+   "name": "Nadathara",
+   "slug": "nadathara"
+  },
+  {
+   "name": "East Fort Area",
+   "slug": "east-fort-area"
+  },
+  {
+   "name": "MG Road Corridor",
+   "slug": "mg-road-corridor"
+  },
+  {
+   "name": "Vilvattom",
+   "slug": "vilvattom"
+  },
+  {
+   "name": "Koorkanchery",
+   "slug": "koorkanchery"
+  },
+  {
+   "name": "Mannuthy",
+   "slug": "mannuthy"
+  }
+ ],
+ "kollam": [
+  {
+   "name": "Kadappakada",
+   "slug": "kadappakada"
+  },
+  {
+   "name": "Asramam",
+   "slug": "asramam"
+  },
+  {
+   "name": "Thirumullavaram",
+   "slug": "thirumullavaram"
+  },
+  {
+   "name": "Tangasseri",
+   "slug": "tangasseri"
+  },
+  {
+   "name": "Cantonment Area",
+   "slug": "cantonment-area"
+  },
+  {
+   "name": "Chinnakada (Commercial)",
+   "slug": "chinnakada-commercial"
+  },
+  {
+   "name": "Kilithollur",
+   "slug": "kilithollur"
+  },
+  {
+   "name": "Polayathodu",
+   "slug": "polayathodu"
+  },
+  {
+   "name": "Ayathil",
+   "slug": "ayathil"
+  },
+  {
+   "name": "Vadakkevila",
+   "slug": "vadakkevila"
+  },
+  {
+   "name": "Ashramam Lane Corridors",
+   "slug": "ashramam-lane-corridors"
+  },
+  {
+   "name": "Mundakkal",
+   "slug": "mundakkal"
+  },
+  {
+   "name": "Eravipuram",
+   "slug": "eravipuram"
+  },
+  {
+   "name": "Pattathanam",
+   "slug": "pattathanam"
+  },
+  {
+   "name": "Kavanad",
+   "slug": "kavanad"
+  }
+ ],
+ "palakkad": [
+  {
+   "name": "Chandranagar",
+   "slug": "chandranagar"
+  },
+  {
+   "name": "Vidyut Nagar",
+   "slug": "vidyut-nagar"
+  },
+  {
+   "name": "Kalpathy",
+   "slug": "kalpathy"
+  },
+  {
+   "name": "Pirivusala",
+   "slug": "pirivusala"
+  },
+  {
+   "name": "Robinson Road (Commercial)",
+   "slug": "robinson-road-commercial"
+  },
+  {
+   "name": "Sultanpet",
+   "slug": "sultanpet"
+  },
+  {
+   "name": "Kanjikode Industrial Zone",
+   "slug": "kanjikode-industrial-zone"
+  },
+  {
+   "name": "Puthur",
+   "slug": "puthur"
+  },
+  {
+   "name": "Olavakkode",
+   "slug": "olavakkode"
+  },
+  {
+   "name": "Marutharoad",
+   "slug": "marutharoad"
+  },
+  {
+   "name": "Mercy College Road Layouts",
+   "slug": "mercy-college-road-layouts"
+  },
+  {
+   "name": "Jainimedu",
+   "slug": "jainimedu"
+  },
+  {
+   "name": "Yakkara",
+   "slug": "yakkara"
+  },
+  {
+   "name": "Koppam",
+   "slug": "koppam"
+  },
+  {
+   "name": "Puduppariyaram",
+   "slug": "puduppariyaram"
+  }
+ ],
+ "alappuzha": [
+  {
+   "name": "Mullakkal (Commercial)",
+   "slug": "mullakkal-commercial"
+  },
+  {
+   "name": "Cullen Road Area",
+   "slug": "cullen-road-area"
+  },
+  {
+   "name": "Sea View Ward (Beach Zone)",
+   "slug": "sea-view-ward-beach-zone"
+  },
+  {
+   "name": "Zilla Court Area",
+   "slug": "zilla-court-area"
+  },
+  {
+   "name": "Thathampally",
+   "slug": "thathampally"
+  },
+  {
+   "name": "Kalarkode",
+   "slug": "kalarkode"
+  },
+  {
+   "name": "Pazhaveedu Ward",
+   "slug": "pazhaveedu-ward"
+  },
+  {
+   "name": "Aryad",
+   "slug": "aryad"
+  },
+  {
+   "name": "Kommady",
+   "slug": "kommady"
+  },
+  {
+   "name": "Punnamada Area",
+   "slug": "punnamada-area"
+  },
+  {
+   "name": "Vadackal",
+   "slug": "vadackal"
+  },
+  {
+   "name": "Nehru Trophy Finishing Point Zone",
+   "slug": "nehru-trophy-finishing-point-zone"
+  },
+  {
+   "name": "Sanathanapuram",
+   "slug": "sanathanapuram"
+  },
+  {
+   "name": "Ambalappuzha Corridor",
+   "slug": "ambalappuzha-corridor"
+  },
+  {
+   "name": "Mannancherry",
+   "slug": "mannancherry"
+  }
+ ],
+ "kannur": [
+  {
+   "name": "Thottada",
+   "slug": "thottada"
+  },
+  {
+   "name": "Pallikkunnu",
+   "slug": "pallikkunnu"
+  },
+  {
+   "name": "Burnassery (Camp Area)",
+   "slug": "burnassery-camp-area"
+  },
+  {
+   "name": "Payyambalam Beach Road",
+   "slug": "payyambalam-beach-road"
+  },
+  {
+   "name": "Eachur",
+   "slug": "eachur"
+  },
+  {
+   "name": "Chovva",
+   "slug": "chovva"
+  },
+  {
+   "name": "Talap",
+   "slug": "talap"
+  },
+  {
+   "name": "South Bazar (Commercial)",
+   "slug": "south-bazar-commercial"
+  },
+  {
+   "name": "Muzhappilangad Area",
+   "slug": "muzhappilangad-area"
+  },
+  {
+   "name": "Caltex Junction Zone",
+   "slug": "caltex-junction-zone"
+  },
+  {
+   "name": "Kakkayangad Corridors",
+   "slug": "kakkayangad-corridors"
+  },
+  {
+   "name": "Chalad",
+   "slug": "chalad"
+  },
+  {
+   "name": "Elayavoor",
+   "slug": "elayavoor"
+  },
+  {
+   "name": "Mundayad",
+   "slug": "mundayad"
+  },
+  {
+   "name": "Kanhirod",
+   "slug": "kanhirod"
+  }
+ ],
+ "kottayam": [
+  {
+   "name": "Kanjikuzhy",
+   "slug": "kanjikuzhy"
+  },
+  {
+   "name": "Kalathilpady",
+   "slug": "kalathilpady"
+  },
+  {
+   "name": "Muttambalam",
+   "slug": "muttambalam"
+  },
+  {
+   "name": "Kumaranalloor",
+   "slug": "kumaranalloor"
+  },
+  {
+   "name": "Devalokam",
+   "slug": "devalokam"
+  },
+  {
+   "name": "Gandhi Nagar (MCH Zone)",
+   "slug": "gandhi-nagar-mch-zone"
+  },
+  {
+   "name": "Shastri Road (Commercial)",
+   "slug": "shastri-road-commercial"
+  },
+  {
+   "name": "Kodimatha",
+   "slug": "kodimatha"
+  },
+  {
+   "name": "Chingavanam",
+   "slug": "chingavanam"
+  },
+  {
+   "name": "Caritas Zone",
+   "slug": "caritas-zone"
+  },
+  {
+   "name": "Collectorate Area",
+   "slug": "collectorate-area"
+  },
+  {
+   "name": "Nagampadam",
+   "slug": "nagampadam"
+  },
+  {
+   "name": "Collectorate Junction Axis",
+   "slug": "collectorate-junction-axis"
+  },
+  {
+   "name": "Erayilkadavu",
+   "slug": "erayilkadavu"
+  },
+  {
+   "name": "Puthenangady",
+   "slug": "puthenangady"
+  }
+ ],
+ "malappuram": [
+  {
+   "name": "Down Hill",
+   "slug": "down-hill"
+  },
+  {
+   "name": "Up Hill",
+   "slug": "up-hill"
+  },
+  {
+   "name": "Melmuri",
+   "slug": "melmuri"
+  },
+  {
+   "name": "Podiyad",
+   "slug": "podiyad"
+  },
+  {
+   "name": "Kavungal",
+   "slug": "kavungal"
+  },
+  {
+   "name": "Kottappadi (Commercial)",
+   "slug": "kottappadi-commercial"
+  },
+  {
+   "name": "Valiyangadi",
+   "slug": "valiyangadi"
+  },
+  {
+   "name": "Civil Station Zone",
+   "slug": "civil-station-zone"
+  },
+  {
+   "name": "MSP Compound Area",
+   "slug": "msp-compound-area"
+  },
+  {
+   "name": "Panakkad",
+   "slug": "panakkad"
+  },
+  {
+   "name": "Anakkayam Corridor",
+   "slug": "anakkayam-corridor"
+  },
+  {
+   "name": "Machingal",
+   "slug": "machingal"
+  },
+  {
+   "name": "Hajiyar Padi",
+   "slug": "hajiyar-padi"
+  },
+  {
+   "name": "Koottilangadi",
+   "slug": "koottilangadi"
+  },
+  {
+   "name": "Chemmankadavu",
+   "slug": "chemmankadavu"
+  }
+ ],
+ "kasaragod": [
+  {
+   "name": "Vidyanagar (Civil Station Zone)",
+   "slug": "vidyanagar-civil-station-zone"
+  },
+  {
+   "name": "Nullipady",
+   "slug": "nullipady"
+  },
+  {
+   "name": "Thalangara",
+   "slug": "thalangara"
+  },
+  {
+   "name": "MG Road Axis (Commercial)",
+   "slug": "mg-road-axis-commercial"
+  },
+  {
+   "name": "Kanhangad Town Area",
+   "slug": "kanhangad-town-area"
+  },
+  {
+   "name": "Chengala Corridor",
+   "slug": "chengala-corridor"
+  },
+  {
+   "name": "Bovikanam Layouts",
+   "slug": "bovikanam-layouts"
+  },
+  {
+   "name": "Melparamba",
+   "slug": "melparamba"
+  },
+  {
+   "name": "Nileshwar Main Zone",
+   "slug": "nileshwar-main-zone"
+  },
+  {
+   "name": "Cheruvathur Trade Axis",
+   "slug": "cheruvathur-trade-axis"
+  },
+  {
+   "name": "Kasaragod Beach Road Layouts",
+   "slug": "kasaragod-beach-road-layouts"
+  },
+  {
+   "name": "Anangoor",
+   "slug": "anangoor"
+  },
+  {
+   "name": "Karandakkad",
+   "slug": "karandakkad"
+  },
+  {
+   "name": "Padannakkad",
+   "slug": "padannakkad"
+  },
+  {
+   "name": "Kudlu",
+   "slug": "kudlu"
+  }
+ ],
+ "pathanamthitta": [
+  {
+   "name": "Kumbazha",
+   "slug": "kumbazha"
+  },
+  {
+   "name": "College Road Layouts",
+   "slug": "college-road-layouts"
+  },
+  {
+   "name": "Ring Road Axis (Commercial)",
+   "slug": "ring-road-axis-commercial"
+  },
+  {
+   "name": "Kozhencherry Road Corridor",
+   "slug": "kozhencherry-road-corridor"
+  },
+  {
+   "name": "TK Road Axis",
+   "slug": "tk-road-axis"
+  },
+  {
+   "name": "Azhoor",
+   "slug": "azhoor"
+  },
+  {
+   "name": "Kannankara",
+   "slug": "kannankara"
+  },
+  {
+   "name": "Mylapra Border Zone",
+   "slug": "mylapra-border-zone"
+  },
+  {
+   "name": "St. Peter's Junction Area",
+   "slug": "st-peters-junction-area"
+  },
+  {
+   "name": "Vettyoor",
+   "slug": "vettyoor"
+  },
+  {
+   "name": "Pramadam Area",
+   "slug": "pramadam-area"
+  },
+  {
+   "name": "Chuttuveli Layouts",
+   "slug": "chuttuveli-layouts"
+  },
+  {
+   "name": "Nannuvakkadu",
+   "slug": "nannuvakkadu"
+  },
+  {
+   "name": "Aban Junction Environs",
+   "slug": "aban-junction-environs"
+  },
+  {
+   "name": "Makamkunnu",
+   "slug": "makamkunnu"
+  }
+ ],
+ "idukki": [
+  {
+   "name": "Thodupuzha Kanjiramattom Area",
+   "slug": "thodupuzha-kanjiramattom-area"
+  },
+  {
+   "name": "Kattappana Town Axis",
+   "slug": "kattappana-town-axis"
+  },
+  {
+   "name": "Cheruthoni Civil Station Zone",
+   "slug": "cheruthoni-civil-station-zone"
+  },
+  {
+   "name": "Painavu Executive Layouts",
+   "slug": "painavu-executive-layouts"
+  },
+  {
+   "name": "Vengalloor",
+   "slug": "vengalloor"
+  },
+  {
+   "name": "Kolani",
+   "slug": "kolani"
+  },
+  {
+   "name": "Muthalakodam",
+   "slug": "muthalakodam"
+  },
+  {
+   "name": "Nedumkandam Centre Zone",
+   "slug": "nedumkandam-centre-zone"
+  },
+  {
+   "name": "Adimali Main Corridor",
+   "slug": "adimali-main-corridor"
+  },
+  {
+   "name": "Munnar Hydel Park Layouts",
+   "slug": "munnar-hydel-park-layouts"
+  },
+  {
+   "name": "Kumily Tourist Axis",
+   "slug": "kumily-tourist-axis"
+  },
+  {
+   "name": "Peerumedu Hill Environs",
+   "slug": "peerumedu-hill-environs"
+  },
+  {
+   "name": "Mangattukavala (Commercial)",
+   "slug": "mangattukavala-commercial"
+  },
+  {
+   "name": "Vazhathope",
+   "slug": "vazhathope"
+  },
+  {
+   "name": "Karikode",
+   "slug": "karikode"
+  }
+ ],
+ "wayanad": [
+  {
+   "name": "Kalpetta Civil Station Area",
+   "slug": "kalpetta-civil-station-area"
+  },
+  {
+   "name": "Sulthan Bathery Town Axis",
+   "slug": "sulthan-bathery-town-axis"
+  },
+  {
+   "name": "Mananthavady Main Corridor",
+   "slug": "mananthavady-main-corridor"
+  },
+  {
+   "name": "Vythiri Luxury Resort Zone",
+   "slug": "vythiri-luxury-resort-zone"
+  },
+  {
+   "name": "Meenangadi",
+   "slug": "meenangadi"
+  },
+  {
+   "name": "Chundale",
+   "slug": "chundale"
+  },
+  {
+   "name": "Kainatty (Commercial)",
+   "slug": "kainatty-commercial"
+  },
+  {
+   "name": "Pinangode Road Layouts",
+   "slug": "pinangode-road-layouts"
+  },
+  {
+   "name": "Ambalavayal",
+   "slug": "ambalavayal"
+  },
+  {
+   "name": "Panamaram Node",
+   "slug": "panamaram-node"
+  },
+  {
+   "name": "Pulpally Centre Layouts",
+   "slug": "pulpally-centre-layouts"
+  },
+  {
+   "name": "Lakkidi Hill View Environs",
+   "slug": "lakkidi-hill-view-environs"
+  },
+  {
+   "name": "Pozhuthana",
+   "slug": "pozhuthana"
+  },
+  {
+   "name": "Muttil",
+   "slug": "muttil"
+  },
+  {
+   "name": "Kalpetta North",
+   "slug": "kalpetta-north"
+  }
+ ],
+ "ernakulam": [
+  {
+   "name": "High Court Junction Area",
+   "slug": "high-court-junction-area"
+  },
+  {
+   "name": "Ravipuram",
+   "slug": "ravipuram"
+  },
+  {
+   "name": "Chittoor Road Axis",
+   "slug": "chittoor-road-axis"
+  },
+  {
+   "name": "Ernakulam North (SRM Road Zone)",
+   "slug": "ernakulam-north-srm-road-zone"
+  },
+  {
+   "name": "Ernakulam South",
+   "slug": "ernakulam-south"
+  },
+  {
+   "name": "Broadway (Commercial)",
+   "slug": "broadway-commercial"
+  },
+  {
+   "name": "Pachalam",
+   "slug": "pachalam"
+  },
+  {
+   "name": "Perumanoor",
+   "slug": "perumanoor"
+  },
+  {
+   "name": "Gandhi Nagar Layouts",
+   "slug": "gandhi-nagar-layouts"
+  },
+  {
+   "name": "Elamkulam",
+   "slug": "elamkulam"
+  },
+  {
+   "name": "Subhash Bose Road Residential Blocks",
+   "slug": "subhash-bose-road-residential-blocks"
+  },
+  {
+   "name": "Marine Drive Extension",
+   "slug": "marine-drive-extension"
+  },
+  {
+   "name": "Valanjambalam",
+   "slug": "valanjambalam"
+  },
+  {
+   "name": "Karikkamuri",
+   "slug": "karikkamuri"
+  },
+  {
+   "name": "Salim Rajan Road Corridor",
+   "slug": "salim-rajan-road-corridor"
+  }
+ ],
+ "manjeri": [
+  {
+   "name": "Court Road Area",
+   "slug": "court-road-area"
+  },
+  {
+   "name": "Gudalur Road Axis",
+   "slug": "gudalur-road-axis"
+  },
+  {
+   "name": "Melakkam",
+   "slug": "melakkam"
+  },
+  {
+   "name": "Pullur",
+   "slug": "pullur"
+  },
+  {
+   "name": "Vayaparappadi (Commercial)",
+   "slug": "vayaparappadi-commercial"
+  },
+  {
+   "name": "Kacherippadi",
+   "slug": "kacherippadi"
+  },
+  {
+   "name": "Payyanad",
+   "slug": "payyanad"
+  },
+  {
+   "name": "Thurakkal",
+   "slug": "thurakkal"
+  },
+  {
+   "name": "IG Road Layouts",
+   "slug": "ig-road-layouts"
+  },
+  {
+   "name": "Narukara",
+   "slug": "narukara"
+  },
+  {
+   "name": "Karuvambram",
+   "slug": "karuvambram"
+  },
+  {
+   "name": "Kavanoor Road Zone",
+   "slug": "kavanoor-road-zone"
+  },
+  {
+   "name": "Medical College Zone",
+   "slug": "medical-college-zone"
+  },
+  {
+   "name": "Cherani",
+   "slug": "cherani"
+  },
+  {
+   "name": "Mullampara",
+   "slug": "mullampara"
+  }
+ ],
+ "thalassery": [
+  {
+   "name": "Logan's Road (Commercial)",
+   "slug": "logans-road-commercial"
+  },
+  {
+   "name": "Chalil",
+   "slug": "chalil"
+  },
+  {
+   "name": "Temple Gate Area",
+   "slug": "temple-gate-area"
+  },
+  {
+   "name": "Dharmadam",
+   "slug": "dharmadam"
+  },
+  {
+   "name": "Illathauni",
+   "slug": "illathauni"
+  },
+  {
+   "name": "Gundert Road Axis",
+   "slug": "gundert-road-axis"
+  },
+  {
+   "name": "Saidar Pally",
+   "slug": "saidar-pally"
+  },
+  {
+   "name": "Chirakkara",
+   "slug": "chirakkara"
+  },
+  {
+   "name": "Palissery",
+   "slug": "palissery"
+  },
+  {
+   "name": "Kodiyeri Area",
+   "slug": "kodiyeri-area"
+  },
+  {
+   "name": "Koduvally",
+   "slug": "koduvally"
+  },
+  {
+   "name": "Kavumbhagum",
+   "slug": "kavumbhagum"
+  },
+  {
+   "name": "Muzhappilangad Border Zone",
+   "slug": "muzhappilangad-border-zone"
+  },
+  {
+   "name": "Pilakool",
+   "slug": "pilakool"
+  },
+  {
+   "name": "Nettoor",
+   "slug": "nettoor"
+  }
+ ],
+ "thrippunithura": [
+  {
+   "name": "Statue Junction Area",
+   "slug": "statue-junction-area"
+  },
+  {
+   "name": "Eroor",
+   "slug": "eroor"
+  },
+  {
+   "name": "Kizhakkekotta",
+   "slug": "kizhakkekotta"
+  },
+  {
+   "name": "Nadama",
+   "slug": "nadama"
+  },
+  {
+   "name": "Hill Palace Road Corridor",
+   "slug": "hill-palace-road-corridor"
+  },
+  {
+   "name": "Maradu Border Zone",
+   "slug": "maradu-border-zone"
+  },
+  {
+   "name": "Choorakkad",
+   "slug": "choorakkad"
+  },
+  {
+   "name": "Vennala Corridors",
+   "slug": "vennala-corridors"
+  },
+  {
+   "name": "Puthiyakavu",
+   "slug": "puthiyakavu"
+  },
+  {
+   "name": "Tripunithura Railway Station Road",
+   "slug": "tripunithura-railway-station-road"
+  },
+  {
+   "name": "Kannankulangara",
+   "slug": "kannankulangara"
+  },
+  {
+   "name": "Mekkara",
+   "slug": "mekkara"
+  },
+  {
+   "name": "Poonithura",
+   "slug": "poonithura"
+  },
+  {
+   "name": "Thiruvankulam Axis",
+   "slug": "thiruvankulam-axis"
+  },
+  {
+   "name": "Vyttila Hub Connectivity Layouts",
+   "slug": "vyttila-hub-connectivity-layouts"
+  }
+ ],
+ "ponnani": [
+  {
+   "name": "Chandappadi (Commercial)",
+   "slug": "chandappadi-commercial"
+  },
+  {
+   "name": "Eswaramangalam",
+   "slug": "eswaramangalam"
+  },
+  {
+   "name": "Ponnani Beach Road Layouts",
+   "slug": "ponnani-beach-road-layouts"
+  },
+  {
+   "name": "Chamravattom Junction Area",
+   "slug": "chamravattom-junction-area"
+  },
+  {
+   "name": "Althara Zone",
+   "slug": "althara-zone"
+  },
+  {
+   "name": "Kadavanad",
+   "slug": "kadavanad"
+  },
+  {
+   "name": "Thrikkanapuram",
+   "slug": "thrikkanapuram"
+  },
+  {
+   "name": "Azhical Port Environs",
+   "slug": "azhical-port-environs"
+  },
+  {
+   "name": "Trikavu",
+   "slug": "trikavu"
+  },
+  {
+   "name": "Pallapram",
+   "slug": "pallapram"
+  },
+  {
+   "name": "Maranchery Border Layouts",
+   "slug": "maranchery-border-layouts"
+  },
+  {
+   "name": "Puthuponnani",
+   "slug": "puthuponnani"
+  },
+  {
+   "name": "Biyyam Lake Environs",
+   "slug": "biyyam-lake-environs"
+  },
+  {
+   "name": "Karuvanthiruthy",
+   "slug": "karuvanthiruthy"
+  },
+  {
+   "name": "Kaladi Road Axis",
+   "slug": "kaladi-road-axis"
+  }
+ ],
+ "alleppey-commercial": [
+  {
+   "name": "Zakariya Bazar",
+   "slug": "zakariya-bazar"
+  },
+  {
+   "name": "Iron Bridge Area",
+   "slug": "iron-bridge-area"
+  },
+  {
+   "name": "Boat Jetty Junction Environs Ward",
+   "slug": "boat-jetty-junction-environs-ward"
+  },
+  {
+   "name": "CCSB Road Trade Corridor",
+   "slug": "ccsb-road-trade-corridor"
+  },
+  {
+   "name": "Kommady Bypass Layouts",
+   "slug": "kommady-bypass-layouts"
+  },
+  {
+   "name": "Kalath Junction Layouts",
+   "slug": "kalath-junction-layouts"
+  },
+  {
+   "name": "Kalarcode Industrial Axis",
+   "slug": "kalarcode-industrial-axis"
+  },
+  {
+   "name": "Palace Ward Residential Zone",
+   "slug": "palace-ward-residential-zone"
+  },
+  {
+   "name": "CCSB North Axis",
+   "slug": "ccsb-north-axis"
+  },
+  {
+   "name": "Beach Road Luxury Condos",
+   "slug": "beach-road-luxury-condos"
+  },
+  {
+   "name": "Kidangamparampu",
+   "slug": "kidangamparampu"
+  },
+  {
+   "name": "Kaichoondamukk",
+   "slug": "kaichoondamukk"
+  },
+  {
+   "name": "Chungam Cargo Area",
+   "slug": "chungam-cargo-area"
+  },
+  {
+   "name": "Punnapra North Corridors",
+   "slug": "punnapra-north-corridors"
+  },
+  {
+   "name": "Alleppey Canal Side Corporate Offices",
+   "slug": "alleppey-canal-side-corporate-offices"
+  }
+ ]
+}

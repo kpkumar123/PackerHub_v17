@@ -1,0 +1,45 @@
+---
+// "Key takeaways" box near the top of a city page (blueprint module 32). Every line is read from the site's own data, so nothing
+// here can disagree with the page or be invented: the starting price comes from the city's own price table (lib/pricing.js),
+// the distance from the office coordinates (lib/geo.js), the page counts from the area and near-town lists. A line whose data
+// is missing is left out. PackersHub and the city name are written in full in each line, as the blueprint asks (module 61).
+import { SITE } from '../config/site.js';
+import { cityPrice, inr } from '../lib/pricing.js';
+import { fromHq } from '../lib/geo.js';
+import { areasOf } from '../data/areas.js';
+import { nearTownsOf } from '../data/nearby.js';
+
+const { city } = Astro.props;
+const p = cityPrice(city);
+const d = fromHq(city);
+const nAreas = areasOf(city).length;
+const nTowns = nearTownsOf(city).length;
+const items = [
+  p && {
+    k: 'Starting price',
+    v: `PackersHub packers and movers in ${city.name} start at ${inr(p.basic)} (Basic), ${inr(p.full)} (Fully Packing) and ${inr(p.premium)} (Premium) for a 1 BHK move up to 30 km. GST is extra.`,
+  },
+  {
+    k: 'How a quote works',
+    v: `PackersHub does a free survey of your ${city.name} move first and gives a written quote after it.`,
+  },
+  {
+    k: 'Distance',
+    v: d === 0
+      ? `${city.name} is the home city of the PackersHub office in ${SITE.address.locality}.`
+      : `${city.name} is about ${d} km in a straight line from the PackersHub office in ${SITE.address.locality}.`,
+  },
+  nAreas > 0 && {
+    k: 'Local coverage',
+    v: `PackersHub has ${nAreas} local area pages${nTowns ? ` and ${nTowns} nearby-town pages` : ''} for ${city.name}.`,
+  },
+].filter(Boolean);
+---
+{items.length > 0 && (
+  <aside class="kt" aria-label="Key takeaways">
+    <p class="kt-h">Key takeaways: packers and movers in {city.name}</p>
+    <ul>
+      {items.map((i) => <li><strong>{i.k}:</strong> {i.v}</li>)}
+    </ul>
+  </aside>
+)}

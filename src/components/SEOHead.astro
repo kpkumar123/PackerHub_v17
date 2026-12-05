@@ -1,0 +1,127 @@
+---
+import { SITE } from '../config/site.js';
+import { abs } from '../lib/paths.js';
+
+const {
+  title,
+  description,
+  path = '/',
+  noindex = false,
+  image = SITE.ogImage,
+  ogType = 'website',
+  schema,
+  geo,
+  published,
+  modified,
+  imageAlt,
+  imageType = 'image/png',
+  imageWidth = 1200,
+  imageHeight = 630,
+} = Astro.props;
+
+const canonical = abs(path);
+const ogImage = image.startsWith('http') ? image : `${SITE.url}${image}`;
+const ga = import.meta.env.PUBLIC_GA4_ID;
+const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const bing = import.meta.env.PUBLIC_BING_VERIFICATION;
+const clarity = import.meta.env.PUBLIC_CLARITY_ID;
+const fonts =
+  'https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700;800&display=swap';
+const robots = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const ld = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : null;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en-IN" href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+<meta name="author" content={SITE.name} />
+<meta name="application-name" content={SITE.name} />
+<meta name="theme-color" content={SITE.palette.navy} />
+<meta name="color-scheme" content="light" />
+<meta name="format-detection" content="telephone=yes" />
+{gsc && <meta name="google-site-verification" content={gsc} />}
+{bing && <meta name="msvalidate.01" content={bing} />}
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:type" content={imageType} />
+<meta property="og:image:width" content={String(imageWidth)} />
+<meta property="og:image:height" content={String(imageHeight)} />
+<meta property="og:image:alt" content={imageAlt ?? `${SITE.name} packers and movers`} />
+<meta property="og:updated_time" content={modified ?? SITE.contentUpdated} />
+{published && <meta property="article:published_time" content={published} />}
+{modified && <meta property="article:modified_time" content={modified} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
+
+{geo && (
+  <>
+    <meta name="geo.region" content={geo.region} />
+    <meta name="geo.placename" content={geo.placename} />
+    {geo.lat != null && <meta name="geo.position" content={`${geo.lat};${geo.lng}`} />}
+    {geo.lat != null && <meta name="ICBM" content={`${geo.lat}, ${geo.lng}`} />}
+  </>
+)}
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content={SITE.name} />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+<link rel="alternate" type="application/json" href="/facts.json" title="Company facts" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href={fonts} media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href={fonts} /></noscript>
+
+{ld && <script type="application/ld+json" set:html={ld} />}
+
+{ga && (
+  <script is:inline define:vars={{ ga }}>
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', ga);
+    });
+  </script>
+)}
+
+{clarity && (
+  <script is:inline define:vars={{ clarity }}>
+    // Microsoft Clarity heatmaps (blueprint module 60). Loaded after the page load event so it never competes with LCP.
+    window.addEventListener('load', function () {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', clarity);
+    });
+  </script>
+)}

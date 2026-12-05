@@ -1,0 +1,31 @@
+---
+import { SITE } from '../config/site.js';
+import { cities } from '../data/cities.js';
+import { cityUrl } from '../lib/paths.js';
+import { cityLinkName } from '../data/city-aliases.js';
+import { cityPrice, inr } from '../lib/pricing.js';
+
+const top = SITE.featuredCities.map((slug) => cities.find((c) => c.slug === slug)).filter(Boolean);
+---
+<section class="band" aria-labelledby="topc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Most searched cities</p>
+      <h2 class="sec-title" id="topc-h">Packers and movers in our busiest cities</h2>
+    </div>
+    <div class="dir-grid">
+      {top.map((c) => {
+        const p = cityPrice(c);
+        return (
+          <div class="dir">
+            <h3><a href={cityUrl(c)}>Packers and Movers {cityLinkName(c)}</a></h3>
+            <ul>
+              <li><a href={cityUrl(c)}>{p ? `1 BHK from ${inr(p.basic)} + GST` : 'Price list'}</a></li>
+              <li><a href={cityUrl(c)}>{c.stateName}</a></li>
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

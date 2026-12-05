@@ -1,0 +1,6 @@
+---
+// Renders a markdown module (from src/copy). Renders nothing when there is no entry.
+const { entry } = Astro.props;
+const Content = entry?.Content;
+---
+{Content && <div class="prose"><Content /></div>}

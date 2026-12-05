@@ -1,0 +1,50 @@
+---
+// "Ask about this page" card for city, area and near-town pages. It opens the site's AI chat (Actions.astro) with the page's
+// place as context. The browser sends only slugs; /api/chat looks the facts up itself (src/server/lib/local-context.js),
+// and without an API key the same card answers from the facts below, so it works in every setup.
+import { SITE, telHref, waHref } from '../config/site.js';
+import { chatbot } from '../data/chatbot.js';
+import { rateCard } from '../lib/rates.js';
+import { inr } from '../lib/pricing.js';
+import { neighbours } from '../lib/local.js';
+import { areasOf } from '../data/areas.js';
+
+const { city, area = null, town = null } = Astro.props;
+if (!SITE.features.localAgent) return;
+const where = town ? `${town.name}, near ${city.name}` : area ? `${area.name}, ${city.name}` : city.name;
+const label = `packers and movers in ${where}`;
+const card = rateCard(city);
+const n = card?.near;
+const price = n ? `In ${city.name} a 1 BHK move up to 30 km starts at ${inr(n['1 BHK'].basic)} on Basic, ${inr(n['1 BHK'].full)} on Fully Packing and ${inr(n['1 BHK'].premium)} on Premium; a 2 BHK starts at ${inr(n['2 BHK'].basic)} on Basic. GST is extra and the written quote follows a free survey.` : `The price depends on house size, floors, lift and distance. A free survey comes first and GST is extra.`;
+const near = area ? neighbours(city, area, 6).map((a) => a.name) : [];
+const priceKeys = chatbot.intents.find((i) => i.id === 'price')?.keywords ?? [];
+const chips = [
+  `What does a 2 BHK move in ${town?.name ?? area?.name ?? city.name} cost?`,
+  `Do you move bikes and cars from ${town?.name ?? area?.name ?? city.name}?`,
+  town ? `Which other towns near ${city.name} do you serve?` : area ? `Which other areas in ${city.name} do you serve?` : `Which areas of ${city.name} do you serve?`,
+  'How do I book a free survey?',
+];
+const ctx = { city: city.slug, area: area?.slug ?? '', town: town?.slug ?? '' };
+const facts = {
+  greeting: `Hello. I can answer questions about ${label}. Ask about prices, areas or how a move works.`,
+  chips,
+  intents: [
+    { keywords: [...priceKeys, 'cost', 'price', 'charges'], reply: price },
+    { keywords: ['areas', 'which area', 'nearby', 'other areas', 'locality', 'localities', 'serve'], reply: near.length ? `PackersHub serves ${areasOf(city).length} areas in ${city.name}. Others near ${area.name} on our list include ${near.join(', ')}. Each has its own page linked at the bottom of this one.` : `Every area of ${city.name} that PackersHub serves is listed at the bottom of this page.` },
+    { keywords: ['survey', 'book', 'visit', 'appointment'], reply: `The survey is free. Call or WhatsApp ${SITE.phoneDisplay}, or fill in the quote form on this page, and the team confirms a time. The written quote that follows is the price you pay, with GST added.` },
+  ],
+};
+---
+<section class="band lsl local-agent" id="ask" aria-labelledby="la-h" data-local-agent data-ctx={JSON.stringify(ctx)} data-facts={JSON.stringify(facts)}>
+  <div class="wrap la">
+    <div class="la-copy">
+      <p class="eyebrow">AI move assistant</p>
+      <h2 class="sec-title" id="la-h">Ask about moving from {where}</h2>
+      <p class="sec-note">It answers from this page's published prices and areas, never invents a price, and passes you to the team on WhatsApp when it cannot answer.</p>
+      <p class="la-direct"><a href={telHref()}>Call {SITE.phoneDisplay}</a> · <a href={waHref(`Hello PackersHub, I need ${label}.`)} target="_blank" rel="noopener">WhatsApp</a></p>
+    </div>
+    <ul class="la-chips" aria-label="Quick questions">
+      {chips.map((c) => <li><button type="button" class="chip" data-agent-ask={c}>{c}</button></li>)}
+    </ul>
+  </div>
+</section>

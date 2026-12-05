@@ -1,0 +1,33 @@
+---
+// Comparison table of starting prices for the cities of one state. Values are read from each city page's own price table.
+import { cityPrice, inr } from '../lib/pricing.js';
+import { cityUrl } from '../lib/paths.js';
+import { citiesOf } from '../lib/answers.js';
+const { state, heading = `Starting prices in ${state.name}` } = Astro.props;
+const rows = citiesOf(state).map((c) => ({ c, p: cityPrice(c) })).filter((r) => r.p);
+---
+{rows.length > 0 && (
+  <section class="band" aria-labelledby="pt-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Rates</p>
+        <h2 class="sec-title" id="pt-h">{heading}</h2>
+        <p class="sec-note">1 BHK house shift up to 30 km. GST is extra. The written quote after the free survey is final.</p>
+      </div>
+      <div class="prose">
+        <table>
+          <caption class="sr">1 BHK starting prices by city in {state.name}</caption>
+          <thead><tr><th scope="col">City</th><th scope="col">Basic</th><th scope="col">Fully Packing</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+            {rows.map(({ c, p }) => (
+              <tr>
+                <th scope="row"><a href={cityUrl(c)}>{c.name}</a></th>
+                <td>{inr(p.basic)}</td><td>{inr(p.full)}</td><td>{inr(p.premium)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+)}

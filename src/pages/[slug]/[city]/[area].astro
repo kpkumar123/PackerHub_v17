@@ -1,0 +1,175 @@
+---
+// Hyper-local landing page for one area of one city: /{state}/{city}/{area}/  (1,570 pages: 15 areas per city, 30 for Hyderabad, Chennai and Nellore, 40 for Bengaluru).
+// Built from data only: the city's own price table, the area list, a seeded pick of tips and questions (src/lib/local.js,
+// copy pools in src/data/local-copy.js), verified local facts (src/data/area-facts.json) and real reviews (src/data/local-reviews.json) when they exist.
+// Optional hand-written copy lives in src/copy/areas/<city>--<area>.md and is shown as well; such a page is always indexable.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { cityAlias } from '../../../data/city-aliases.js';
+import Hero from '../../../components/Hero.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Services from '../../../components/Services.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import FAQ from '../../../components/FAQ.astro';
+import Updated from '../../../components/Updated.astro';
+import TrustStrip from '../../../components/TrustStrip.astro';
+import ToolsBand from '../../../components/ToolsBand.astro';
+import AreaLinks from '../../../components/AreaLinks.astro';
+import LocalFooter from '../../../components/LocalFooter.astro';
+import LocalAgent from '../../../components/LocalAgent.astro';
+import LocalReviews from '../../../components/LocalReviews.astro';
+import Prose from '../../../components/Prose.astro';
+import { SITE } from '../../../config/site.js';
+import { states } from '../../../data/states.js';
+import { allAreas, areaPath, areaKey } from '../../../data/areas.js';
+import { areaContent } from '../../../lib/content.js';
+import { rateCard } from '../../../lib/rates.js';
+import { clip, areaTitle } from '../../../lib/seo.js';
+import { stateUrl, cityUrl } from '../../../lib/paths.js';
+import { routes } from '../../../lib/routes.js';
+import { inr } from '../../../lib/pricing.js';
+import { areaModel } from '../../../lib/local.js';
+import { areaIndexable } from '../../../lib/rollout.js';
+import { graph, webpage, breadcrumbs, areaService, faqPage } from '../../../lib/schema.js';
+
+export function getStaticPaths() {
+  return allAreas.map(({ city, area, siblings }) => ({
+    params: { slug: city.state, city: city.slug, area: area.slug },
+    props: { city, area, siblings },
+  }));
+}
+
+const { city, area, siblings } = Astro.props;
+const state = states.find((s) => s.slug === city.state);
+const path = areaPath(city, area);
+const entry = areaContent[areaKey(city, area)];
+const fm = entry?.frontmatter ?? {};
+const indexable = areaIndexable(city, Boolean(entry));
+
+const card = rateCard(city);
+const m = areaModel({ city, area, card, routes });
+const where = `${area.name}, ${city.name}`;
+const title = fm.title ?? areaTitle(area, city);
+const pin = m.pin;
+const baseDescription =
+  fm.description ??
+  clip(`PackersHub packers and movers in ${where}: free survey, written quote and rates for 1 BHK to villa moves. Call ${SITE.phoneDisplay} or WhatsApp.`, 158);
+// The verified pincode goes right after the place name, where a search snippet shows it first.
+const withPin = pin && !baseDescription.includes(pin) && baseDescription.includes(where) ? baseDescription.replace(where, `${where} ${pin}`) : baseDescription;
+const description = withPin.length <= 170 ? withPin : baseDescription;
+const h1 = fm.h1 ?? `Packers and Movers ${area.name} ${city.name}`;
+const baseFaqs = fm.faq ?? m.faqs;
+const faqs = m.pinFaq ? [m.pinFaq, ...baseFaqs] : baseFaqs;
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: city.stateName, path: stateUrl(state) },
+  { name: city.name, path: cityUrl(city) },
+  { name: area.name, path },
+];
+const board = {
+  title: `Route from our ${SITE.address.locality} HQ`,
+  rows: [
+    { label: `${SITE.address.locality} HQ`, meta: SITE.address.region, origin: true },
+    { label: city.name, href: cityUrl(city), meta: 'City page' },
+    { label: area.name, meta: 'Local area' },
+  ],
+};
+const schema = graph(
+  webpage({ path, title, description, crumbs: true, modified: fm.updated, mainEntity: `${SITE.url}${path}#service` }),
+  breadcrumbs(crumbs),
+  areaService(city, area, path, m.facts?.pincode ?? ''),
+  faqPage(path, faqs)
+);
+---
+<BaseLayout {title} {description} {path} {schema} noindex={!indexable} modified={fm.updated} geo={{ region: city.stateCode, placename: area.name, lat: city.lat, lng: city.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <Hero {h1} lede={fm.lede} {board} waText={`Hello PackersHub, I need packers and movers in ${where}.`} />
+  <section class="band qa-band" aria-label="Quick answer">
+    <div class="wrap">
+      <p class="qa"><strong>Quick answer:</strong> {m.quickAnswer}</p>
+      {cityAlias[city.slug] && <p class="alias-note">{city.name} is also written {cityAlias[city.slug]}.</p>}
+    </div>
+  </section>
+  <section class="band" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">{city.name} · {city.stateName}</p>
+        <h2 class="sec-title" id="about-h">Moving from {area.name}, {city.name}</h2>
+      </div>
+      <div class="prose">
+        {m.intro.map((t) => <p>{t}</p>)}
+        {entry && <Prose {entry} />}
+      </div>
+    </div>
+  </section>
+  {m.facts && (m.facts.pincode || m.facts.landmarks.length > 0 || m.facts.note) && (
+    <section class="band band-paper" aria-labelledby="facts-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Local details</p>
+          <h2 class="sec-title" id="facts-h">About {area.name}</h2>
+        </div>
+        {pin && (
+          <p class="lf-pin">{area.name} falls under PIN code <strong>{pin}</strong> in {city.name}, {city.stateName}. Use this pincode in your pickup address when you book packers and movers in {area.name}.</p>
+        )}
+        <ul class="lf-facts">
+          <li><strong>Area:</strong> {area.name}</li>
+          <li><strong>City:</strong> <a href={cityUrl(city)}>{city.name}</a></li>
+          <li><strong>State:</strong> <a href={stateUrl(state)}>{city.stateName}</a></li>
+          {pin && <li><strong>Pincode:</strong> {pin}</li>}
+          {m.samePin.length > 0 && (
+            <li><strong>Other areas with PIN {pin}:</strong> {m.samePin.map((a, i) => <>{i > 0 && ', '}<a href={areaPath(city, a)}>{a.name}</a></>)}</li>
+          )}
+          {m.facts.landmarks.length > 0 && <li><strong>Nearby landmarks:</strong> {m.facts.landmarks.join(', ')}</li>}
+          {m.facts.note && <li>{m.facts.note}</li>}
+        </ul>
+      </div>
+    </section>
+  )}
+  <section class="band band-paper" aria-labelledby="area-price-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Rates from {area.name}</p>
+        <h2 class="sec-title" id="area-price-h">Moving rates for {area.name}</h2>
+        <p class="sec-note">{m.priceNote}</p>
+      </div>
+      <div class="prose">
+        <table>
+          <caption class="sr">Moving rates up to 30 km from {where}</caption>
+          <thead><tr><th scope="col">Move</th><th scope="col">Basic</th><th scope="col">Fully Packing</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+            {m.priceRows.map(([k, r]) => (
+              <tr><th scope="row">{k}</th><td>{inr(r.basic)}</td><td>{inr(r.full)}</td><td>{inr(r.premium)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p>Longer moves are priced by distance: see the <a href={cityUrl(city)}>{city.name} page</a> or use the <a href={`/moving-cost-estimator/?from=${city.slug}&area=${area.slug}`}>cost estimator</a>. GST is extra.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="area-plan-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Plan the move</p>
+        <h2 class="sec-title" id="area-plan-h">How a move from {area.name} works</h2>
+      </div>
+      <ol class="prose">
+        {m.steps.map(([h, t]) => <li><strong>{h}.</strong> {t}</li>)}
+      </ol>
+      <h3>Tips for moving from {area.name}</h3>
+      <ul class="prose">
+        {m.tips.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+  <ToolsBand {city} {area} />
+  <Services where={where} />
+  <TrustStrip />
+  <LocalAgent {city} {area} />
+  <QuoteForm from={where} area={area.slug} heading={`Get a free quote in ${area.name}`} />
+  <FAQ items={faqs} />
+  <LocalReviews reviews={m.reviews} where={where} />
+  <AreaLinks {city} {area} {siblings} />
+  <LocalFooter {city} {area} />
+  <Updated date={fm.updated} />
+</BaseLayout>

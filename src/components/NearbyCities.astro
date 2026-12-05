@@ -1,0 +1,41 @@
+---
+import { nearest } from '../lib/geo.js';
+import { cityUrl, stateUrl } from '../lib/paths.js';
+import { cities } from '../data/cities.js';
+import { states } from '../data/states.js';
+// Provide either `city` (nearest cities across states) or `state` (all cities of that state).
+const { city, state, heading } = Astro.props;
+const near = city ? nearest(city, 8) : [];
+const own = city ? states.find((s) => s.slug === city.state) : state;
+const stateCities = state ? cities.filter((c) => c.state === state.slug) : [];
+const siblings = city ? cities.filter((c) => c.state === city.state && c.slug !== city.slug) : [];
+---
+<section class="band band-paper" aria-labelledby="near-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{city ? 'Nearby' : 'Cities'}</p>
+      <h2 class="sec-title" id="near-h">{heading ?? (city ? `Cities near ${city.name}` : `All cities in ${state.name}`)}</h2>
+    </div>
+    {state && (
+      <ul class="chips">
+        {stateCities.map((c) => <li><a class="chip" href={cityUrl(c)}>{c.name}</a></li>)}
+      </ul>
+    )}
+    {city && (
+      <ul class="chips">
+        {near.map((n) => (
+          <li><a class="chip" href={cityUrl(n.city)}>{n.city.name} <small>{n.km} km</small></a></li>
+        ))}
+      </ul>
+    )}
+    {city && (
+      <>
+        <h3 style="margin-top:2.2rem;font-size:1.6rem">More in {city.stateName}</h3>
+        <ul class="chips">
+          {siblings.map((c) => <li><a class="chip" href={cityUrl(c)}>{c.name}</a></li>)}
+          <li><a class="chip" href={stateUrl(own)}>All {own.name} cities</a></li>
+        </ul>
+      </>
+    )}
+  </div>
+</section>

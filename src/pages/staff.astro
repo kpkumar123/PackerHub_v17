@@ -1,0 +1,234 @@
+---
+// Staff desk (not indexed, not linked). Create tracking bookings, move them through the stages, read incoming leads, send and refund payments.
+// Sign-in is the STAFF_TOKEN secret set in Cloudflare; it is kept only for this browser tab.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Updated from '../components/Updated.astro';
+import { SITE } from '../config/site.js';
+import { graph, webpage } from '../lib/schema.js';
+import { cities } from '../data/cities.js';
+
+const path = '/staff/';
+const title = 'Staff desk | PackersHub';
+const description = 'PackersHub staff only: create tracking bookings, update move stages, read new leads and send payment links.';
+const schema = graph(webpage({ path, title, description }));
+---
+<BaseLayout {title} {description} {path} {schema} noindex={true}>
+  <section class="band tool-head">
+    <div class="wrap">
+      <h1 class="sec-title" style="font-size:clamp(2rem,1.2rem+3vw,3.4rem)">Staff desk</h1>
+    </div>
+  </section>
+  <section class="band band-paper">
+    <div class="wrap staff">
+      <form class="form" id="s-login" novalidate>
+        <div class="field"><label for="s-token">Staff token</label><input id="s-token" type="password" autocomplete="off" /></div>
+        <p class="err" id="s-err" role="alert"></p>
+        <div class="form-foot"><button class="btn btn-brake" type="submit"><Icon name="shield" /> Open the desk</button></div>
+      </form>
+
+      <div id="s-desk" hidden>
+        <h2>New tracking booking</h2>
+        <form class="form" id="s-new" novalidate>
+          <div class="fgrid">
+            <div class="field"><label for="n-name">Customer name</label><input id="n-name" name="name" type="text" /></div>
+            <div class="field"><label for="n-phone">Customer mobile</label><input id="n-phone" name="phone" type="tel" inputmode="numeric" /></div>
+            <div class="field"><label for="n-date">Move date</label><input id="n-date" name="moveDate" type="date" /></div>
+            <div class="field"><label for="n-from">From</label><input id="n-from" name="from" type="text" list="s-cities" /></div>
+            <div class="field"><label for="n-to">To</label><input id="n-to" name="to" type="text" list="s-cities" /></div>
+            <div class="field"><label for="n-driver">Driver name</label><input id="n-driver" name="driverName" type="text" /></div>
+            <div class="field"><label for="n-veh">Vehicle number</label><input id="n-veh" name="vehicleNo" type="text" /></div>
+          </div>
+          <datalist id="s-cities">{cities.map((c) => <option value={`${c.name}, ${c.stateName}`}></option>)}</datalist>
+          <p class="err" id="n-err" role="alert"></p>
+          <div class="form-foot"><button class="btn btn-brake" type="submit">Create booking</button></div>
+          <div class="form-done" id="n-done" hidden tabindex="-1"></div>
+        </form>
+
+        <h2>Payment requests</h2>
+        <p class="hint" id="p-state"></p>
+        <form class="form" id="s-pay" novalidate>
+          <div class="fgrid">
+            <div class="field"><label for="y-name">Customer name</label><input id="y-name" name="name" type="text" /></div>
+            <div class="field"><label for="y-phone">Customer mobile</label><input id="y-phone" name="phone" type="tel" inputmode="numeric" /></div>
+            <div class="field"><label for="y-total">Confirmed quote (₹)</label><input id="y-total" name="total" type="number" inputmode="numeric" min="500" step="1" /></div>
+            <div class="field"><label for="y-pct">Advance %</label><input id="y-pct" name="advancePct" type="number" inputmode="numeric" min="5" max="100" value="20" /></div>
+            <div class="field"><label for="y-from">From</label><input id="y-from" name="from" type="text" list="s-cities" /></div>
+            <div class="field"><label for="y-to">To</label><input id="y-to" name="to" type="text" list="s-cities" /></div>
+            <div class="field"><label for="y-lead">Lead ID (optional)</label><input id="y-lead" name="leadId" type="text" placeholder="PH-ABC234" /></div>
+            <div class="field"><label for="y-note">Note (optional)</label><input id="y-note" name="note" type="text" /></div>
+          </div>
+          <p class="err" id="y-err" role="alert"></p>
+          <div class="form-foot"><button class="btn btn-brake" type="submit">Create payment link</button></div>
+          <div class="form-done" id="y-done" hidden tabindex="-1"></div>
+        </form>
+        <div class="prose"><table><thead><tr><th scope="col">ID</th><th scope="col">Customer</th><th scope="col">Paid / quote</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody id="s-pays"></tbody></table></div>
+
+        <h2>Bookings</h2>
+        <div class="prose"><table><thead><tr><th scope="col">ID</th><th scope="col">Customer</th><th scope="col">Route</th><th scope="col">Stage</th></tr></thead><tbody id="s-books"></tbody></table></div>
+
+        <h2>Latest leads</h2>
+        <div class="prose"><table><thead><tr><th scope="col">When</th><th scope="col">ID</th><th scope="col">Customer</th><th scope="col">Move</th><th scope="col">Routed to</th><th scope="col">Status</th></tr></thead><tbody id="s-leads"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <Updated />
+</BaseLayout>
+
+<script define:vars={{ site: SITE.url }}>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const STAGES = [['booked', 'Booked'], ['packing', 'Packing'], ['loaded', 'Loaded'], ['in_transit', 'On the road'], ['delivered', 'Delivered']];
+  let token = sessionStorage.getItem('ph-staff') || '';
+
+  const api = async (path, method = 'GET', body) => {
+    const r = await fetch(`/api/staff/${path}`, { method, headers: { 'Content-Type': 'application/json', 'x-staff-token': token }, body: body ? JSON.stringify(body) : undefined });
+    return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
+  };
+
+  async function refresh() {
+    refreshPays();
+    const [b, l] = await Promise.all([api('bookings'), api('leads')]);
+    $('s-books').innerHTML = (b.data.bookings || [])
+      .map((x) => `<tr><th scope="row">${esc(x.id)}</th><td>${esc(x.name)}</td><td>${esc(x.from)} to ${esc(x.to)}</td><td><select data-id="${esc(x.id)}" aria-label="Stage of ${esc(x.id)}">${STAGES.map(([k, n]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${n}</option>`).join('')}</select></td></tr>`)
+      .join('') || '<tr><td colspan="4">No bookings yet.</td></tr>';
+    $('s-leads').innerHTML = (l.data.leads || [])
+      .map((x) => `<tr><td>${esc(new Date(x.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))}</td><th scope="row">${esc(x.id)}</th><td>${esc(x.lead.name)}<br><a href="tel:+91${esc(x.lead.phone)}">${esc(x.lead.phone)}</a></td><td>${esc(x.lead.type)}: ${esc(x.lead.from)} to ${esc(x.lead.to)}${x.lead.date ? `, ${esc(x.lead.date)}` : ''}</td><td>${esc((x.routed || []).join(', ') || 'PackersHub team')}${x.acceptedBy ? ` (accepted: ${esc(x.acceptedBy)})` : ''}</td><td><select data-lead="${esc(x.id)}" aria-label="Status of lead ${esc(x.id)}">${['new', 'contacted', 'booked', 'lost'].map((k) => `<option value="${k}"${k === (x.status === 'accepted' ? 'contacted' : x.status) ? ' selected' : ''}>${k}</option>`).join('')}</select></td></tr>`)
+      .join('') || '<tr><td colspan="6">No leads stored yet.</td></tr>';
+  }
+
+  async function open() {
+    const r = await api('bookings');
+    if (r.status === 503) { $('s-err').textContent = 'The staff desk is not set up. Add STAFF_TOKEN and the PH_KV binding in Cloudflare.'; return; }
+    if (!r.ok) { $('s-err').textContent = 'Wrong token.'; sessionStorage.removeItem('ph-staff'); return; }
+    $('s-err').textContent = '';
+    $('s-login').hidden = true;
+    $('s-desk').hidden = false;
+    refresh();
+  }
+
+  $('s-login').addEventListener('submit', (e) => {
+    e.preventDefault();
+    token = $('s-token').value.trim();
+    sessionStorage.setItem('ph-staff', token);
+    open();
+  });
+  if (token) open();
+
+  $('s-new').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const body = Object.fromEntries(new FormData(f));
+    const r = await api('create', 'POST', body);
+    if (!r.ok) { $('n-err').textContent = 'Check the name, a 10-digit mobile, From and To.'; return; }
+    $('n-err').textContent = '';
+    const { id, pin, last4 } = r.data;
+    const phone = String(body.phone).replace(/\D/g, '').slice(-10);
+    const link = `${site}/track-your-move/?id=${id}`;
+    const msg = `Hello ${body.name}, your PackersHub move is booked. Track it here: ${link} . Booking ID ${id}. Use the last 4 digits of your mobile (${last4}) to open it.`;
+    const done = $('n-done');
+    done.hidden = false;
+    done.innerHTML = `<p class="done-h">Booking ${esc(id)} created</p><p>Driver PIN: <strong>${esc(pin)}</strong> (shown once; give it to the driver with the ID and ${esc(site)}/driver/).</p><p><a class="btn btn-ink" target="_blank" rel="noopener" href="https://wa.me/91${esc(phone)}?text=${encodeURIComponent(msg)}">Send tracking link to the customer on WhatsApp</a></p>`;
+    done.focus();
+    f.reset();
+    refresh();
+  });
+
+  // "new" leads get automatic WhatsApp follow-ups; any other status stops them.
+  $('s-leads').addEventListener('change', async (e) => {
+    const sel = e.target.closest('select[data-lead]');
+    if (!sel) return;
+    sel.disabled = true;
+    const r = await api('leadstatus', 'POST', { id: sel.dataset.lead, status: sel.value });
+    sel.disabled = false;
+    if (!r.ok) { $('s-err').textContent = 'Could not change the lead status.'; refresh(); }
+  });
+
+  $('s-books').addEventListener('change', async (e) => {
+    const sel = e.target.closest('select[data-id]');
+    if (!sel) return;
+    const r = await api('stage', 'POST', { id: sel.dataset.id, status: sel.value });
+    if (!r.ok) refresh();
+  });
+
+  // ---- Payments (Razorpay) ----
+  const papi = async (path, method = 'GET', body) => {
+    const r = await fetch(`/api/pay-admin/${path}`, { method, headers: { 'Content-Type': 'application/json', 'x-staff-token': token }, body: body ? JSON.stringify(body) : undefined });
+    return { ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) };
+  };
+  const inr = (n) => '\u20B9' + Number(n || 0).toLocaleString('en-IN');
+  const PAY_LABEL = { open: 'Waiting for payment', partial: 'Advance paid', paid: 'Paid in full', refunded: 'Refunded', cancelled: 'Cancelled' };
+  let pays = [];
+  const wa = (phone, text) => `https://wa.me/91${String(phone).replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(text)}`;
+
+  async function refreshPays() {
+    const r = await papi('list');
+    if (!r.ok) { $('s-pays').innerHTML = '<tr><td colspan="5">Payments are not available (check STAFF_TOKEN and PH_KV).</td></tr>'; return; }
+    pays = r.data.requests || [];
+    $('p-state').textContent = `Razorpay keys: ${r.data.gateway ? 'set' : 'NOT set'}. Webhook secret: ${r.data.webhook ? 'set' : 'NOT set'}.`;
+    $('s-pays').innerHTML = pays
+      .map((x) => `<tr><th scope="row">${esc(x.id)}</th><td>${esc(x.name)}<br><a href="tel:+91${esc(x.phone)}">${esc(x.phone)}</a><br>${esc(x.from)}${x.to ? ` to ${esc(x.to)}` : ''}</td><td>${inr(x.paidRupees - x.refundedRupees)} / ${inr(x.totalRupees)}${x.refundedRupees ? `<br>Refunded ${inr(x.refundedRupees)}` : ''}${x.failures.length ? `<br>Last failure: ${esc(x.failures[0].reason || x.failures[0].code || 'failed')}` : ''}</td><td>${esc(PAY_LABEL[x.status] || x.status)}</td><td><select data-pay="${esc(x.id)}" aria-label="Action for ${esc(x.id)}"><option value="">Choose…</option><option value="wa">Send link on WhatsApp</option><option value="copy">Copy link</option><option value="rzp-adv">Razorpay link: advance</option><option value="rzp-full">Razorpay link: full / balance</option><option value="refund">Refund…</option><option value="cancel">Cancel request</option></select></td></tr>`)
+      .join('') || '<tr><td colspan="5">No payment requests yet.</td></tr>';
+  }
+
+  $('s-pay').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const body = Object.fromEntries(new FormData(f));
+    body.total = Number(body.total);
+    const r = await papi('create', 'POST', body);
+    if (!r.ok) {
+      const d = r.data;
+      $('y-err').textContent = d.field === 'total' ? `Quote must be between ${inr(d.min)} and ${inr(d.max)}.` : d.field === 'advancePct' ? 'Advance must be 5 to 100 percent.' : 'Check the name, a 10-digit mobile and the quote.';
+      return;
+    }
+    $('y-err').textContent = '';
+    const q = r.data.request;
+    const done = $('y-done');
+    done.hidden = false;
+    done.innerHTML = `<p class="done-h">Payment request ${esc(q.id)} created</p><p>${esc(q.url)}</p><p><a class="btn btn-ink" target="_blank" rel="noopener" href="${wa(q.phone, r.data.waText)}">Send pay link to the customer on WhatsApp</a></p>`;
+    done.focus();
+    f.reset();
+    f.elements.advancePct.value = 20;
+    refreshPays();
+  });
+
+  $('s-pays').addEventListener('change', async (e) => {
+    const sel = e.target.closest('select[data-pay]');
+    if (!sel || !sel.value) return;
+    const x = pays.find((p) => p.id === sel.dataset.pay);
+    const act = sel.value;
+    sel.value = '';
+    if (!x) return;
+    const text = `Hello ${x.name}, here is your secure PackersHub payment link for ${inr(x.totalRupees)}: ${x.url}`;
+    if (act === 'wa') { window.open(wa(x.phone, text), '_blank', 'noopener'); return; }
+    if (act === 'copy') { try { await navigator.clipboard.writeText(x.url); alert('Link copied.'); } catch { prompt('Copy this link', x.url); } return; }
+    if (act === 'rzp-adv' || act === 'rzp-full') {
+      const plan = act === 'rzp-adv' ? 'advance' : x.paidRupees > 0 ? 'balance' : 'full';
+      const r = await papi('link', 'POST', { id: x.id, plan });
+      if (!r.ok) { alert(r.data.error === 'plan_unavailable' ? 'That option is not available for this request.' : 'Could not create the Razorpay link. Check the Razorpay keys.'); return; }
+      window.open(wa(x.phone, `Hello ${x.name}, pay ${inr(r.data.rupees)} here: ${r.data.url}`), '_blank', 'noopener');
+      refreshPays();
+      return;
+    }
+    if (act === 'cancel') {
+      if (!confirm(`Cancel ${x.id}?`)) return;
+      const r = await papi('cancel', 'POST', { id: x.id });
+      if (!r.ok) alert('Not cancelled. A request that already has a payment must be refunded first.');
+      refreshPays();
+      return;
+    }
+    if (act === 'refund') {
+      if (!x.payments.length) { alert('No payment to refund.'); return; }
+      const list = x.payments.map((p, i) => `${i + 1}) ${inr(p.rupees)}  ${p.id}`).join('\n');
+      const pick = x.payments.length === 1 ? 1 : Number(prompt(`Which payment?\n${list}`, '1'));
+      const pay = x.payments[pick - 1];
+      if (!pay) return;
+      const amt = prompt(`Refund amount in rupees for ${pay.id} (leave empty to refund all of it)`, '');
+      if (amt === null) return;
+      const r = await papi('refund', 'POST', { id: x.id, paymentId: pay.id, amount: amt.trim() === '' ? undefined : Number(amt) });
+      alert(r.ok ? 'Refund started. Razorpay sends it to the customer.' : r.data.error === 'invalid_amount' ? `Amount must be up to ${inr(r.data.maxRupees)}.` : 'Refund failed. Check the amount and the Razorpay keys.');
+      refreshPays();
+    }
+  });
+</script>

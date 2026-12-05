@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import HeroBoard from './HeroBoard.astro';
+import { SITE, telHref, waHref } from '../config/site.js';
+import { cities } from '../data/cities.js';
+
+// board = { title, rows: [{ label, meta, href?, origin? }] }
+// image (optional) = a photo path from public/uploads/, shown above the board on the right. Home and the 5 state pages use it.
+// imageWidth / imageHeight are the real pixel size of that photo (they reserve the space so the page does not jump).
+const { h1, lede, board, image, imageAlt = '', imageWidth = 1600, imageHeight = 940, waText = 'Hello PackersHub, I need packers and movers.' } = Astro.props;
+// An h1 such as "Packers and Movers in Nellore — Price List" is split at " — " into a main line + smaller second line (same h1 text for search engines).
+const cut = [' — ', ', '].map((s) => [h1.indexOf(s), s]).filter(([i]) => i > 0).sort((a, b) => a[0] - b[0])[0];
+const main = cut ? h1.slice(0, cut[0]) : h1;
+const sub = cut ? h1.slice(cut[0] + cut[1].length) : '';
+---
+<section class="hero on-dark">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>{main}{sub && <>{' '}<span class="h1-sub">{sub}</span></>}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <div class="actions hero-actions">
+        <a class="btn btn-brake" href={telHref()}><Icon name="phone" /> Call now</a>
+        <a class="btn btn-wa" href={waHref(waText)} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+        <a class="btn btn-line" href="#quote">Get a free quote</a>
+      </div>
+    </div>
+    {image ? (
+      <div class="hero-side has-fig">
+        <figure class="hero-fig" style={`aspect-ratio:${imageWidth}/${imageHeight}`}>
+          <Img src={image} alt={imageAlt} width={imageWidth} height={imageHeight} sizes="(min-width: 928px) 540px, 100vw" priority />
+        </figure>
+        <HeroBoard {board} />
+      </div>
+    ) : (
+      <HeroBoard {board} />
+    )}
+  </div>
+  <div class="wrap">
+    <ul class="facts" aria-label="PackersHub at a glance">
+      <li><span class="fi"><Icon name="route" /></span><div><strong>{cities.length} cities, 5 states</strong><span>Andhra Pradesh to Kerala</span></div></li>
+      <li><span class="fi"><Icon name="shield" /></span><div><strong>Free survey</strong><span>Written quote after the visit</span></div></li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+---
+// Visible "Last updated" line. The same date goes into schema dateModified and sitemap lastmod.
+import { isoDate } from '../lib/dates.js';
+const { date } = Astro.props;
+const iso = isoDate(date);
+const label = new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<p class="updated wrap">Last updated: <time datetime={iso}>{label}</time></p>

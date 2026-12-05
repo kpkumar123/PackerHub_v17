@@ -1,0 +1,93 @@
+---
+// AI video survey: record a walk-through video, the AI lists the furniture and appliances, the estimator prices the move and picks the truck.
+// The tool itself is the Estimator component (scanner section, video first). The video stays on the phone; only still frames go to /api/survey.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Estimator from '../components/Estimator.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import FAQ from '../components/FAQ.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import Updated from '../components/Updated.astro';
+import { SITE } from '../config/site.js';
+import { cities } from '../data/cities.js';
+import { clip, fitTitle } from '../lib/seo.js';
+import { graph, webpage, breadcrumbs, webApplication, faqPage } from '../lib/schema.js';
+
+const path = '/ai-video-survey/';
+const title = fitTitle('AI Video Survey for Packers and Movers');
+const description = clip(
+  'Walk through your home with your phone camera. The AI video survey lists your furniture and appliances, sets the truck size and shows a price range for your move.',
+  158
+);
+const answer = `Record a short walk-through video of your home, 10 to 20 seconds per room. The AI counts the furniture and appliances, the tool adds up the volume to pick the truck, and the estimator shows a price range from the rate table of your city. The video stays on your phone. The free survey still fixes the written quote, and GST is extra.`;
+const steps = [
+  { h: 'Record a walk-through', t: 'Walk slowly through each room, about 10 to 20 seconds per room. Open wardrobes and keep appliances in view. Up to 4 minutes.' },
+  { h: 'Your phone picks the frames', t: 'The video is read on your phone. It cuts out about a dozen still pictures. The video itself is never uploaded.' },
+  { h: 'The AI counts the items', t: 'Only those pictures go to an AI service for this one check. It lists movable furniture, appliances and packed boxes, each counted once, and notes big items that are not in our list.' },
+  { h: 'You check and price it', t: 'Fix any count in the checklist. The tool adds up the cubic feet, picks the truck and shows a price range for the Basic, Fully Packing and Premium plans.' },
+];
+const faqs = [
+  {
+    q: 'How does the AI video survey work?',
+    a: 'You record a walk-through of your home. Your phone cuts about a dozen still pictures out of the video and sends only those to an AI service, which lists the movable furniture, appliances and packed boxes it can see. The list fills the item checklist, and the estimator uses it for the truck size and the price range.',
+  },
+  {
+    q: 'Is my video uploaded or stored?',
+    a: 'The video stays on your phone. Only the still pictures cut from it are sent, for this one check, and PackersHub does not store them.',
+  },
+  {
+    q: 'How accurate is it?',
+    a: 'It is a first count, not a quote. The AI can miss items that are hidden in cupboards or behind other furniture, or count a look-alike item twice. Always check the list. The free survey checks your items, floors, lift and access, and the written quote that follows is the price you pay. GST is extra.',
+  },
+  {
+    q: 'What kind of video works best?',
+    a: 'Good light, slow movement and one continuous walk through every room. Keep each piece of furniture in view for a few seconds, open wardrobes and show appliances. Videos up to 4 minutes work. If your browser cannot read the video, scan room photos or tick the items yourself.',
+  },
+  {
+    q: 'What if the AI misses an item or finds something that is not on the list?',
+    a: 'Add it with the plus button in the checklist. Large items that are not in the checklist, such as a piano or a treadmill, are shown under the result. Mention them in the quote form so the survey team plans for them.',
+  },
+  {
+    q: 'Does it cost anything?',
+    a: `No. The video survey, the cost estimator and the free home survey are free, and you do not need to give a phone number to use the tool. It covers moves between any of the ${cities.length} cities PackersHub serves.`,
+  },
+];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'AI video survey', path }];
+const schema = graph(
+  webpage({ path, title, description, type: 'WebPage', crumbs: true, mainEntity: `${SITE.url}${path}#app` }),
+  breadcrumbs(crumbs),
+  webApplication({ path, name: 'PackersHub AI video survey', description }),
+  faqPage(path, faqs)
+);
+---
+<BaseLayout {title} {description} {path} {schema} geo={{ region: 'IN-AP', placename: SITE.address.locality, lat: SITE.hq.lat, lng: SITE.hq.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <section class="band tool-head">
+    <div class="wrap">
+      <p class="eyebrow">Free tool</p>
+      <h1 class="sec-title" style="font-size:clamp(2.2rem,1.2rem+3.4vw,4rem);max-width:20ch">AI video survey</h1>
+      <p class="qa"><strong>Quick answer:</strong> {answer}</p>
+    </div>
+  </section>
+  <section class="band band-paper" aria-labelledby="vs-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="sec-title" id="vs-h">From a phone video to a price range</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => <li><h3>{s.h}</h3><p>{s.t}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <Estimator
+    eyebrow="Start here"
+    heading="Scan your home and estimate the move"
+    note="Choose the cities first, then scan your video in step 2. No phone number needed. Prices come from the rate table of the city you move from. GST is extra."
+    videoFirst={true}
+  />
+  <TrustStrip />
+  <QuoteForm heading="Prefer to talk? Get a free quote" />
+  <FAQ items={faqs} />
+  <Updated />
+</BaseLayout>

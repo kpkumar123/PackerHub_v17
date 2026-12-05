@@ -1,0 +1,326 @@
+---
+// Pay page (not indexed, not in the sitemap). The PackersHub desk sends the customer a link  /pay/?id=PAY-XXXXXX&k=...  on WhatsApp.
+// The page never decides an amount: it asks /api/pay/status what is due and /api/pay/order for a Razorpay order, then opens Razorpay Checkout.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Updated from '../components/Updated.astro';
+import { SITE, telHref, waHref } from '../config/site.js';
+import { graph, webpage } from '../lib/schema.js';
+
+const path = '/pay/';
+const title = 'Pay online | PackersHub';
+const description = 'Pay your PackersHub advance or full amount online by UPI, card or net banking. Secure Razorpay checkout, and your payment is recorded instantly.';
+const schema = graph(webpage({ path, title, description }));
+const cfg = { wa: SITE.whatsapp, phone: SITE.phoneDisplay, site: SITE.url, theme: SITE.palette.navy };
+---
+<BaseLayout {title} {description} {path} {schema} noindex={true}>
+  <section class="band tool-head">
+    <div class="wrap">
+      <p class="eyebrow">Secure payment</p>
+      <h1 class="sec-title" style="font-size:clamp(2rem,1.2rem+3vw,3.4rem)">Pay online</h1>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-label="Payment">
+    <div class="wrap pay" data-pay data-cfg={JSON.stringify(cfg)}>
+      <p class="pay-loading" data-view="loading" role="status">Loading your payment details…</p>
+
+      <!-- No link key in the address: ask for the request ID and the last 4 digits of the mobile number -->
+      <form class="form" data-view="lookup" novalidate hidden>
+        <div class="field"><label for="p-id">Request ID</label><input id="p-id" type="text" autocomplete="off" autocapitalize="characters" placeholder="PAY-ABC234" /></div>
+        <div class="field"><label for="p-last4">Last 4 digits of your mobile</label><input id="p-last4" type="text" inputmode="numeric" maxlength="4" autocomplete="off" /></div>
+        <p class="err" data-lookup-err role="alert"></p>
+        <div class="form-foot"><button class="btn btn-brake" type="submit"><Icon name="shield" /> Open my payment</button></div>
+      </form>
+
+      <!-- Receipt -->
+      <div class="form-done pay-done" data-view="receipt" role="status" aria-live="polite" tabindex="-1" hidden>
+        <p class="done-h" data-done-h>Payment received</p>
+        <p data-done-p></p>
+        <ul class="pay-list" data-receipts></ul>
+        <div class="pay-actions">
+          <a class="btn btn-ink" data-wa target="_blank" rel="noopener"><Icon name="whatsapp" /> Send receipt to PackersHub</a>
+          <button class="btn btn-route" type="button" data-print>Print or save receipt</button>
+        </div>
+      </div>
+
+      <!-- Amount due and the choice of how much to pay now -->
+      <div class="pay-card" data-view="summary" hidden>
+        <p class="pay-who" data-who></p>
+        <p class="pay-route" data-route></p>
+        <dl class="pay-sum">
+          <div><dt>Confirmed quote</dt><dd data-total></dd></div>
+          <div data-paid-row hidden><dt>Paid so far</dt><dd data-paid></dd></div>
+          <div><dt>Still to pay</dt><dd data-balance></dd></div>
+        </dl>
+        <fieldset class="pay-plans" data-plans><legend>How much would you like to pay now?</legend></fieldset>
+        <p class="err" data-err role="alert"></p>
+        <button class="btn btn-brake pay-go" type="button" data-go><Icon name="shield" /> <span data-go-label>Pay securely</span></button>
+        <p class="pay-note">Payments run on Razorpay: UPI, cards, net banking and wallets. PackersHub never sees your card or UPI PIN.</p>
+      </div>
+
+      <!-- Closed / not available -->
+      <div class="form-done pay-closed" data-view="closed" tabindex="-1" hidden>
+        <p class="done-h" data-closed-h></p>
+        <p data-closed-p></p>
+        <div class="pay-actions">
+          <a class="btn btn-brake" href={telHref()}><Icon name="phone" /> Call {SITE.phoneDisplay}</a>
+          <a class="btn btn-ink" href={waHref('Hello PackersHub, I need help with my payment.')} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+        </div>
+      </div>
+
+      <p class="pay-msg" data-msg role="status" aria-live="polite" hidden></p>
+    </div>
+  </section>
+  <Updated />
+</BaseLayout>
+
+<style is:global>
+.pay{max-width:40rem;display:grid;gap:1.1rem}
+.pay-loading,.pay-msg{margin:0;padding:.9rem 1.1rem;border-radius:var(--r-s);background:var(--stone);color:var(--navy);font-weight:600}
+.pay-msg.bad{background:#FDECEA;color:var(--error)}
+.pay-card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r);box-shadow:var(--shadow-s);padding:clamp(1.1rem,3vw,1.7rem);display:grid;gap:.9rem}
+.pay-who{margin:0;font:700 1.6rem/1.15 var(--font-display);color:var(--navy)}
+.pay-route{margin:0;color:var(--ink-2)}
+.pay-sum{margin:0;display:grid;gap:.4rem}
+.pay-sum div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.pay-sum dt{color:var(--ink-2)}.pay-sum dd{margin:0;font-weight:800;color:var(--navy)}
+.pay-sum div:last-child dd{font-size:1.3rem}
+.pay-plans{border:0;margin:0;padding:0;display:grid;gap:.6rem}
+.pay-plans legend{font:800 .72rem/1.2 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin-bottom:.5rem;padding:0}
+.pay-plan{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:var(--r-s);cursor:pointer;min-height:3.25rem;background:var(--ivory)}
+.pay-plan input{width:1.2rem;height:1.2rem;accent-color:var(--navy);flex:none}
+.pay-plan:has(input:checked){border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(0,51,102,.12)}
+.pay-plan b{display:block;color:var(--navy)}.pay-plan small{display:block;color:var(--ink-2);line-height:1.35}
+.pay-plan .amt{margin-left:auto;font-weight:800;color:var(--navy);white-space:nowrap}
+.pay-go{width:100%;min-height:3.4rem;font-size:1.05rem}.pay-go[disabled]{opacity:.65;cursor:progress}
+.pay-note{margin:0;font-size:.84rem;color:var(--ink-2)}
+.pay-list{list-style:none;margin:0;display:grid;gap:.4rem;font-size:.92rem}
+.pay-list li{padding:.5rem .7rem;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.pay-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+@media print{.site-head,.site-foot,.fab,.pay-actions,.updated,.pwa-bar,.pwa-toast,.pwa-install{display:none!important}}
+</style>
+
+<script>
+  const root = document.querySelector('[data-pay]');
+  if (root) {
+    const cfg = JSON.parse(root.dataset.cfg);
+    const $ = (s) => root.querySelector(s);
+    const views = ['loading', 'lookup', 'summary', 'receipt', 'closed'];
+    const show = (names) => { const on = [].concat(names); views.forEach((v) => { root.querySelector(`[data-view="${v}"]`).hidden = !on.includes(v); }); };
+    const inr = (n) => '\u20B9' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const q = new URLSearchParams(location.search);
+    const auth = { id: (q.get('id') || '').toUpperCase(), k: q.get('k') || '', last4: '' };
+    let data = null;
+    let plan = '';
+    let waiting = false;
+    let before = 0;
+
+    const msg = (text, bad) => {
+      const m = $('[data-msg]');
+      m.textContent = text || '';
+      m.className = 'pay-msg' + (bad ? ' bad' : '');
+      m.hidden = !text;
+    };
+    const closed = (h, p) => { $('[data-closed-h]').textContent = h; $('[data-closed-p]').textContent = p; show('closed'); };
+    const qs = () => `id=${encodeURIComponent(auth.id)}${auth.k ? `&k=${encodeURIComponent(auth.k)}` : ''}${auth.last4 ? `&last4=${encodeURIComponent(auth.last4)}` : ''}`;
+
+    async function load(quiet) {
+      try {
+        const r = await fetch(`/api/pay/status?${qs()}`, { headers: { Accept: 'application/json' } });
+        if (r.status === 404) {
+          if (!quiet) {
+            show('lookup');
+            $('[data-lookup-err]').textContent = auth.id ? 'We could not find that request. Check the ID and the last 4 digits.' : '';
+          }
+          return null;
+        }
+        if (r.status === 429) { msg('Too many attempts. Please wait a few minutes.', true); return null; }
+        if (!r.ok) { if (!quiet) closed('Online payment is not available right now', `Please call or WhatsApp ${cfg.phone} and we will help you pay.`); return null; }
+        data = await r.json();
+        return data;
+      } catch {
+        if (!quiet) { show('loading'); $('[data-view="loading"]').textContent = 'You seem to be offline. Reconnect to pay; this page will wait.'; }
+        return null;
+      }
+    }
+
+    function fillReceipt() {
+      const paidAll = data.status === 'paid';
+      $('[data-done-h]').textContent = paidAll ? 'Payment received. Thank you!' : 'Advance received. Your booking is secured.';
+      $('[data-done-p]').textContent = paidAll ? `Request ${data.id} is paid in full.` : `Request ${data.id}: ${inr(data.paidRupees)} paid, ${inr(data.balanceRupees)} still to pay. You can pay the balance from this same link.`;
+      const ul = $('[data-receipts]');
+      ul.textContent = '';
+      for (const p of data.payments) {
+        const li = document.createElement('li');
+        li.textContent = `${inr(p.rupees)} by ${p.method ? p.method.toUpperCase() : 'online'} on ${new Date(p.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })}. Payment ID ${p.id}`;
+        ul.appendChild(li);
+      }
+      const last = data.payments[data.payments.length - 1];
+      $('[data-wa]').href = `https://wa.me/${cfg.wa}?text=${encodeURIComponent(`Hello PackersHub, I have paid ${last ? inr(last.rupees) : ''} for request ${data.id}. Payment ID ${last ? last.id : ''}.`)}`;
+    }
+
+    function fillSummary() {
+      $('[data-who]').textContent = `Hello ${data.name}`;
+      $('[data-route]').textContent = [data.from, data.to].filter(Boolean).join(' to ') || `Request ${data.id}`;
+      $('[data-total]').textContent = inr(data.totalRupees);
+      $('[data-paid-row]').hidden = !(data.paidRupees > 0);
+      $('[data-paid]').textContent = inr(data.paidRupees);
+      $('[data-balance]').textContent = inr(data.balanceRupees);
+      const box = $('[data-plans]');
+      box.querySelectorAll('label').forEach((n) => n.remove());
+      const copy = {
+        advance: [`Pay ${data.advancePct}% advance`, 'Locks your date. The rest is paid later.'],
+        full: ['Pay in full', 'Nothing left to pay after delivery.'],
+        balance: ['Pay the balance', 'Completes your payment.'],
+      };
+      data.plans.forEach((p, i) => {
+        const l = document.createElement('label');
+        l.className = 'pay-plan';
+        const r = document.createElement('input');
+        r.type = 'radio'; r.name = 'plan'; r.value = p.key; r.checked = i === 0;
+        const t = document.createElement('span');
+        const b = document.createElement('b'); b.textContent = copy[p.key][0];
+        const s = document.createElement('small'); s.textContent = copy[p.key][1];
+        t.append(b, s);
+        const a = document.createElement('span'); a.className = 'amt'; a.textContent = inr(p.rupees);
+        l.append(r, t, a);
+        r.addEventListener('change', () => pick(p.key));
+        box.appendChild(l);
+      });
+      pick(data.plans[0].key);
+    }
+
+    function pick(key) {
+      plan = key;
+      const p = data.plans.find((x) => x.key === key);
+      $('[data-go-label]').textContent = `Pay ${inr(p.rupees)} securely`;
+    }
+
+    function render() {
+      if (!data) return;
+      const hasPay = data.payments.length > 0;
+      const canPay = data.plans.length > 0 && data.enabled && !data.expired;
+      if (data.status === 'cancelled' && !hasPay) return closed('This payment request was cancelled', `Please call ${cfg.phone} if you still need to pay.`);
+      if (hasPay) {
+        fillReceipt();
+        if (canPay) { fillSummary(); show(['receipt', 'summary']); } else show('receipt');
+        $('[data-view="receipt"]').focus();
+        return;
+      }
+      if (data.expired) return closed('This payment link has expired', `Ask PackersHub for a fresh link on ${cfg.phone}.`);
+      if (!data.enabled) return closed('Online payment is not switched on yet', `Your quote is ${inr(data.totalRupees)}. Please call or WhatsApp ${cfg.phone} to pay.`);
+      if (!data.plans.length) return closed('Nothing is due on this request', `If you think this is wrong, call ${cfg.phone}.`);
+      fillSummary();
+      show('summary');
+    }
+
+    // ---- Razorpay Checkout ----
+    const loadCheckout = () => new Promise((resolve, reject) => {
+      if (window.Razorpay) return resolve();
+      const s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('checkout'));
+      document.head.appendChild(s);
+    });
+    // Home-screen app mode on iPhone and in-app browsers lose the popup result, so they use Razorpay's redirect mode instead.
+    const redirectMode = () =>
+      window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || /FBAN|FBAV|Instagram|Snapchat|Line\/|MiuiBrowser/i.test(navigator.userAgent);
+
+    const go = $('[data-go]');
+    const err = $('[data-err]');
+    go.addEventListener('click', async () => {
+      err.textContent = '';
+      msg('');
+      go.disabled = true;
+      try {
+        await loadCheckout();
+        const r = await fetch('/api/pay/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: auth.id, k: auth.k, last4: auth.last4, plan }) });
+        const o = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          const text = { not_configured: 'Online payment is not switched on yet. Please call us.', expired: 'This link has expired. Ask us for a new one.', cancelled: 'This request was cancelled.', plan_unavailable: 'That option is no longer available. Reloading…', slow_down: 'Too many attempts. Please wait a few minutes.' }[o.error] || 'We could not start the payment. Please try again, or call us.';
+          err.textContent = text;
+          if (o.error === 'plan_unavailable') setTimeout(() => location.reload(), 1200);
+          go.disabled = false;
+          return;
+        }
+        before = data.paidRupees;
+        const opts = {
+          key: o.keyId, amount: o.amount, currency: o.currency, name: 'PackersHub', description: o.description, order_id: o.orderId,
+          image: `${location.origin}/icon-192.png`, prefill: o.prefill, theme: { color: cfg.theme },
+          notes: { request: o.id },
+          retry: { enabled: true, max_count: 3 },
+          timeout: 900,
+          config: { display: { blocks: { upi: { name: 'Pay with UPI', instruments: [{ method: 'upi' }] } }, sequence: ['block.upi'], preferences: { show_default_blocks: true } } },
+          modal: { confirm_close: true, escape: false, ondismiss: () => { go.disabled = false; } },
+        };
+        if (redirectMode()) {
+          opts.redirect = true;
+          opts.callback_url = `${location.origin}/api/pay/callback`;
+        } else {
+          opts.handler = async (resp) => {
+            msg('Confirming your payment…');
+            try {
+              const v = await fetch('/api/pay/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: auth.id, k: auth.k, last4: auth.last4, ...resp }) });
+              const body = await v.json().catch(() => ({}));
+              if (v.ok) { data = body; msg(''); finished(); return; }
+              // Money may have been taken even if our check failed: the webhook still records it. Show the real state.
+              msg('We are still confirming your payment. Please do not pay again. This page will update, or call us with your request ID.', true);
+              setTimeout(() => load(true).then((d) => d && d.payments.length && (data = d, msg(''), finished())), 6000);
+            } catch {
+              msg('We could not confirm the payment because the connection dropped. Please do not pay again; we will update this page.', true);
+            }
+          };
+        }
+        const rz = new window.Razorpay(opts);
+        rz.on('payment.failed', (f) => { go.disabled = false; msg(`Payment failed: ${(f && f.error && f.error.description) || 'please try another method'}. Nothing is due twice; you can try again.`, true); });
+        waiting = true;
+        rz.open();
+      } catch {
+        err.textContent = 'We could not open the payment window. Check your connection and try again, or call us.';
+        go.disabled = false;
+      }
+    });
+
+    function finished() {
+      waiting = false;
+      go.disabled = false;
+      if (typeof window.gtag === 'function' && data.payments.length) {
+        const p = data.payments[data.payments.length - 1];
+        window.gtag('event', 'purchase', { transaction_id: p.id, value: p.rupees, currency: 'INR' });
+      }
+      render();
+    }
+
+    // UPI apps take the customer away from this tab. When they come back, read what the server has recorded.
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState !== 'visible' || !waiting) return;
+      const d = await load(true);
+      if (d && d.paidRupees > before) { data = d; msg(''); finished(); }
+    });
+
+    $('[data-print]').addEventListener('click', () => window.print());
+    $('[data-view="lookup"]').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      auth.id = $('#p-id').value.trim().toUpperCase();
+      auth.last4 = $('#p-last4').value.replace(/\D/g, '').slice(-4);
+      auth.k = '';
+      if (!/^PAY-[A-Z2-9]{6}$/.test(auth.id) || auth.last4.length !== 4) { $('[data-lookup-err]').textContent = 'Enter the request ID (PAY-…) and 4 digits.'; return; }
+      $('[data-lookup-err]').textContent = '';
+      await load(false);
+      render();
+    });
+
+    (async () => {
+      if (q.get('e')) { closed('We could not complete that', `Please call or WhatsApp ${cfg.phone} with your request ID.`); return; }
+      if (!auth.id) { show('lookup'); return; }
+      const d = await load(false);
+      if (!d) return;
+      render();
+      if (q.get('failed')) msg('The payment did not go through. If money was debited, your bank usually returns it within 5 to 7 working days. You can try again below.', true);
+      else if (q.get('check') && !d.payments.length) msg('We are still waiting for the payment to be confirmed. Please do not pay again; this page will show it once confirmed.');
+    })();
+  }
+</script>

@@ -1,0 +1,20 @@
+---
+// One blog post as a card. `post` is an entry from blogPosts().
+import { postDate } from '../lib/content.js';
+const { post, showCity = true, level = 3 } = Astro.props;
+const H = `h${level}`;
+const fm = post.frontmatter;
+const date = postDate(post);
+---
+<li class="post">
+  <p class="post-kicker">
+    {fm.category && <span class="post-cat">{fm.category}</span>}
+    {showCity && fm.city && <span class="post-city">{fm.city}, {fm.stateName}</span>}
+  </p>
+  <H><a href={`/blog/${post.slug}/`}>{fm.title}</a></H>
+  {fm.description && <p class="post-desc">{fm.description}</p>}
+  <p class="post-meta">
+    {date && <time datetime={date}>{date}</time>}
+    {fm.readTime && <span>{fm.readTime} read</span>}
+  </p>
+</li>

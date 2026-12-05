@@ -1,0 +1,13 @@
+---
+// items = [{ name, path }] — the last item is the current page.
+const { items } = Astro.props;
+---
+<nav class="crumbs wrap" aria-label="Breadcrumb">
+  <ol>
+    {items.map((it, i) =>
+      i === items.length - 1
+        ? <li><span aria-current="page">{it.name}</span></li>
+        : <li><a href={it.path}>{it.name}</a></li>
+    )}
+  </ol>
+</nav>

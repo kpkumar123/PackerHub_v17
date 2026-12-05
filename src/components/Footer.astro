@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { SITE, telHref, waHref } from '../config/site.js';
+import { states } from '../data/states.js';
+import { cities } from '../data/cities.js';
+import { stateUrl, cityUrl } from '../lib/paths.js';
+import { cityLinkName } from '../data/city-aliases.js';
+import { pageContent, blogPosts } from '../lib/content.js';
+
+const year = new Date().getFullYear();
+const info = Object.entries(pageContent).map(([k, m]) => ({ href: `/${k}/`, label: m.frontmatter?.nav ?? m.frontmatter?.title ?? k }));
+const a = SITE.address;
+const top = SITE.featuredCities.map((slug) => cities.find((c) => c.slug === slug)).filter(Boolean);
+---
+<footer class="site-foot on-dark">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <img class="brand-logo" src="/logo.svg" width="44" height="44" alt="" loading="lazy" decoding="async" />
+          <span>Packers<b>Hub</b></span>
+        </a>
+        <p>{SITE.entity}</p>
+      </div>
+      <nav aria-label="States">
+        <h2>Locations</h2>
+        <ul>{states.map((s) => <li><a href={stateUrl(s)}>{s.name} <small>{cities.filter((c) => c.state === s.slug).length}</small></a></li>)}</ul>
+      </nav>
+      <nav aria-label="Top cities">
+        <h2>Top cities</h2>
+        <ul>{top.map((c) => <li><a href={cityUrl(c)}>Packers and Movers {cityLinkName(c)}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          {blogPosts().length > 0 && <li><a href="/blog/">Blog</a></li>}
+          <li><a href="/packers-and-movers-routes/">Moving routes</a></li>
+          <li><a href="/moving-cost-estimator/">Cost estimator</a></li>
+          <li><a href="/ai-video-survey/">AI video survey</a></li>
+          <li><a href="/track-your-move/">Track your move</a></li>
+          <li><a href="/trust/">Trust and verification</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          {info.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><button type="button" data-pwa-install-open hidden>Install the app</button></li>
+        </ul>
+      </nav>
+      <div class="foot-addr">
+        <h2>Address</h2>
+        <address>
+          <p class="row"><strong>{SITE.name}</strong></p>
+          <p class="row"><Icon name="phone" /><a href={telHref()}>{SITE.phoneDisplay}</a></p>
+          <p class="row"><Icon name="whatsapp" /><a href={waHref()} target="_blank" rel="noopener">{SITE.phoneDisplay}</a></p>
+          <p class="row"><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          <p class="row"><Icon name="pin" /><span>{a.street}, {a.locality}, {a.region} {a.postalCode}</span></p>
+          <p class="row"><Icon name="route" /><span>Open every day, all day</span></p>
+        </address>
+      </div>
+    </div>
+    <p class="legal">© {year} {SITE.name}. {a.locality}, {a.region}.</p>
+  </div>
+</footer>

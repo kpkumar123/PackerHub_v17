@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/services.js';
+const { heading = 'Services', where } = Astro.props;
+---
+<section class="band" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Our services</p>
+      <h2 class="sec-title" id="svc-h">{where ? `${heading} in ${where}` : heading}</h2>
+    </div>
+    <div class="svc">
+      {services.map((s) => (
+        <div class="svc-item">
+          <Icon name={s.icon} />
+          <h3>{s.name}</h3>
+          {s.text && <p>{s.text}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+// Up to 3 REAL customer reviews for this area or city (src/data/local-reviews.json). Renders nothing until real ones are added.
+// No Review or AggregateRating schema is emitted from here: self-published reviews are not eligible for rich results.
+const { reviews = [], where = '' } = Astro.props;
+---
+{reviews.length > 0 && (
+  <section class="band band-paper" aria-labelledby="lrev-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Customer reviews</p>
+        <h2 class="sec-title" id="lrev-h">What customers say about moves in {where}</h2>
+      </div>
+      <ul class="reviews">
+        {reviews.map((r) => (
+          <li>
+            <blockquote class="review">
+              <span class="stars" role="img" aria-label={`${r.rating} out of 5`}>{'★'.repeat(r.rating)}</span>
+              <p>{r.text}</p>
+              <footer>{r.name}{r.area ? `, ${r.area}` : ''} · <time datetime={String(r.date).slice(0, 10)}>{String(r.date).slice(0, 10)}</time>{r.source ? ` · ${r.source}` : ''}</footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

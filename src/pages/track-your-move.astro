@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
+import Updated from '../components/Updated.astro';
+import { SITE, telHref } from '../config/site.js';
+import { clip, fitTitle } from '../lib/seo.js';
+import { graph, webpage, breadcrumbs, webApplication, faqPage } from '../lib/schema.js';
+
+const path = '/track-your-move/';
+const title = fitTitle('Track Your Move: Live Truck Status');
+const description = clip('Enter your PackersHub booking ID to see each stage of your move and, once the truck is loaded, where it is on the road.', 158);
+const answer = 'Enter the booking ID PackersHub gave you and the last 4 digits of your mobile number. You will see each stage of the move, and once the truck is loaded, its live position until it is delivered.';
+const faqs = [
+  { q: 'Where do I find my booking ID?', a: `The PackersHub team sends it to your WhatsApp when your move is booked. It looks like TRK-ABC123. If you cannot find it, call ${SITE.phoneDisplay}.` },
+  { q: 'When does live location start?', a: 'After the goods are loaded. Before that the page shows the stages only. The driver shares the position from a phone, and it stops when the move is marked delivered.' },
+  { q: 'Who can see my move?', a: 'Only someone with the booking ID and the last 4 digits of your mobile number. Position data is deleted a few days after delivery.' },
+];
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Track your move', path }];
+const schema = graph(
+  webpage({ path, title, description, crumbs: true, mainEntity: `${SITE.url}${path}#app` }),
+  breadcrumbs(crumbs),
+  webApplication({ path, name: 'PackersHub move tracking', description }),
+  faqPage(path, faqs)
+);
+---
+<BaseLayout {title} {description} {path} {schema} geo={{ region: 'IN-AP', placename: SITE.address.locality, lat: SITE.hq.lat, lng: SITE.hq.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <section class="band tool-head">
+    <div class="wrap">
+      <p class="eyebrow">Real-time tracking</p>
+      <h1 class="sec-title" style="font-size:clamp(2.2rem,1.2rem+3.4vw,4rem);max-width:20ch">Track your move</h1>
+      <p class="qa"><strong>Quick answer:</strong> {answer}</p>
+    </div>
+  </section>
+
+  <section class="band band-paper" id="tracker" aria-label="Track your move">
+    <div class="wrap trk">
+      <form class="form trk-form" id="trk-form" novalidate>
+        <div class="fgrid trk-grid">
+          <div class="field"><label for="t-id">Booking ID</label><input id="t-id" name="id" type="text" autocomplete="off" autocapitalize="characters" placeholder="TRK-ABC123" maxlength="10" /></div>
+          <div class="field"><label for="t-p">Last 4 digits of your mobile</label><input id="t-p" name="p" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="1234" /></div>
+        </div>
+        <p class="err" id="t-err" role="alert"></p>
+        <div class="form-foot">
+          <button class="btn btn-brake" type="submit"><Icon name="target" /> Show my move</button>
+          <a class="btn btn-ink" href={telHref()}><Icon name="phone" /> Call {SITE.phoneDisplay}</a>
+        </div>
+      </form>
+
+      <div class="trk-out" id="trk-out" hidden aria-live="polite">
+        <h2 class="trk-id" id="trk-title"></h2>
+        <p class="trk-route" id="trk-route"></p>
+        <ol class="stages" id="trk-stages"></ol>
+        <div class="trk-live" id="trk-live"></div>
+        <p class="trk-meta" id="trk-meta"></p>
+      </div>
+    </div>
+  </section>
+  <FAQ items={faqs} />
+  <Updated />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('trk-form');
+  const out = document.getElementById('trk-out');
+  const errEl = document.getElementById('t-err');
+  const $ = (id) => document.getElementById(id);
+  let timer = null;
+  let mapAt = null; // { lat, lng, t } of the last position drawn on the map
+
+  const rad = (d) => (d * Math.PI) / 180;
+  const km = (a, b) => {
+    const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  };
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ago = (s) => (s < 90 ? `${s} seconds ago` : `${Math.round(s / 60)} minutes ago`);
+  const when = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+  function paint(d) {
+    out.hidden = false;
+    $('trk-title').textContent = `Booking ${d.id}`;
+    $('trk-route').textContent = `${d.from} to ${d.to}${d.moveDate ? `, move date ${d.moveDate}` : ''}`;
+    const at = Object.fromEntries(d.timeline.map((t) => [t.status, t.at]));
+    const cur = d.stages.findIndex((s) => s.key === d.status);
+    $('trk-stages').innerHTML = d.stages
+      .map((s, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}"${i === cur ? ' aria-current="step"' : ''}><strong>${esc(s.label)}</strong><small>${at[s.key] ? esc(when(at[s.key])) : ''}</small></li>`)
+      .join('');
+    const live = $('trk-live');
+    if (d.status === 'delivered') {
+      live.innerHTML = '<p class="trk-note">Delivered. Thank you for moving with PackersHub.</p>';
+    } else if (d.loc) {
+      const left = d.dest ? ` About ${Math.round(km(d.loc, d.dest))} km in a straight line to ${esc(d.dest.name)}.` : '';
+      const moved = !mapAt || km(mapAt, d.loc) > 0.15 || Date.now() - mapAt.t > 60000;
+      if (moved || !live.querySelector('iframe')) {
+        live.innerHTML =
+          `<div class="map"><iframe title="Truck position on the map" src="https://www.google.com/maps?q=${d.loc.lat},${d.loc.lng}&z=14&output=embed" width="600" height="400" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` +
+          `<p class="trk-note"><span id="trk-age"></span>${left} <a href="https://www.google.com/maps/search/?api=1&query=${d.loc.lat},${d.loc.lng}" target="_blank" rel="noopener">Open in Google Maps</a></p>`;
+        mapAt = { lat: d.loc.lat, lng: d.loc.lng, t: Date.now() };
+      }
+      const age = $('trk-age');
+      if (age) age.textContent = `Position updated ${ago(d.loc.ageSec)}.`;
+    } else if (d.stale) {
+      live.innerHTML = '<p class="trk-note">The last position is more than 30 minutes old. The driver may be out of signal. Call us if you need an update.</p>';
+    } else {
+      live.innerHTML = '<p class="trk-note">Live location starts once your goods are loaded. The stages above update as the team works.</p>';
+    }
+    $('trk-meta').textContent = d.driver && (d.driver.name || d.driver.vehicle) ? `Driver ${d.driver.name || ''}${d.driver.vehicle ? `, vehicle ${d.driver.vehicle}` : ''}` : '';
+  }
+
+  async function load(id, p, quiet) {
+    try {
+      const r = await fetch(`/api/track/status?id=${encodeURIComponent(id)}&p=${encodeURIComponent(p)}`, { cache: 'no-store' });
+      if (r.status === 503) { errEl.textContent = 'Tracking is not switched on yet. Please call us for the status of your move.'; return; }
+      if (r.status === 429) { errEl.textContent = 'Too many wrong tries. Wait 15 minutes, or call us.'; return; }
+      if (!r.ok) { errEl.textContent = 'We could not find that booking. Check the ID and the last 4 digits of your mobile.'; return; }
+      errEl.textContent = '';
+      const d = await r.json();
+      paint(d);
+      clearTimeout(timer);
+      if (d.status !== 'delivered') timer = setTimeout(() => { if (!document.hidden) load(id, p, true); else timer = setTimeout(() => load(id, p, true), 15000); }, 15000);
+    } catch (_) {
+      if (!quiet) errEl.textContent = 'The connection failed. Try again in a moment.';
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = form.elements.id.value.trim().toUpperCase();
+    const p = form.elements.p.value.replace(/\D/g, '');
+    if (!/^TRK-[A-Z0-9]{6}$/.test(id)) { errEl.textContent = 'Enter the booking ID, for example TRK-ABC123.'; return; }
+    if (p.length !== 4) { errEl.textContent = 'Enter the last 4 digits of your mobile number.'; return; }
+    mapAt = null;
+    load(id, p, false);
+  });
+
+  const q = new URLSearchParams(location.search);
+  if (q.get('id')) form.elements.id.value = q.get('id').toUpperCase().slice(0, 10);
+</script>

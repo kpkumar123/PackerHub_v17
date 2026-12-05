@@ -1,0 +1,6152 @@
+{
+ "visakhapatnam": [
+  {
+   "name": "Anakapalle",
+   "slug": "anakapalle"
+  },
+  {
+   "name": "Gajuwaka",
+   "slug": "gajuwaka"
+  },
+  {
+   "name": "Bheemunipatnam",
+   "slug": "bheemunipatnam"
+  },
+  {
+   "name": "Yelamanchili",
+   "slug": "yelamanchili"
+  },
+  {
+   "name": "Narsipatnam",
+   "slug": "narsipatnam"
+  },
+  {
+   "name": "Paderu",
+   "slug": "paderu"
+  },
+  {
+   "name": "Chodavaram",
+   "slug": "chodavaram"
+  },
+  {
+   "name": "Kothavalasa",
+   "slug": "kothavalasa"
+  },
+  {
+   "name": "S.Kota (Srungavarapukota)",
+   "slug": "s-kota-srungavarapukota"
+  },
+  {
+   "name": "Cheedikada",
+   "slug": "cheedikada"
+  },
+  {
+   "name": "Madugula",
+   "slug": "madugula"
+  },
+  {
+   "name": "Vaddadi",
+   "slug": "vaddadi"
+  },
+  {
+   "name": "Pendurthi",
+   "slug": "pendurthi"
+  },
+  {
+   "name": "Tagarapuvalasa",
+   "slug": "tagarapuvalasa"
+  },
+  {
+   "name": "Sabbavaram",
+   "slug": "sabbavaram"
+  }
+ ],
+ "vijayawada": [
+  {
+   "name": "Gannavaram",
+   "slug": "gannavaram"
+  },
+  {
+   "name": "Gudivada",
+   "slug": "gudivada"
+  },
+  {
+   "name": "Nuzvid",
+   "slug": "nuzvid"
+  },
+  {
+   "name": "Vuyyuru",
+   "slug": "vuyyuru"
+  },
+  {
+   "name": "Kanchikacherla",
+   "slug": "kanchikacherla"
+  },
+  {
+   "name": "Nandigama",
+   "slug": "nandigama"
+  },
+  {
+   "name": "Jaggayyapeta",
+   "slug": "jaggayyapeta"
+  },
+  {
+   "name": "Tiruvuru",
+   "slug": "tiruvuru"
+  },
+  {
+   "name": "Mylavaram",
+   "slug": "mylavaram"
+  },
+  {
+   "name": "Ibrahimpatnam",
+   "slug": "ibrahimpatnam"
+  },
+  {
+   "name": "Penamaluru",
+   "slug": "penamaluru"
+  },
+  {
+   "name": "Kondapalli",
+   "slug": "kondapalli"
+  },
+  {
+   "name": "Agiripalli",
+   "slug": "agiripalli"
+  },
+  {
+   "name": "Hanuman Junction",
+   "slug": "hanuman-junction"
+  },
+  {
+   "name": "Pamarru",
+   "slug": "pamarru"
+  }
+ ],
+ "guntur": [
+  {
+   "name": "Tenali",
+   "slug": "tenali"
+  },
+  {
+   "name": "Mangalagiri",
+   "slug": "mangalagiri"
+  },
+  {
+   "name": "Bapatla",
+   "slug": "bapatla"
+  },
+  {
+   "name": "Ponnur",
+   "slug": "ponnur"
+  },
+  {
+   "name": "Sattenapalle",
+   "slug": "sattenapalle"
+  },
+  {
+   "name": "Chilakaluripet",
+   "slug": "chilakaluripet"
+  },
+  {
+   "name": "Narasaraopet",
+   "slug": "narasaraopet"
+  },
+  {
+   "name": "Repalle",
+   "slug": "repalle"
+  },
+  {
+   "name": "Tadikonda",
+   "slug": "tadikonda"
+  },
+  {
+   "name": "Prathipadu",
+   "slug": "prathipadu"
+  },
+  {
+   "name": "Chebrolu",
+   "slug": "chebrolu"
+  },
+  {
+   "name": "Pedakakani",
+   "slug": "pedakakani"
+  },
+  {
+   "name": "Amravati",
+   "slug": "amravati"
+  },
+  {
+   "name": "Phirangipuram",
+   "slug": "phirangipuram"
+  },
+  {
+   "name": "Medikonduru",
+   "slug": "medikonduru"
+  }
+ ],
+ "nellore": [
+  {
+   "name": "Kavali",
+   "slug": "kavali"
+  },
+  {
+   "name": "Gudur",
+   "slug": "gudur"
+  },
+  {
+   "name": "Naidupeta",
+   "slug": "naidupeta"
+  },
+  {
+   "name": "Atmakur",
+   "slug": "atmakur"
+  },
+  {
+   "name": "Buchireddypalem",
+   "slug": "buchireddypalem"
+  },
+  {
+   "name": "Allur",
+   "slug": "allur"
+  },
+  {
+   "name": "Indukurpet",
+   "slug": "indukurpet"
+  },
+  {
+   "name": "Podalakur",
+   "slug": "podalakur"
+  },
+  {
+   "name": "Venkatagiri",
+   "slug": "venkatagiri"
+  },
+  {
+   "name": "Rapur",
+   "slug": "rapur"
+  },
+  {
+   "name": "Sullurpeta",
+   "slug": "sullurpeta"
+  },
+  {
+   "name": "Kota",
+   "slug": "kota"
+  },
+  {
+   "name": "Muthukur",
+   "slug": "muthukur"
+  },
+  {
+   "name": "Kovur",
+   "slug": "kovur"
+  },
+  {
+   "name": "Sangam",
+   "slug": "sangam"
+  }
+ ],
+ "tirupati": [
+  {
+   "name": "Srikalahasti",
+   "slug": "srikalahasti"
+  },
+  {
+   "name": "Renigunta",
+   "slug": "renigunta"
+  },
+  {
+   "name": "Puttur",
+   "slug": "puttur"
+  },
+  {
+   "name": "Nagari",
+   "slug": "nagari"
+  },
+  {
+   "name": "Chandragiri",
+   "slug": "chandragiri"
+  },
+  {
+   "name": "Venkatagiri",
+   "slug": "venkatagiri"
+  },
+  {
+   "name": "Pakala",
+   "slug": "pakala"
+  },
+  {
+   "name": "Pileru",
+   "slug": "pileru"
+  },
+  {
+   "name": "Chittoor",
+   "slug": "chittoor"
+  },
+  {
+   "name": "Satyavedu",
+   "slug": "satyavedu"
+  },
+  {
+   "name": "Karvetinagar",
+   "slug": "karvetinagar"
+  },
+  {
+   "name": "Palamaner",
+   "slug": "palamaner"
+  },
+  {
+   "name": "Vayalpadu",
+   "slug": "vayalpadu"
+  },
+  {
+   "name": "Tottambedu",
+   "slug": "tottambedu"
+  },
+  {
+   "name": "Yerravaripalem",
+   "slug": "yerravaripalem"
+  }
+ ],
+ "kurnool": [
+  {
+   "name": "Yemmiganur",
+   "slug": "yemmiganur"
+  },
+  {
+   "name": "Dhone (Dronachalam)",
+   "slug": "dhone-dronachalam"
+  },
+  {
+   "name": "Adoni",
+   "slug": "adoni"
+  },
+  {
+   "name": "Nandyal",
+   "slug": "nandyal"
+  },
+  {
+   "name": "Nandikotkur",
+   "slug": "nandikotkur"
+  },
+  {
+   "name": "Kodumur",
+   "slug": "kodumur"
+  },
+  {
+   "name": "Bethamcherla",
+   "slug": "bethamcherla"
+  },
+  {
+   "name": "Panyam",
+   "slug": "panyam"
+  },
+  {
+   "name": "Atmakur",
+   "slug": "atmakur"
+  },
+  {
+   "name": "Gudur (Kurnool)",
+   "slug": "gudur-kurnool"
+  },
+  {
+   "name": "Veldurthi",
+   "slug": "veldurthi"
+  },
+  {
+   "name": "Orvakal",
+   "slug": "orvakal"
+  },
+  {
+   "name": "Banaganapalle",
+   "slug": "banaganapalle"
+  },
+  {
+   "name": "Alur",
+   "slug": "alur"
+  },
+  {
+   "name": "Peapully",
+   "slug": "peapully"
+  }
+ ],
+ "rajahmundry": [
+  {
+   "name": "Kovvur",
+   "slug": "kovvur"
+  },
+  {
+   "name": "Nidadavole",
+   "slug": "nidadavole"
+  },
+  {
+   "name": "Ravulapalem",
+   "slug": "ravulapalem"
+  },
+  {
+   "name": "Mandapeta",
+   "slug": "mandapeta"
+  },
+  {
+   "name": "Ramachandrapuram",
+   "slug": "ramachandrapuram"
+  },
+  {
+   "name": "Tanuku",
+   "slug": "tanuku"
+  },
+  {
+   "name": "Anaparthi",
+   "slug": "anaparthi"
+  },
+  {
+   "name": "Dowleswaram",
+   "slug": "dowleswaram"
+  },
+  {
+   "name": "Kadiyam",
+   "slug": "kadiyam"
+  },
+  {
+   "name": "Gopalapuram",
+   "slug": "gopalapuram"
+  },
+  {
+   "name": "Devarapalli",
+   "slug": "devarapalli"
+  },
+  {
+   "name": "Seethanagaram",
+   "slug": "seethanagaram"
+  },
+  {
+   "name": "Jangareddygudem",
+   "slug": "jangareddygudem"
+  },
+  {
+   "name": "Rajanagaram",
+   "slug": "rajanagaram"
+  },
+  {
+   "name": "Korukonda",
+   "slug": "korukonda"
+  }
+ ],
+ "kakinada": [
+  {
+   "name": "Samalkot",
+   "slug": "samalkot"
+  },
+  {
+   "name": "Peddapuram",
+   "slug": "peddapuram"
+  },
+  {
+   "name": "Pithapuram",
+   "slug": "pithapuram"
+  },
+  {
+   "name": "Yanam",
+   "slug": "yanam"
+  },
+  {
+   "name": "Ramachandrapuram",
+   "slug": "ramachandrapuram"
+  },
+  {
+   "name": "Mandapeta",
+   "slug": "mandapeta"
+  },
+  {
+   "name": "Tuni",
+   "slug": "tuni"
+  },
+  {
+   "name": "Annavaram",
+   "slug": "annavaram"
+  },
+  {
+   "name": "Gollaprolu",
+   "slug": "gollaprolu"
+  },
+  {
+   "name": "Prathipadu (Kakinada)",
+   "slug": "prathipadu-kakinada"
+  },
+  {
+   "name": "Karapa",
+   "slug": "karapa"
+  },
+  {
+   "name": "Kajuluru",
+   "slug": "kajuluru"
+  },
+  {
+   "name": "Thallarevu",
+   "slug": "thallarevu"
+  },
+  {
+   "name": "Jaggampeta",
+   "slug": "jaggampeta"
+  },
+  {
+   "name": "Yeleswaram",
+   "slug": "yeleswaram"
+  }
+ ],
+ "kadapa": [
+  {
+   "name": "Proddatur",
+   "slug": "proddatur"
+  },
+  {
+   "name": "Yerraguntla",
+   "slug": "yerraguntla"
+  },
+  {
+   "name": "Rayachoty",
+   "slug": "rayachoty"
+  },
+  {
+   "name": "Pulivendula",
+   "slug": "pulivendula"
+  },
+  {
+   "name": "Rajampet",
+   "slug": "rajampet"
+  },
+  {
+   "name": "Badvel",
+   "slug": "badvel"
+  },
+  {
+   "name": "Jammalamadugu",
+   "slug": "jammalamadugu"
+  },
+  {
+   "name": "Kamalapuram",
+   "slug": "kamalapuram"
+  },
+  {
+   "name": "Mydukur",
+   "slug": "mydukur"
+  },
+  {
+   "name": "Chennur",
+   "slug": "chennur"
+  },
+  {
+   "name": "Vempalli",
+   "slug": "vempalli"
+  },
+  {
+   "name": "Sidhout",
+   "slug": "sidhout"
+  },
+  {
+   "name": "Lakkireddipalli",
+   "slug": "lakkireddipalli"
+  },
+  {
+   "name": "Khajipet",
+   "slug": "khajipet"
+  },
+  {
+   "name": "Chinnamandem",
+   "slug": "chinnamandem"
+  }
+ ],
+ "anantapur": [
+  {
+   "name": "Hindupur",
+   "slug": "hindupur"
+  },
+  {
+   "name": "Dharmavaram",
+   "slug": "dharmavaram"
+  },
+  {
+   "name": "Gooty",
+   "slug": "gooty"
+  },
+  {
+   "name": "Guntakal",
+   "slug": "guntakal"
+  },
+  {
+   "name": "Tadipatri",
+   "slug": "tadipatri"
+  },
+  {
+   "name": "Rayadurg",
+   "slug": "rayadurg"
+  },
+  {
+   "name": "Kalyandurg",
+   "slug": "kalyandurg"
+  },
+  {
+   "name": "Uravakonda",
+   "slug": "uravakonda"
+  },
+  {
+   "name": "Bukkarayasamudram",
+   "slug": "bukkarayasamudram"
+  },
+  {
+   "name": "Raptadu",
+   "slug": "raptadu"
+  },
+  {
+   "name": "Singanamala",
+   "slug": "singanamala"
+  },
+  {
+   "name": "Pamidi",
+   "slug": "pamidi"
+  },
+  {
+   "name": "Atmakur (Anantapur)",
+   "slug": "atmakur-anantapur"
+  },
+  {
+   "name": "Anantapur Rural",
+   "slug": "anantapur-rural"
+  },
+  {
+   "name": "Narpala",
+   "slug": "narpala"
+  },
+  {
+   "name": "Kudair",
+   "slug": "kudair"
+  }
+ ],
+ "vizianagaram": [
+  {
+   "name": "Gajapathinagaram",
+   "slug": "gajapathinagaram"
+  },
+  {
+   "name": "Bobbili",
+   "slug": "bobbili"
+  },
+  {
+   "name": "Cheepurupalli",
+   "slug": "cheepurupalli"
+  },
+  {
+   "name": "Parvathipuram",
+   "slug": "parvathipuram"
+  },
+  {
+   "name": "Salur",
+   "slug": "salur"
+  },
+  {
+   "name": "Kothavalasa",
+   "slug": "kothavalasa"
+  },
+  {
+   "name": "S.Kota (Srungavarapukota)",
+   "slug": "s-kota-srungavarapukota"
+  },
+  {
+   "name": "Nellimarla",
+   "slug": "nellimarla"
+  },
+  {
+   "name": "Pusapatirega",
+   "slug": "pusapatirega"
+  },
+  {
+   "name": "Bhogapuram",
+   "slug": "bhogapuram"
+  },
+  {
+   "name": "Denkada",
+   "slug": "denkada"
+  },
+  {
+   "name": "Badangi",
+   "slug": "badangi"
+  },
+  {
+   "name": "Garividi",
+   "slug": "garividi"
+  },
+  {
+   "name": "Terlam",
+   "slug": "terlam"
+  },
+  {
+   "name": "Mentada",
+   "slug": "mentada"
+  }
+ ],
+ "eluru": [
+  {
+   "name": "Jangareddygudem",
+   "slug": "jangareddygudem"
+  },
+  {
+   "name": "Chintalapudi",
+   "slug": "chintalapudi"
+  },
+  {
+   "name": "Tanuku",
+   "slug": "tanuku"
+  },
+  {
+   "name": "Tadepalligudem",
+   "slug": "tadepalligudem"
+  },
+  {
+   "name": "Nuzvid",
+   "slug": "nuzvid"
+  },
+  {
+   "name": "Bhimadole",
+   "slug": "bhimadole"
+  },
+  {
+   "name": "Pedapadu",
+   "slug": "pedapadu"
+  },
+  {
+   "name": "Denduluru",
+   "slug": "denduluru"
+  },
+  {
+   "name": "Kovvur",
+   "slug": "kovvur"
+  },
+  {
+   "name": "Nidadavole",
+   "slug": "nidadavole"
+  },
+  {
+   "name": "Dwaraka Tirumala",
+   "slug": "dwaraka-tirumala"
+  },
+  {
+   "name": "Kamavarapukota",
+   "slug": "kamavarapukota"
+  },
+  {
+   "name": "Gopalapuram",
+   "slug": "gopalapuram"
+  },
+  {
+   "name": "Unguturu",
+   "slug": "unguturu"
+  },
+  {
+   "name": "Ganapavaram",
+   "slug": "ganapavaram"
+  }
+ ],
+ "ongole": [
+  {
+   "name": "Chirala",
+   "slug": "chirala"
+  },
+  {
+   "name": "Singarayakonda",
+   "slug": "singarayakonda"
+  },
+  {
+   "name": "Tangutur",
+   "slug": "tangutur"
+  },
+  {
+   "name": "Addanki",
+   "slug": "addanki"
+  },
+  {
+   "name": "Kandukur",
+   "slug": "kandukur"
+  },
+  {
+   "name": "Podili",
+   "slug": "podili"
+  },
+  {
+   "name": "Chimakurthy",
+   "slug": "chimakurthy"
+  },
+  {
+   "name": "Markapur",
+   "slug": "markapur"
+  },
+  {
+   "name": "Darsi",
+   "slug": "darsi"
+  },
+  {
+   "name": "Munduva",
+   "slug": "munduva"
+  },
+  {
+   "name": "Kothapatnam",
+   "slug": "kothapatnam"
+  },
+  {
+   "name": "Santhanuthalapadu",
+   "slug": "santhanuthalapadu"
+  },
+  {
+   "name": "Jarugumalli",
+   "slug": "jarugumalli"
+  },
+  {
+   "name": "Parchur",
+   "slug": "parchur"
+  },
+  {
+   "name": "Inkollu",
+   "slug": "inkollu"
+  }
+ ],
+ "nandyal": [
+  {
+   "name": "Allagadda",
+   "slug": "allagadda"
+  },
+  {
+   "name": "Banaganapalle",
+   "slug": "banaganapalle"
+  },
+  {
+   "name": "Bethamcherla",
+   "slug": "bethamcherla"
+  },
+  {
+   "name": "Panyam",
+   "slug": "panyam"
+  },
+  {
+   "name": "Koilkuntla",
+   "slug": "koilkuntla"
+  },
+  {
+   "name": "Nandikotkur",
+   "slug": "nandikotkur"
+  },
+  {
+   "name": "Atmakur (Nandyal)",
+   "slug": "atmakur-nandyal"
+  },
+  {
+   "name": "Mahanandi",
+   "slug": "mahanandi"
+  },
+  {
+   "name": "Giddalur",
+   "slug": "giddalur"
+  },
+  {
+   "name": "Dhone",
+   "slug": "dhone"
+  },
+  {
+   "name": "Kurnool",
+   "slug": "kurnool"
+  },
+  {
+   "name": "Velgode",
+   "slug": "velgode"
+  },
+  {
+   "name": "Jupadu Bungalow",
+   "slug": "jupadu-bungalow"
+  },
+  {
+   "name": "Srisailam Project",
+   "slug": "srisailam-project"
+  },
+  {
+   "name": "Chagalamarri",
+   "slug": "chagalamarri"
+  }
+ ],
+ "proddatur": [
+  {
+   "name": "Jammalamadugu",
+   "slug": "jammalamadugu"
+  },
+  {
+   "name": "Yerraguntla",
+   "slug": "yerraguntla"
+  },
+  {
+   "name": "Mydukur",
+   "slug": "mydukur"
+  },
+  {
+   "name": "Badvel",
+   "slug": "badvel"
+  },
+  {
+   "name": "Kamalapuram",
+   "slug": "kamalapuram"
+  },
+  {
+   "name": "Pulivendula",
+   "slug": "pulivendula"
+  },
+  {
+   "name": "Kadapa",
+   "slug": "kadapa"
+  },
+  {
+   "name": "Khajipet",
+   "slug": "khajipet"
+  },
+  {
+   "name": "Chennur",
+   "slug": "chennur"
+  },
+  {
+   "name": "Duvvur",
+   "slug": "duvvur"
+  },
+  {
+   "name": "Chagalamarri",
+   "slug": "chagalamarri"
+  },
+  {
+   "name": "Allagadda",
+   "slug": "allagadda"
+  },
+  {
+   "name": "Muddanur",
+   "slug": "muddanur"
+  },
+  {
+   "name": "Kondapuram",
+   "slug": "kondapuram"
+  },
+  {
+   "name": "Chapadu",
+   "slug": "chapadu"
+  }
+ ],
+ "machilipatnam": [
+  {
+   "name": "Pamarru",
+   "slug": "pamarru"
+  },
+  {
+   "name": "Pedana",
+   "slug": "pedana"
+  },
+  {
+   "name": "Challapalli",
+   "slug": "challapalli"
+  },
+  {
+   "name": "Gudivada",
+   "slug": "gudivada"
+  },
+  {
+   "name": "Avanigadda",
+   "slug": "avanigadda"
+  },
+  {
+   "name": "Bantumilli",
+   "slug": "bantumilli"
+  },
+  {
+   "name": "Mudinepalli",
+   "slug": "mudinepalli"
+  },
+  {
+   "name": "Guduru (Krishna)",
+   "slug": "guduru-krishna"
+  },
+  {
+   "name": "Krittivennu",
+   "slug": "krittivennu"
+  },
+  {
+   "name": "Penumantra",
+   "slug": "penumantra"
+  },
+  {
+   "name": "Koduru",
+   "slug": "koduru"
+  },
+  {
+   "name": "Movva",
+   "slug": "movva"
+  },
+  {
+   "name": "Gampalagudem",
+   "slug": "gampalagudem"
+  },
+  {
+   "name": "Vuyyuru",
+   "slug": "vuyyuru"
+  },
+  {
+   "name": "Gannavaram",
+   "slug": "gannavaram"
+  }
+ ],
+ "bhimavaram": [
+  {
+   "name": "Palakollu",
+   "slug": "palakollu"
+  },
+  {
+   "name": "Narsapur",
+   "slug": "narsapur"
+  },
+  {
+   "name": "Tanuku",
+   "slug": "tanuku"
+  },
+  {
+   "name": "Tadepalligudem",
+   "slug": "tadepalligudem"
+  },
+  {
+   "name": "Akividu",
+   "slug": "akividu"
+  },
+  {
+   "name": "Undi",
+   "slug": "undi"
+  },
+  {
+   "name": "Kalla",
+   "slug": "kalla"
+  },
+  {
+   "name": "Penumantra",
+   "slug": "penumantra"
+  },
+  {
+   "name": "Poduru",
+   "slug": "poduru"
+  },
+  {
+   "name": "Achanta",
+   "slug": "achanta"
+  },
+  {
+   "name": "Ganapavaram",
+   "slug": "ganapavaram"
+  },
+  {
+   "name": "Viravasaram",
+   "slug": "viravasaram"
+  },
+  {
+   "name": "Mogalthur",
+   "slug": "mogalthur"
+  },
+  {
+   "name": "Attili",
+   "slug": "attili"
+  },
+  {
+   "name": "Maruteru",
+   "slug": "maruteru"
+  }
+ ],
+ "madanapalle": [
+  {
+   "name": "Punganur",
+   "slug": "punganur"
+  },
+  {
+   "name": "Pileru",
+   "slug": "pileru"
+  },
+  {
+   "name": "Vayalpadu",
+   "slug": "vayalpadu"
+  },
+  {
+   "name": "B.Kothakota",
+   "slug": "b-kothakota"
+  },
+  {
+   "name": "Tamballapalle",
+   "slug": "tamballapalle"
+  },
+  {
+   "name": "Gurramkonda",
+   "slug": "gurramkonda"
+  },
+  {
+   "name": "Rayachoty",
+   "slug": "rayachoty"
+  },
+  {
+   "name": "Palamaner",
+   "slug": "palamaner"
+  },
+  {
+   "name": "Chintamani",
+   "slug": "chintamani"
+  },
+  {
+   "name": "Mulakalacheruvu",
+   "slug": "mulakalacheruvu"
+  },
+  {
+   "name": "Valmikipuram",
+   "slug": "valmikipuram"
+  },
+  {
+   "name": "Ramasamudram",
+   "slug": "ramasamudram"
+  },
+  {
+   "name": "Nimmanapalle",
+   "slug": "nimmanapalle"
+  },
+  {
+   "name": "Kurabalakota",
+   "slug": "kurabalakota"
+  },
+  {
+   "name": "Pedda Tippasamudram",
+   "slug": "pedda-tippasamudram"
+  }
+ ],
+ "chittoor": [
+  {
+   "name": "Palamaner",
+   "slug": "palamaner"
+  },
+  {
+   "name": "Puttur",
+   "slug": "puttur"
+  },
+  {
+   "name": "Nagari",
+   "slug": "nagari"
+  },
+  {
+   "name": "Gudur (Chittoor)",
+   "slug": "gudur-chittoor"
+  },
+  {
+   "name": "Pakala",
+   "slug": "pakala"
+  },
+  {
+   "name": "Bangarupalem",
+   "slug": "bangarupalem"
+  },
+  {
+   "name": "Karvetinagar",
+   "slug": "karvetinagar"
+  },
+  {
+   "name": "Gangaiah Nellore",
+   "slug": "gangaiah-nellore"
+  },
+  {
+   "name": "Tavanampalle",
+   "slug": "tavanampalle"
+  },
+  {
+   "name": "Irala",
+   "slug": "irala"
+  },
+  {
+   "name": "Yadamari",
+   "slug": "yadamari"
+  },
+  {
+   "name": "Puthalapattu",
+   "slug": "puthalapattu"
+  },
+  {
+   "name": "Penumur",
+   "slug": "penumur"
+  },
+  {
+   "name": "Satyavedu",
+   "slug": "satyavedu"
+  }
+ ],
+ "srikakulam": [
+  {
+   "name": "Amadalavalasa",
+   "slug": "amadalavalasa"
+  },
+  {
+   "name": "Narasannapeta",
+   "slug": "narasannapeta"
+  },
+  {
+   "name": "Palasa-Kasibugga",
+   "slug": "palasa-kasibugga"
+  },
+  {
+   "name": "Tekkali",
+   "slug": "tekkali"
+  },
+  {
+   "name": "Rajam",
+   "slug": "rajam"
+  },
+  {
+   "name": "Palakonda",
+   "slug": "palakonda"
+  },
+  {
+   "name": "Ichchapuram",
+   "slug": "ichchapuram"
+  },
+  {
+   "name": "Sompeta",
+   "slug": "sompeta"
+  },
+  {
+   "name": "Etcherla",
+   "slug": "etcherla"
+  },
+  {
+   "name": "Laveru",
+   "slug": "laveru"
+  },
+  {
+   "name": "Gara",
+   "slug": "gara"
+  },
+  {
+   "name": "Ponduru",
+   "slug": "ponduru"
+  },
+  {
+   "name": "Ranasthalam",
+   "slug": "ranasthalam"
+  },
+  {
+   "name": "Chipurupalle",
+   "slug": "chipurupalle"
+  },
+  {
+   "name": "Pathapatnam",
+   "slug": "pathapatnam"
+  }
+ ],
+ "hyderabad": [
+  {
+   "name": "Secunderabad",
+   "slug": "secunderabad"
+  },
+  {
+   "name": "Ghatkesar",
+   "slug": "ghatkesar"
+  },
+  {
+   "name": "Shamshabad",
+   "slug": "shamshabad"
+  },
+  {
+   "name": "Gachibowli",
+   "slug": "gachibowli"
+  },
+  {
+   "name": "Medchal",
+   "slug": "medchal"
+  },
+  {
+   "name": "Hayathnagar",
+   "slug": "hayathnagar"
+  },
+  {
+   "name": "Ibrahimpatnam",
+   "slug": "ibrahimpatnam"
+  },
+  {
+   "name": "Patancheru",
+   "slug": "patancheru"
+  },
+  {
+   "name": "Shadnagar",
+   "slug": "shadnagar"
+  },
+  {
+   "name": "Chevella",
+   "slug": "chevella"
+  },
+  {
+   "name": "Narsapur",
+   "slug": "narsapur"
+  },
+  {
+   "name": "Tupran",
+   "slug": "tupran"
+  },
+  {
+   "name": "Choutuppal",
+   "slug": "choutuppal"
+  },
+  {
+   "name": "Keesara",
+   "slug": "keesara"
+  },
+  {
+   "name": "Maheswaram",
+   "slug": "maheswaram"
+  }
+ ],
+ "warangal": [
+  {
+   "name": "Hanamkonda",
+   "slug": "hanamkonda"
+  },
+  {
+   "name": "Kazipet",
+   "slug": "kazipet"
+  },
+  {
+   "name": "Mulugu",
+   "slug": "mulugu"
+  },
+  {
+   "name": "Narsampet",
+   "slug": "narsampet"
+  },
+  {
+   "name": "Mahabubabad",
+   "slug": "mahabubabad"
+  },
+  {
+   "name": "Parkal",
+   "slug": "parkal"
+  },
+  {
+   "name": "Wardhannapet",
+   "slug": "wardhannapet"
+  },
+  {
+   "name": "Ghanpur",
+   "slug": "ghanpur"
+  },
+  {
+   "name": "Bhupalpally",
+   "slug": "bhupalpally"
+  },
+  {
+   "name": "Station Ghanpur",
+   "slug": "station-ghanpur"
+  },
+  {
+   "name": "Thorrur",
+   "slug": "thorrur"
+  },
+  {
+   "name": "Palakurthy",
+   "slug": "palakurthy"
+  },
+  {
+   "name": "Husnabad",
+   "slug": "husnabad"
+  },
+  {
+   "name": "Atmakur",
+   "slug": "atmakur"
+  },
+  {
+   "name": "Shayampet",
+   "slug": "shayampet"
+  }
+ ],
+ "nizamabad": [
+  {
+   "name": "Armoor",
+   "slug": "armoor"
+  },
+  {
+   "name": "Banswada",
+   "slug": "banswada"
+  },
+  {
+   "name": "Dichpally",
+   "slug": "dichpally"
+  },
+  {
+   "name": "Yellareddy",
+   "slug": "yellareddy"
+  },
+  {
+   "name": "Balkonda",
+   "slug": "balkonda"
+  },
+  {
+   "name": "Ranjal",
+   "slug": "ranjal"
+  },
+  {
+   "name": "Navipet",
+   "slug": "navipet"
+  },
+  {
+   "name": "Metpally",
+   "slug": "metpally"
+  },
+  {
+   "name": "Korutla",
+   "slug": "korutla"
+  },
+  {
+   "name": "Mudhole",
+   "slug": "mudhole"
+  },
+  {
+   "name": "Pitlam",
+   "slug": "pitlam"
+  },
+  {
+   "name": "Kammarpally",
+   "slug": "kammarpally"
+  },
+  {
+   "name": "Kotgiri",
+   "slug": "kotgiri"
+  },
+  {
+   "name": "Varni",
+   "slug": "varni"
+  },
+  {
+   "name": "Velpur",
+   "slug": "velpur"
+  }
+ ],
+ "karimnagar": [
+  {
+   "name": "Choppadandi",
+   "slug": "choppadandi"
+  },
+  {
+   "name": "Huzurabad",
+   "slug": "huzurabad"
+  },
+  {
+   "name": "Sircilla",
+   "slug": "sircilla"
+  },
+  {
+   "name": "Peddapalli",
+   "slug": "peddapalli"
+  },
+  {
+   "name": "Manakondur",
+   "slug": "manakondur"
+  },
+  {
+   "name": "Vemulawada",
+   "slug": "vemulawada"
+  },
+  {
+   "name": "Husnabad",
+   "slug": "husnabad"
+  },
+  {
+   "name": "Sultanabad",
+   "slug": "sultanabad"
+  },
+  {
+   "name": "Jammikunta",
+   "slug": "jammikunta"
+  },
+  {
+   "name": "Godavarikhani",
+   "slug": "godavarikhani"
+  },
+  {
+   "name": "Dharmapuri",
+   "slug": "dharmapuri"
+  },
+  {
+   "name": "Metpally",
+   "slug": "metpally"
+  },
+  {
+   "name": "Gangadhara",
+   "slug": "gangadhara"
+  },
+  {
+   "name": "Timmapur",
+   "slug": "timmapur"
+  },
+  {
+   "name": "Saidapur",
+   "slug": "saidapur"
+  }
+ ],
+ "khammam": [
+  {
+   "name": "Wyra",
+   "slug": "wyra"
+  },
+  {
+   "name": "Madhira",
+   "slug": "madhira"
+  },
+  {
+   "name": "Paloncha",
+   "slug": "paloncha"
+  },
+  {
+   "name": "Yellandu",
+   "slug": "yellandu"
+  },
+  {
+   "name": "Sathupally",
+   "slug": "sathupally"
+  },
+  {
+   "name": "Kalluru",
+   "slug": "kalluru"
+  },
+  {
+   "name": "Tallada",
+   "slug": "tallada"
+  },
+  {
+   "name": "Kusumanchi",
+   "slug": "kusumanchi"
+  },
+  {
+   "name": "Nelakondapalli",
+   "slug": "nelakondapalli"
+  },
+  {
+   "name": "Dornakal",
+   "slug": "dornakal"
+  },
+  {
+   "name": "Mahabubabad",
+   "slug": "mahabubabad"
+  },
+  {
+   "name": "Kodad",
+   "slug": "kodad"
+  },
+  {
+   "name": "Ashwaraopeta",
+   "slug": "ashwaraopeta"
+  },
+  {
+   "name": "Chintakani",
+   "slug": "chintakani"
+  },
+  {
+   "name": "Bonakal",
+   "slug": "bonakal"
+  }
+ ],
+ "ramagundam": [
+  {
+   "name": "Godavarikhani",
+   "slug": "godavarikhani"
+  },
+  {
+   "name": "Peddapalli",
+   "slug": "peddapalli"
+  },
+  {
+   "name": "Mandamarri",
+   "slug": "mandamarri"
+  },
+  {
+   "name": "Bellampalli",
+   "slug": "bellampalli"
+  },
+  {
+   "name": "Sultanabad",
+   "slug": "sultanabad"
+  },
+  {
+   "name": "Jammikunta",
+   "slug": "jammikunta"
+  },
+  {
+   "name": "Choppadandi",
+   "slug": "choppadandi"
+  },
+  {
+   "name": "Bhupalpally",
+   "slug": "bhupalpally"
+  },
+  {
+   "name": "Chennur",
+   "slug": "chennur"
+  },
+  {
+   "name": "Luxettipet",
+   "slug": "luxettipet"
+  },
+  {
+   "name": "Dharmapuri",
+   "slug": "dharmapuri"
+  },
+  {
+   "name": "Asifabad",
+   "slug": "asifabad"
+  },
+  {
+   "name": "Anthargam",
+   "slug": "anthargam"
+  },
+  {
+   "name": "Palakurthy (Peddapalli)",
+   "slug": "palakurthy-peddapalli"
+  },
+  {
+   "name": "Ramagiri",
+   "slug": "ramagiri"
+  }
+ ],
+ "mahbubnagar": [
+  {
+   "name": "Jadcherla",
+   "slug": "jadcherla"
+  },
+  {
+   "name": "Badepally",
+   "slug": "badepally"
+  },
+  {
+   "name": "Wanaparthy",
+   "slug": "wanaparthy"
+  },
+  {
+   "name": "Narayanpet",
+   "slug": "narayanpet"
+  },
+  {
+   "name": "Nagarkurnool",
+   "slug": "nagarkurnool"
+  },
+  {
+   "name": "Kalwakurthy",
+   "slug": "kalwakurthy"
+  },
+  {
+   "name": "Devarakadra",
+   "slug": "devarakadra"
+  },
+  {
+   "name": "Makthal",
+   "slug": "makthal"
+  },
+  {
+   "name": "Boothpur",
+   "slug": "boothpur"
+  },
+  {
+   "name": "Shadnagar",
+   "slug": "shadnagar"
+  },
+  {
+   "name": "Kodangal",
+   "slug": "kodangal"
+  },
+  {
+   "name": "Gadwal",
+   "slug": "gadwal"
+  },
+  {
+   "name": "Atmakur (MBNR)",
+   "slug": "atmakur-mbnr"
+  },
+  {
+   "name": "Kosgi",
+   "slug": "kosgi"
+  },
+  {
+   "name": "Achampet",
+   "slug": "achampet"
+  }
+ ],
+ "mancherial": [
+  {
+   "name": "Mandamarri",
+   "slug": "mandamarri"
+  },
+  {
+   "name": "Bellampalli",
+   "slug": "bellampalli"
+  },
+  {
+   "name": "Luxettipet",
+   "slug": "luxettipet"
+  },
+  {
+   "name": "Chennur",
+   "slug": "chennur"
+  },
+  {
+   "name": "Godavarikhani",
+   "slug": "godavarikhani"
+  },
+  {
+   "name": "Peddapalli",
+   "slug": "peddapalli"
+  },
+  {
+   "name": "Asifabad",
+   "slug": "asifabad"
+  },
+  {
+   "name": "Kagaznagar",
+   "slug": "kagaznagar"
+  },
+  {
+   "name": "Khanapur",
+   "slug": "khanapur"
+  },
+  {
+   "name": "Utnoor",
+   "slug": "utnoor"
+  },
+  {
+   "name": "Dharmapuri",
+   "slug": "dharmapuri"
+  },
+  {
+   "name": "Bhupalpally",
+   "slug": "bhupalpally"
+  },
+  {
+   "name": "Jannaram",
+   "slug": "jannaram"
+  },
+  {
+   "name": "Kasipet",
+   "slug": "kasipet"
+  },
+  {
+   "name": "Naspur",
+   "slug": "naspur"
+  }
+ ],
+ "kothagudem": [
+  {
+   "name": "Paloncha",
+   "slug": "paloncha"
+  },
+  {
+   "name": "Yellandu",
+   "slug": "yellandu"
+  },
+  {
+   "name": "Bhadrachalam",
+   "slug": "bhadrachalam"
+  },
+  {
+   "name": "Manuguru",
+   "slug": "manuguru"
+  },
+  {
+   "name": "Ashwaraopeta",
+   "slug": "ashwaraopeta"
+  },
+  {
+   "name": "Sathupally",
+   "slug": "sathupally"
+  },
+  {
+   "name": "Wyra",
+   "slug": "wyra"
+  },
+  {
+   "name": "Burgampahad",
+   "slug": "burgampahad"
+  },
+  {
+   "name": "Pinapaka",
+   "slug": "pinapaka"
+  },
+  {
+   "name": "Chintoor",
+   "slug": "chintoor"
+  },
+  {
+   "name": "Tekulapally",
+   "slug": "tekulapally"
+  },
+  {
+   "name": "Tallada",
+   "slug": "tallada"
+  },
+  {
+   "name": "Madhira",
+   "slug": "madhira"
+  },
+  {
+   "name": "Mulugu",
+   "slug": "mulugu"
+  },
+  {
+   "name": "Cherla",
+   "slug": "cherla"
+  }
+ ],
+ "nalgonda": [
+  {
+   "name": "Nakrekal",
+   "slug": "nakrekal"
+  },
+  {
+   "name": "Choutuppal",
+   "slug": "choutuppal"
+  },
+  {
+   "name": "Devarakonda",
+   "slug": "devarakonda"
+  },
+  {
+   "name": "Thipparthi",
+   "slug": "thipparthi"
+  },
+  {
+   "name": "Kanagal",
+   "slug": "kanagal"
+  },
+  {
+   "name": "Narketpally",
+   "slug": "narketpally"
+  },
+  {
+   "name": "Haliya",
+   "slug": "haliya"
+  },
+  {
+   "name": "Sagar (Nagarjuna Sagar)",
+   "slug": "sagar-nagarjuna-sagar"
+  },
+  {
+   "name": "Kodad",
+   "slug": "kodad"
+  },
+  {
+   "name": "Jangaon",
+   "slug": "jangaon"
+  },
+  {
+   "name": "Yadagirigutta",
+   "slug": "yadagirigutta"
+  },
+  {
+   "name": "Alair",
+   "slug": "alair"
+  },
+  {
+   "name": "Miryalaguda",
+   "slug": "miryalaguda"
+  },
+  {
+   "name": "Chandur",
+   "slug": "chandur"
+  },
+  {
+   "name": "Shaligouraram",
+   "slug": "shaligouraram"
+  }
+ ],
+ "suryapet": [
+  {
+   "name": "Kodad",
+   "slug": "kodad"
+  },
+  {
+   "name": "Huzurnagar",
+   "slug": "huzurnagar"
+  },
+  {
+   "name": "Nakrekal",
+   "slug": "nakrekal"
+  },
+  {
+   "name": "Wyra",
+   "slug": "wyra"
+  },
+  {
+   "name": "Jangaon",
+   "slug": "jangaon"
+  },
+  {
+   "name": "Thorrur",
+   "slug": "thorrur"
+  },
+  {
+   "name": "Mahabubabad",
+   "slug": "mahabubabad"
+  },
+  {
+   "name": "Dornakal",
+   "slug": "dornakal"
+  },
+  {
+   "name": "Tungaturthi",
+   "slug": "tungaturthi"
+  },
+  {
+   "name": "Mothey",
+   "slug": "mothey"
+  },
+  {
+   "name": "Chilkur",
+   "slug": "chilkur"
+  },
+  {
+   "name": "Mellachuvu",
+   "slug": "mellachuvu"
+  },
+  {
+   "name": "Penpahad",
+   "slug": "penpahad"
+  },
+  {
+   "name": "Garidepally",
+   "slug": "garidepally"
+  },
+  {
+   "name": "Atmakur (Suryapet)",
+   "slug": "atmakur-suryapet"
+  }
+ ],
+ "adilabad": [
+  {
+   "name": "Utnoor",
+   "slug": "utnoor"
+  },
+  {
+   "name": "Ichoda",
+   "slug": "ichoda"
+  },
+  {
+   "name": "Jainath",
+   "slug": "jainath"
+  },
+  {
+   "name": "Bela",
+   "slug": "bela"
+  },
+  {
+   "name": "Kagaznagar",
+   "slug": "kagaznagar"
+  },
+  {
+   "name": "Asifabad",
+   "slug": "asifabad"
+  },
+  {
+   "name": "Bhainsa",
+   "slug": "bhainsa"
+  },
+  {
+   "name": "Mudhole",
+   "slug": "mudhole"
+  },
+  {
+   "name": "Khanapur",
+   "slug": "khanapur"
+  },
+  {
+   "name": "Kinwat",
+   "slug": "kinwat"
+  },
+  {
+   "name": "Pandharkawada",
+   "slug": "pandharkawada"
+  },
+  {
+   "name": "Ghatanji",
+   "slug": "ghatanji"
+  },
+  {
+   "name": "Wani",
+   "slug": "wani"
+  },
+  {
+   "name": "Boath",
+   "slug": "boath"
+  },
+  {
+   "name": "Talamadugu",
+   "slug": "talamadugu"
+  }
+ ],
+ "miryalaguda": [
+  {
+   "name": "Nakrekal",
+   "slug": "nakrekal"
+  },
+  {
+   "name": "Haliya",
+   "slug": "haliya"
+  },
+  {
+   "name": "Nagarjuna Sagar",
+   "slug": "nagarjuna-sagar"
+  },
+  {
+   "name": "Kodad",
+   "slug": "kodad"
+  },
+  {
+   "name": "Huzurnagar",
+   "slug": "huzurnagar"
+  },
+  {
+   "name": "Devarakonda",
+   "slug": "devarakonda"
+  },
+  {
+   "name": "Piduguralla",
+   "slug": "piduguralla"
+  },
+  {
+   "name": "Dachepalli",
+   "slug": "dachepalli"
+  },
+  {
+   "name": "Macherla",
+   "slug": "macherla"
+  },
+  {
+   "name": "Gurazala",
+   "slug": "gurazala"
+  },
+  {
+   "name": "Wazirabad",
+   "slug": "wazirabad"
+  },
+  {
+   "name": "Tripuraram",
+   "slug": "tripuraram"
+  },
+  {
+   "name": "Nidamanoor",
+   "slug": "nidamanoor"
+  },
+  {
+   "name": "Anumula",
+   "slug": "anumula"
+  },
+  {
+   "name": "Damaracherla",
+   "slug": "damaracherla"
+  }
+ ],
+ "siddipet": [
+  {
+   "name": "Gajwel",
+   "slug": "gajwel"
+  },
+  {
+   "name": "Dubbak",
+   "slug": "dubbak"
+  },
+  {
+   "name": "Husnabad",
+   "slug": "husnabad"
+  },
+  {
+   "name": "Sircilla",
+   "slug": "sircilla"
+  },
+  {
+   "name": "Vemulawada",
+   "slug": "vemulawada"
+  },
+  {
+   "name": "Alair",
+   "slug": "alair"
+  },
+  {
+   "name": "Jangaon",
+   "slug": "jangaon"
+  },
+  {
+   "name": "Medchal",
+   "slug": "medchal"
+  },
+  {
+   "name": "Tupran",
+   "slug": "tupran"
+  },
+  {
+   "name": "Medak",
+   "slug": "medak"
+  },
+  {
+   "name": "Jagdevpur",
+   "slug": "jagdevpur"
+  },
+  {
+   "name": "Cherial",
+   "slug": "cherial"
+  },
+  {
+   "name": "Kondapak",
+   "slug": "kondapak"
+  },
+  {
+   "name": "Nangnoor",
+   "slug": "nangnoor"
+  },
+  {
+   "name": "Chinnakodur",
+   "slug": "chinnakodur"
+  }
+ ],
+ "jagtial": [
+  {
+   "name": "Korutla",
+   "slug": "korutla"
+  },
+  {
+   "name": "Metpally",
+   "slug": "metpally"
+  },
+  {
+   "name": "Vemulawada",
+   "slug": "vemulawada"
+  },
+  {
+   "name": "Sircilla",
+   "slug": "sircilla"
+  },
+  {
+   "name": "Choppadandi",
+   "slug": "choppadandi"
+  },
+  {
+   "name": "Dharmapuri",
+   "slug": "dharmapuri"
+  },
+  {
+   "name": "Peddapalli",
+   "slug": "peddapalli"
+  },
+  {
+   "name": "Luxettipet",
+   "slug": "luxettipet"
+  },
+  {
+   "name": "Khanapur",
+   "slug": "khanapur"
+  },
+  {
+   "name": "Armoor",
+   "slug": "armoor"
+  },
+  {
+   "name": "Balkonda",
+   "slug": "balkonda"
+  },
+  {
+   "name": "Raikal",
+   "slug": "raikal"
+  },
+  {
+   "name": "Mallial",
+   "slug": "mallial"
+  },
+  {
+   "name": "Medipally",
+   "slug": "medipally"
+  },
+  {
+   "name": "Gollapally",
+   "slug": "gollapally"
+  }
+ ],
+ "nirmal": [
+  {
+   "name": "Bhainsa",
+   "slug": "bhainsa"
+  },
+  {
+   "name": "Khanapur",
+   "slug": "khanapur"
+  },
+  {
+   "name": "Mudhole",
+   "slug": "mudhole"
+  },
+  {
+   "name": "Ichoda",
+   "slug": "ichoda"
+  },
+  {
+   "name": "Utnoor",
+   "slug": "utnoor"
+  },
+  {
+   "name": "Armoor",
+   "slug": "armoor"
+  },
+  {
+   "name": "Balkonda",
+   "slug": "balkonda"
+  },
+  {
+   "name": "Korutla",
+   "slug": "korutla"
+  },
+  {
+   "name": "Metpally",
+   "slug": "metpally"
+  },
+  {
+   "name": "Luxettipet",
+   "slug": "luxettipet"
+  },
+  {
+   "name": "Bellampalli",
+   "slug": "bellampalli"
+  },
+  {
+   "name": "Soan",
+   "slug": "soan"
+  },
+  {
+   "name": "Dilawarpur",
+   "slug": "dilawarpur"
+  },
+  {
+   "name": "Kuntala",
+   "slug": "kuntala"
+  },
+  {
+   "name": "Laxmanchanda",
+   "slug": "laxmanchanda"
+  }
+ ],
+ "kamareddy": [
+  {
+   "name": "Yellareddy",
+   "slug": "yellareddy"
+  },
+  {
+   "name": "Banswada",
+   "slug": "banswada"
+  },
+  {
+   "name": "Armoor",
+   "slug": "armoor"
+  },
+  {
+   "name": "Dichpally",
+   "slug": "dichpally"
+  },
+  {
+   "name": "Medak",
+   "slug": "medak"
+  },
+  {
+   "name": "Ramayampet",
+   "slug": "ramayampet"
+  },
+  {
+   "name": "Dubbak",
+   "slug": "dubbak"
+  },
+  {
+   "name": "Gajwel",
+   "slug": "gajwel"
+  },
+  {
+   "name": "Tupran",
+   "slug": "tupran"
+  },
+  {
+   "name": "Balkonda",
+   "slug": "balkonda"
+  },
+  {
+   "name": "Pitlam",
+   "slug": "pitlam"
+  },
+  {
+   "name": "Narayankhed",
+   "slug": "narayankhed"
+  },
+  {
+   "name": "Domakonda",
+   "slug": "domakonda"
+  },
+  {
+   "name": "Machareddy",
+   "slug": "machareddy"
+  },
+  {
+   "name": "Gandhari",
+   "slug": "gandhari"
+  }
+ ],
+ "sangareddy": [
+  {
+   "name": "Patancheru",
+   "slug": "patancheru"
+  },
+  {
+   "name": "Sadashivpet",
+   "slug": "sadashivpet"
+  },
+  {
+   "name": "Zaheerabad",
+   "slug": "zaheerabad"
+  },
+  {
+   "name": "Narayankhed",
+   "slug": "narayankhed"
+  },
+  {
+   "name": "Jogipet (Andole)",
+   "slug": "jogipet-andole"
+  },
+  {
+   "name": "Medak",
+   "slug": "medak"
+  },
+  {
+   "name": "Narsapur",
+   "slug": "narsapur"
+  },
+  {
+   "name": "Vikarabad",
+   "slug": "vikarabad"
+  },
+  {
+   "name": "Tandur",
+   "slug": "tandur"
+  },
+  {
+   "name": "Shankarpally",
+   "slug": "shankarpally"
+  },
+  {
+   "name": "Gachibowli",
+   "slug": "gachibowli"
+  },
+  {
+   "name": "Miyapur",
+   "slug": "miyapur"
+  },
+  {
+   "name": "Chevella",
+   "slug": "chevella"
+  },
+  {
+   "name": "Gajwel",
+   "slug": "gajwel"
+  },
+  {
+   "name": "Kondapur (Medak)",
+   "slug": "kondapur-medak"
+  }
+ ],
+ "bodhan": [
+  {
+   "name": "Ranjal",
+   "slug": "ranjal"
+  },
+  {
+   "name": "Navipet",
+   "slug": "navipet"
+  },
+  {
+   "name": "Armoor",
+   "slug": "armoor"
+  },
+  {
+   "name": "Dichpally",
+   "slug": "dichpally"
+  },
+  {
+   "name": "Banswada",
+   "slug": "banswada"
+  },
+  {
+   "name": "Yellareddy",
+   "slug": "yellareddy"
+  },
+  {
+   "name": "Bhainsa",
+   "slug": "bhainsa"
+  },
+  {
+   "name": "Mudhole",
+   "slug": "mudhole"
+  },
+  {
+   "name": "Degloor",
+   "slug": "degloor"
+  },
+  {
+   "name": "Biloli",
+   "slug": "biloli"
+  },
+  {
+   "name": "Dharmabad",
+   "slug": "dharmabad"
+  },
+  {
+   "name": "Madnur",
+   "slug": "madnur"
+  },
+  {
+   "name": "Pitlam",
+   "slug": "pitlam"
+  },
+  {
+   "name": "Kotgiri",
+   "slug": "kotgiri"
+  },
+  {
+   "name": "Yedpally",
+   "slug": "yedpally"
+  }
+ ],
+ "bhongir": [
+  {
+   "name": "Yadagirigutta",
+   "slug": "yadagirigutta"
+  },
+  {
+   "name": "Alair",
+   "slug": "alair"
+  },
+  {
+   "name": "Choutuppal",
+   "slug": "choutuppal"
+  },
+  {
+   "name": "Jangaon",
+   "slug": "jangaon"
+  },
+  {
+   "name": "Ghatkesar",
+   "slug": "ghatkesar"
+  },
+  {
+   "name": "Secunderabad",
+   "slug": "secunderabad"
+  },
+  {
+   "name": "Ibrahimpatnam",
+   "slug": "ibrahimpatnam"
+  },
+  {
+   "name": "Gajwel",
+   "slug": "gajwel"
+  },
+  {
+   "name": "Nakrekal",
+   "slug": "nakrekal"
+  },
+  {
+   "name": "Station Ghanpur",
+   "slug": "station-ghanpur"
+  },
+  {
+   "name": "Cherial",
+   "slug": "cherial"
+  },
+  {
+   "name": "Pochampally",
+   "slug": "pochampally"
+  },
+  {
+   "name": "Valigonda",
+   "slug": "valigonda"
+  },
+  {
+   "name": "Motakondur",
+   "slug": "motakondur"
+  },
+  {
+   "name": "Atmakur (M)",
+   "slug": "atmakur-m"
+  }
+ ],
+ "chennai": [
+  {
+   "name": "Avadi",
+   "slug": "avadi"
+  },
+  {
+   "name": "Poonamallee",
+   "slug": "poonamallee"
+  },
+  {
+   "name": "Tambaram",
+   "slug": "tambaram"
+  },
+  {
+   "name": "Ambattur",
+   "slug": "ambattur"
+  },
+  {
+   "name": "Sriperumbudur",
+   "slug": "sriperumbudur"
+  },
+  {
+   "name": "Tiruvallur",
+   "slug": "tiruvallur"
+  },
+  {
+   "name": "Gummidipoondi",
+   "slug": "gummidipoondi"
+  },
+  {
+   "name": "Ponneri",
+   "slug": "ponneri"
+  },
+  {
+   "name": "Uthukottai",
+   "slug": "uthukottai"
+  },
+  {
+   "name": "Tiruttani",
+   "slug": "tiruttani"
+  },
+  {
+   "name": "Minjur",
+   "slug": "minjur"
+  },
+  {
+   "name": "Redhills",
+   "slug": "redhills"
+  },
+  {
+   "name": "Sholavaram",
+   "slug": "sholavaram"
+  },
+  {
+   "name": "Madhavaram",
+   "slug": "madhavaram"
+  },
+  {
+   "name": "Chromepet",
+   "slug": "chromepet"
+  }
+ ],
+ "coimbatore": [
+  {
+   "name": "Pollachi",
+   "slug": "pollachi"
+  },
+  {
+   "name": "Mettupalayam",
+   "slug": "mettupalayam"
+  },
+  {
+   "name": "Valparai",
+   "slug": "valparai"
+  },
+  {
+   "name": "Udumalaipettai",
+   "slug": "udumalaipettai"
+  },
+  {
+   "name": "Sulur",
+   "slug": "sulur"
+  },
+  {
+   "name": "Thudiyalur",
+   "slug": "thudiyalur"
+  },
+  {
+   "name": "Vadavalli",
+   "slug": "vadavalli"
+  },
+  {
+   "name": "Kinathukadavu",
+   "slug": "kinathukadavu"
+  },
+  {
+   "name": "Karumathampatti",
+   "slug": "karumathampatti"
+  },
+  {
+   "name": "Annur",
+   "slug": "annur"
+  },
+  {
+   "name": "Perianaickenpalayam",
+   "slug": "perianaickenpalayam"
+  },
+  {
+   "name": "Ooty",
+   "slug": "ooty"
+  },
+  {
+   "name": "Coonoor",
+   "slug": "coonoor"
+  },
+  {
+   "name": "Kotagiri",
+   "slug": "kotagiri"
+  },
+  {
+   "name": "Palladam",
+   "slug": "palladam"
+  }
+ ],
+ "madurai": [
+  {
+   "name": "Melur",
+   "slug": "melur"
+  },
+  {
+   "name": "Thirumangalam",
+   "slug": "thirumangalam"
+  },
+  {
+   "name": "Usilampatti",
+   "slug": "usilampatti"
+  },
+  {
+   "name": "Sholavandan",
+   "slug": "sholavandan"
+  },
+  {
+   "name": "Vadipatti",
+   "slug": "vadipatti"
+  },
+  {
+   "name": "Alanganallur",
+   "slug": "alanganallur"
+  },
+  {
+   "name": "Thirunagar",
+   "slug": "thirunagar"
+  },
+  {
+   "name": "Othakadai",
+   "slug": "othakadai"
+  },
+  {
+   "name": "Chekkanurani",
+   "slug": "chekkanurani"
+  },
+  {
+   "name": "Kariapatti",
+   "slug": "kariapatti"
+  },
+  {
+   "name": "Aruppukottai",
+   "slug": "aruppukottai"
+  },
+  {
+   "name": "Tiruppuvanam",
+   "slug": "tiruppuvanam"
+  },
+  {
+   "name": "Sivaganga",
+   "slug": "sivaganga"
+  },
+  {
+   "name": "Manamadurai",
+   "slug": "manamadurai"
+  },
+  {
+   "name": "Nattam",
+   "slug": "nattam"
+  }
+ ],
+ "tiruchirappalli": [
+  {
+   "name": "Srirangam",
+   "slug": "srirangam"
+  },
+  {
+   "name": "Thiruverumbur",
+   "slug": "thiruverumbur"
+  },
+  {
+   "name": "Lalgudi",
+   "slug": "lalgudi"
+  },
+  {
+   "name": "Manapparai",
+   "slug": "manapparai"
+  },
+  {
+   "name": "Thuraiyur",
+   "slug": "thuraiyur"
+  },
+  {
+   "name": "Musiri",
+   "slug": "musiri"
+  },
+  {
+   "name": "Kulithalai",
+   "slug": "kulithalai"
+  },
+  {
+   "name": "Pullambadi",
+   "slug": "pullambadi"
+  },
+  {
+   "name": "Jeeyapuram",
+   "slug": "jeeyapuram"
+  },
+  {
+   "name": "Navalpattu",
+   "slug": "navalpattu"
+  },
+  {
+   "name": "Kattur",
+   "slug": "kattur"
+  },
+  {
+   "name": "TVS Tolgate",
+   "slug": "tvs-tolgate"
+  },
+  {
+   "name": "Perambalur",
+   "slug": "perambalur"
+  },
+  {
+   "name": "Ariyalur",
+   "slug": "ariyalur"
+  },
+  {
+   "name": "Uppiliapuram",
+   "slug": "uppiliapuram"
+  }
+ ],
+ "tiruppur": [
+  {
+   "name": "Palladam",
+   "slug": "palladam"
+  },
+  {
+   "name": "Kangeyam",
+   "slug": "kangeyam"
+  },
+  {
+   "name": "Dharapuram",
+   "slug": "dharapuram"
+  },
+  {
+   "name": "Avinashi",
+   "slug": "avinashi"
+  },
+  {
+   "name": "Udumalaipettai",
+   "slug": "udumalaipettai"
+  },
+  {
+   "name": "Vellakoil",
+   "slug": "vellakoil"
+  },
+  {
+   "name": "Uthukuli",
+   "slug": "uthukuli"
+  },
+  {
+   "name": "Perumanallur",
+   "slug": "perumanallur"
+  },
+  {
+   "name": "Kunmathur",
+   "slug": "kunmathur"
+  },
+  {
+   "name": "Madathukulam",
+   "slug": "madathukulam"
+  },
+  {
+   "name": "Mulanur",
+   "slug": "mulanur"
+  },
+  {
+   "name": "Nallur",
+   "slug": "nallur"
+  },
+  {
+   "name": "Pongalur",
+   "slug": "pongalur"
+  },
+  {
+   "name": "Cheyur",
+   "slug": "cheyur"
+  },
+  {
+   "name": "Muthur",
+   "slug": "muthur"
+  }
+ ],
+ "salem": [
+  {
+   "name": "Attur",
+   "slug": "attur"
+  },
+  {
+   "name": "Mettur",
+   "slug": "mettur"
+  },
+  {
+   "name": "Omalur",
+   "slug": "omalur"
+  },
+  {
+   "name": "Edappadi",
+   "slug": "edappadi"
+  },
+  {
+   "name": "Sankari",
+   "slug": "sankari"
+  },
+  {
+   "name": "Rasipuram",
+   "slug": "rasipuram"
+  },
+  {
+   "name": "Elampillai",
+   "slug": "elampillai"
+  },
+  {
+   "name": "Valapady",
+   "slug": "valapady"
+  },
+  {
+   "name": "Jalakandapuram",
+   "slug": "jalakandapuram"
+  },
+  {
+   "name": "Mecheri",
+   "slug": "mecheri"
+  },
+  {
+   "name": "Tharamangalam",
+   "slug": "tharamangalam"
+  },
+  {
+   "name": "Ayothiyapattinam",
+   "slug": "ayothiyapattinam"
+  },
+  {
+   "name": "Yercaud",
+   "slug": "yercaud"
+  },
+  {
+   "name": "Kolathur",
+   "slug": "kolathur"
+  },
+  {
+   "name": "Konganapuram",
+   "slug": "konganapuram"
+  }
+ ],
+ "tirunelveli": [
+  {
+   "name": "Palayamkottai",
+   "slug": "palayamkottai"
+  },
+  {
+   "name": "Ambasamudram",
+   "slug": "ambasamudram"
+  },
+  {
+   "name": "Tenkasi",
+   "slug": "tenkasi"
+  },
+  {
+   "name": "Sankarankovil",
+   "slug": "sankarankovil"
+  },
+  {
+   "name": "Alangulam",
+   "slug": "alangulam"
+  },
+  {
+   "name": "Cheranmahadevi",
+   "slug": "cheranmahadevi"
+  },
+  {
+   "name": "Valliyur",
+   "slug": "valliyur"
+  },
+  {
+   "name": "Nanguneri",
+   "slug": "nanguneri"
+  },
+  {
+   "name": "Kalakkad",
+   "slug": "kalakkad"
+  },
+  {
+   "name": "Radhapuram",
+   "slug": "radhapuram"
+  },
+  {
+   "name": "Tisayanvilai",
+   "slug": "tisayanvilai"
+  },
+  {
+   "name": "Shenkottai",
+   "slug": "shenkottai"
+  },
+  {
+   "name": "Kadayanallur",
+   "slug": "kadayanallur"
+  },
+  {
+   "name": "Puliyangudi",
+   "slug": "puliyangudi"
+  },
+  {
+   "name": "Surandai",
+   "slug": "surandai"
+  }
+ ],
+ "vellore": [
+  {
+   "name": "Katpadi",
+   "slug": "katpadi"
+  },
+  {
+   "name": "Ranipet",
+   "slug": "ranipet"
+  },
+  {
+   "name": "Arcot",
+   "slug": "arcot"
+  },
+  {
+   "name": "Walajapet",
+   "slug": "walajapet"
+  },
+  {
+   "name": "Ambur",
+   "slug": "ambur"
+  },
+  {
+   "name": "Vaniyambadi",
+   "slug": "vaniyambadi"
+  },
+  {
+   "name": "Gudiyatham",
+   "slug": "gudiyatham"
+  },
+  {
+   "name": "Pernambut",
+   "slug": "pernambut"
+  },
+  {
+   "name": "Sholinghur",
+   "slug": "sholinghur"
+  },
+  {
+   "name": "Jolarpettai",
+   "slug": "jolarpettai"
+  },
+  {
+   "name": "Yelagiri",
+   "slug": "yelagiri"
+  },
+  {
+   "name": "Arani",
+   "slug": "arani"
+  },
+  {
+   "name": "Odugathur",
+   "slug": "odugathur"
+  },
+  {
+   "name": "Pallikonda",
+   "slug": "pallikonda"
+  },
+  {
+   "name": "Melvisharam",
+   "slug": "melvisharam"
+  }
+ ],
+ "thoothukudi": [
+  {
+   "name": "Kovilpatti",
+   "slug": "kovilpatti"
+  },
+  {
+   "name": "Tiruchendur",
+   "slug": "tiruchendur"
+  },
+  {
+   "name": "Vilathikulam",
+   "slug": "vilathikulam"
+  },
+  {
+   "name": "Ottapidaram",
+   "slug": "ottapidaram"
+  },
+  {
+   "name": "Sattankulam",
+   "slug": "sattankulam"
+  },
+  {
+   "name": "Srivaikuntam",
+   "slug": "srivaikuntam"
+  },
+  {
+   "name": "Kayalpattinam",
+   "slug": "kayalpattinam"
+  },
+  {
+   "name": "Nazareth",
+   "slug": "nazareth"
+  },
+  {
+   "name": "Udangudi",
+   "slug": "udangudi"
+  },
+  {
+   "name": "Authoor",
+   "slug": "authoor"
+  },
+  {
+   "name": "Ettayapuram",
+   "slug": "ettayapuram"
+  },
+  {
+   "name": "Kalugumalai",
+   "slug": "kalugumalai"
+  },
+  {
+   "name": "Meelavittan",
+   "slug": "meelavittan"
+  },
+  {
+   "name": "Sawyerpuram",
+   "slug": "sawyerpuram"
+  },
+  {
+   "name": "Spic Nagar",
+   "slug": "spic-nagar"
+  }
+ ],
+ "erode": [
+  {
+   "name": "Gobichettipalayam",
+   "slug": "gobichettipalayam"
+  },
+  {
+   "name": "Bhavani",
+   "slug": "bhavani"
+  },
+  {
+   "name": "Perundurai",
+   "slug": "perundurai"
+  },
+  {
+   "name": "Kodumudi",
+   "slug": "kodumudi"
+  },
+  {
+   "name": "Anthiyur",
+   "slug": "anthiyur"
+  },
+  {
+   "name": "Sathyamangalam",
+   "slug": "sathyamangalam"
+  },
+  {
+   "name": "Chennimalai",
+   "slug": "chennimalai"
+  },
+  {
+   "name": "Chithode",
+   "slug": "chithode"
+  },
+  {
+   "name": "Modachur",
+   "slug": "modachur"
+  },
+  {
+   "name": "Kavindapadi",
+   "slug": "kavindapadi"
+  },
+  {
+   "name": "Nambiyur",
+   "slug": "nambiyur"
+  },
+  {
+   "name": "Appakudal",
+   "slug": "appakudal"
+  },
+  {
+   "name": "Komarapalayam",
+   "slug": "komarapalayam"
+  },
+  {
+   "name": "Pallipalayam",
+   "slug": "pallipalayam"
+  },
+  {
+   "name": "Thalavadi",
+   "slug": "thalavadi"
+  }
+ ],
+ "thanjavur": [
+  {
+   "name": "Pattukottai",
+   "slug": "pattukottai"
+  },
+  {
+   "name": "Orathanadu",
+   "slug": "orathanadu"
+  },
+  {
+   "name": "Thiruvaiyaru",
+   "slug": "thiruvaiyaru"
+  },
+  {
+   "name": "Papanasam",
+   "slug": "papanasam"
+  },
+  {
+   "name": "Peravurani",
+   "slug": "peravurani"
+  },
+  {
+   "name": "Budalur",
+   "slug": "budalur"
+  },
+  {
+   "name": "Ammapettai",
+   "slug": "ammapettai"
+  },
+  {
+   "name": "Vallam",
+   "slug": "vallam"
+  },
+  {
+   "name": "Thirukattupalli",
+   "slug": "thirukattupalli"
+  },
+  {
+   "name": "Madukkur",
+   "slug": "madukkur"
+  },
+  {
+   "name": "Sengipatti",
+   "slug": "sengipatti"
+  },
+  {
+   "name": "Adirampattinam",
+   "slug": "adirampattinam"
+  },
+  {
+   "name": "Karambakudi",
+   "slug": "karambakudi"
+  },
+  {
+   "name": "Gandarvakottai",
+   "slug": "gandarvakottai"
+  },
+  {
+   "name": "Alangudi",
+   "slug": "alangudi"
+  }
+ ],
+ "dindigul": [
+  {
+   "name": "Palani",
+   "slug": "palani"
+  },
+  {
+   "name": "Kodaikanal",
+   "slug": "kodaikanal"
+  },
+  {
+   "name": "Oddanchatram",
+   "slug": "oddanchatram"
+  },
+  {
+   "name": "Vedasandur",
+   "slug": "vedasandur"
+  },
+  {
+   "name": "Nilakottai",
+   "slug": "nilakottai"
+  },
+  {
+   "name": "Natham",
+   "slug": "natham"
+  },
+  {
+   "name": "Batlagundu",
+   "slug": "batlagundu"
+  },
+  {
+   "name": "Chinnalapatti",
+   "slug": "chinnalapatti"
+  },
+  {
+   "name": "Kannivadi",
+   "slug": "kannivadi"
+  },
+  {
+   "name": "Ayakudi",
+   "slug": "ayakudi"
+  },
+  {
+   "name": "Semmpatti",
+   "slug": "semmpatti"
+  },
+  {
+   "name": "Ammainaickanur",
+   "slug": "ammainaickanur"
+  },
+  {
+   "name": "Eriodu",
+   "slug": "eriodu"
+  },
+  {
+   "name": "Gopalpatti",
+   "slug": "gopalpatti"
+  },
+  {
+   "name": "Vadamadurai",
+   "slug": "vadamadurai"
+  }
+ ],
+ "nagercoil": [
+  {
+   "name": "Kanyakumari",
+   "slug": "kanyakumari"
+  },
+  {
+   "name": "Thuckalay",
+   "slug": "thuckalay"
+  },
+  {
+   "name": "Marthandam",
+   "slug": "marthandam"
+  },
+  {
+   "name": "Colachel",
+   "slug": "colachel"
+  },
+  {
+   "name": "Eraniel",
+   "slug": "eraniel"
+  },
+  {
+   "name": "Suchindram",
+   "slug": "suchindram"
+  },
+  {
+   "name": "Rajakkamangalam",
+   "slug": "rajakkamangalam"
+  },
+  {
+   "name": "Boothapandi",
+   "slug": "boothapandi"
+  },
+  {
+   "name": "Azhagappapuram",
+   "slug": "azhagappapuram"
+  },
+  {
+   "name": "Karungal",
+   "slug": "karungal"
+  },
+  {
+   "name": "Kulasekharam",
+   "slug": "kulasekharam"
+  },
+  {
+   "name": "Kaliyakkavilai",
+   "slug": "kaliyakkavilai"
+  },
+  {
+   "name": "Thingalnagar",
+   "slug": "thingalnagar"
+  },
+  {
+   "name": "Mondaymarket",
+   "slug": "mondaymarket"
+  },
+  {
+   "name": "Agastheeswaram",
+   "slug": "agastheeswaram"
+  }
+ ],
+ "hosur": [
+  {
+   "name": "Krishnagiri",
+   "slug": "krishnagiri"
+  },
+  {
+   "name": "Denkanikottai",
+   "slug": "denkanikottai"
+  },
+  {
+   "name": "Thally",
+   "slug": "thally"
+  },
+  {
+   "name": "Shoolagiri",
+   "slug": "shoolagiri"
+  },
+  {
+   "name": "Kelamangalam",
+   "slug": "kelamangalam"
+  },
+  {
+   "name": "Anchetty",
+   "slug": "anchetty"
+  },
+  {
+   "name": "Bagalur",
+   "slug": "bagalur"
+  },
+  {
+   "name": "Rayakottai",
+   "slug": "rayakottai"
+  },
+  {
+   "name": "Mathigiri",
+   "slug": "mathigiri"
+  },
+  {
+   "name": "Berigai",
+   "slug": "berigai"
+  },
+  {
+   "name": "Uddanapalli",
+   "slug": "uddanapalli"
+  },
+  {
+   "name": "Moranapalli",
+   "slug": "moranapalli"
+  },
+  {
+   "name": "Alasanatham",
+   "slug": "alasanatham"
+  },
+  {
+   "name": "Thorapalli",
+   "slug": "thorapalli"
+  },
+  {
+   "name": "Kamandoddi",
+   "slug": "kamandoddi"
+  }
+ ],
+ "cuddalore": [
+  {
+   "name": "Chidambaram",
+   "slug": "chidambaram"
+  },
+  {
+   "name": "Panruti",
+   "slug": "panruti"
+  },
+  {
+   "name": "Neyveli",
+   "slug": "neyveli"
+  },
+  {
+   "name": "Vadalur",
+   "slug": "vadalur"
+  },
+  {
+   "name": "Virudhachalam",
+   "slug": "virudhachalam"
+  },
+  {
+   "name": "Kurinjipadi",
+   "slug": "kurinjipadi"
+  },
+  {
+   "name": "Kattumannarkoil",
+   "slug": "kattumannarkoil"
+  },
+  {
+   "name": "Bhuvanagiri",
+   "slug": "bhuvanagiri"
+  },
+  {
+   "name": "Nellikuppam",
+   "slug": "nellikuppam"
+  },
+  {
+   "name": "Parangipettai",
+   "slug": "parangipettai"
+  },
+  {
+   "name": "Puducherry",
+   "slug": "puducherry"
+  },
+  {
+   "name": "Villupuram",
+   "slug": "villupuram"
+  },
+  {
+   "name": "Tindivanam",
+   "slug": "tindivanam"
+  },
+  {
+   "name": "Vikravandi",
+   "slug": "vikravandi"
+  },
+  {
+   "name": "Valavanur",
+   "slug": "valavanur"
+  }
+ ],
+ "kanchipuram": [
+  {
+   "name": "Sriperumbudur",
+   "slug": "sriperumbudur"
+  },
+  {
+   "name": "Walajabad",
+   "slug": "walajabad"
+  },
+  {
+   "name": "Uthiramerur",
+   "slug": "uthiramerur"
+  },
+  {
+   "name": "Oragadam",
+   "slug": "oragadam"
+  },
+  {
+   "name": "Chengalpattu",
+   "slug": "chengalpattu"
+  },
+  {
+   "name": "Maduranthakam",
+   "slug": "maduranthakam"
+  },
+  {
+   "name": "Cheyyar",
+   "slug": "cheyyar"
+  },
+  {
+   "name": "Vandavasi",
+   "slug": "vandavasi"
+  },
+  {
+   "name": "Kalpakkam",
+   "slug": "kalpakkam"
+  },
+  {
+   "name": "Mahabalipuram",
+   "slug": "mahabalipuram"
+  },
+  {
+   "name": "Sunkuvarchatram",
+   "slug": "sunkuvarchatram"
+  },
+  {
+   "name": "Tambaram (Rural)",
+   "slug": "tambaram-rural"
+  },
+  {
+   "name": "Padappai",
+   "slug": "padappai"
+  },
+  {
+   "name": "Mudichur",
+   "slug": "mudichur"
+  },
+  {
+   "name": "Sunguvarchatram",
+   "slug": "sunguvarchatram"
+  }
+ ],
+ "tiruvannamalai": [
+  {
+   "name": "Polur",
+   "slug": "polur"
+  },
+  {
+   "name": "Chengam",
+   "slug": "chengam"
+  },
+  {
+   "name": "Arani",
+   "slug": "arani"
+  },
+  {
+   "name": "Cheyyar",
+   "slug": "cheyyar"
+  },
+  {
+   "name": "Vandavasi",
+   "slug": "vandavasi"
+  },
+  {
+   "name": "Kalasapakkam",
+   "slug": "kalasapakkam"
+  },
+  {
+   "name": "Thandarampattu",
+   "slug": "thandarampattu"
+  },
+  {
+   "name": "Kilpennathur",
+   "slug": "kilpennathur"
+  },
+  {
+   "name": "Chetpet",
+   "slug": "chetpet"
+  },
+  {
+   "name": "Peranamallur",
+   "slug": "peranamallur"
+  },
+  {
+   "name": "Desur",
+   "slug": "desur"
+  },
+  {
+   "name": "Kannamangalam",
+   "slug": "kannamangalam"
+  },
+  {
+   "name": "Devikapuram",
+   "slug": "devikapuram"
+  },
+  {
+   "name": "Sathanur Dam",
+   "slug": "sathanur-dam"
+  },
+  {
+   "name": "Vettavalam",
+   "slug": "vettavalam"
+  }
+ ],
+ "kumbakonam": [
+  {
+   "name": "Swamimalai",
+   "slug": "swamimalai"
+  },
+  {
+   "name": "Darasuram",
+   "slug": "darasuram"
+  },
+  {
+   "name": "Thiruvidaimarudur",
+   "slug": "thiruvidaimarudur"
+  },
+  {
+   "name": "Papanasam",
+   "slug": "papanasam"
+  },
+  {
+   "name": "Thirunageswaram",
+   "slug": "thirunageswaram"
+  },
+  {
+   "name": "Mayiladuthurai",
+   "slug": "mayiladuthurai"
+  },
+  {
+   "name": "Sirkazhi",
+   "slug": "sirkazhi"
+  },
+  {
+   "name": "Vaitheeswarankoil",
+   "slug": "vaitheeswarankoil"
+  },
+  {
+   "name": "Jayankondam",
+   "slug": "jayankondam"
+  },
+  {
+   "name": "Tiruvarur",
+   "slug": "tiruvarur"
+  },
+  {
+   "name": "Mannargudi",
+   "slug": "mannargudi"
+  },
+  {
+   "name": "Nannilam",
+   "slug": "nannilam"
+  },
+  {
+   "name": "Kodavasal",
+   "slug": "kodavasal"
+  },
+  {
+   "name": "Valangaiman",
+   "slug": "valangaiman"
+  },
+  {
+   "name": "Thirupanandal",
+   "slug": "thirupanandal"
+  }
+ ],
+ "karur": [
+  {
+   "name": "Kulithalai",
+   "slug": "kulithalai"
+  },
+  {
+   "name": "Pallapatti",
+   "slug": "pallapatti"
+  },
+  {
+   "name": "Velayuthampalayam",
+   "slug": "velayuthampalayam"
+  },
+  {
+   "name": "Pugalur",
+   "slug": "pugalur"
+  },
+  {
+   "name": "Aravakurichi",
+   "slug": "aravakurichi"
+  },
+  {
+   "name": "Krishnarayapuram",
+   "slug": "krishnarayapuram"
+  },
+  {
+   "name": "Kaniyur",
+   "slug": "kaniyur"
+  },
+  {
+   "name": "Paramathi",
+   "slug": "paramathi"
+  },
+  {
+   "name": "Velur (Namakkal)",
+   "slug": "velur-namakkal"
+  },
+  {
+   "name": "Mohanur",
+   "slug": "mohanur"
+  },
+  {
+   "name": "Musiri",
+   "slug": "musiri"
+  },
+  {
+   "name": "Thogaimalai",
+   "slug": "thogaimalai"
+  },
+  {
+   "name": "Mayanur",
+   "slug": "mayanur"
+  },
+  {
+   "name": "Chinnadharapuram",
+   "slug": "chinnadharapuram"
+  },
+  {
+   "name": "Panchamadadevi",
+   "slug": "panchamadadevi"
+  }
+ ],
+ "sivakasi": [
+  {
+   "name": "Virudhunagar",
+   "slug": "virudhunagar"
+  },
+  {
+   "name": "Sattur",
+   "slug": "sattur"
+  },
+  {
+   "name": "Srivilliputhur",
+   "slug": "srivilliputhur"
+  },
+  {
+   "name": "Rajapalayam",
+   "slug": "rajapalayam"
+  },
+  {
+   "name": "Thiruthangal",
+   "slug": "thiruthangal"
+  },
+  {
+   "name": "Vembakottai",
+   "slug": "vembakottai"
+  },
+  {
+   "name": "Watrap",
+   "slug": "watrap"
+  },
+  {
+   "name": "Elayirampannai",
+   "slug": "elayirampannai"
+  },
+  {
+   "name": "Mamsapuram",
+   "slug": "mamsapuram"
+  },
+  {
+   "name": "Seithur",
+   "slug": "seithur"
+  },
+  {
+   "name": "Alangulam (Virudhunagar)",
+   "slug": "alangulam-virudhunagar"
+  },
+  {
+   "name": "Malli",
+   "slug": "malli"
+  },
+  {
+   "name": "Paneerpatty",
+   "slug": "paneerpatty"
+  },
+  {
+   "name": "Thayilpatti",
+   "slug": "thayilpatti"
+  },
+  {
+   "name": "Erichanatham",
+   "slug": "erichanatham"
+  }
+ ],
+ "bengaluru": [
+  {
+   "name": "Yelahanka",
+   "slug": "yelahanka"
+  },
+  {
+   "name": "Whitefield",
+   "slug": "whitefield"
+  },
+  {
+   "name": "Electronic City",
+   "slug": "electronic-city"
+  },
+  {
+   "name": "Kengeri",
+   "slug": "kengeri"
+  },
+  {
+   "name": "Devanahalli",
+   "slug": "devanahalli"
+  },
+  {
+   "name": "Nelamangala",
+   "slug": "nelamangala"
+  },
+  {
+   "name": "Doddaballapura",
+   "slug": "doddaballapura"
+  },
+  {
+   "name": "Hoskote",
+   "slug": "hoskote"
+  },
+  {
+   "name": "Anekal",
+   "slug": "anekal"
+  },
+  {
+   "name": "Ramanagara",
+   "slug": "ramanagara"
+  },
+  {
+   "name": "Channapatna",
+   "slug": "channapatna"
+  },
+  {
+   "name": "Magadi",
+   "slug": "magadi"
+  },
+  {
+   "name": "Kanakapura",
+   "slug": "kanakapura"
+  },
+  {
+   "name": "Chikkaballapur",
+   "slug": "chikkaballapur"
+  },
+  {
+   "name": "Malur",
+   "slug": "malur"
+  }
+ ],
+ "mysuru": [
+  {
+   "name": "Srirangapatna",
+   "slug": "srirangapatna"
+  },
+  {
+   "name": "Nanjangud",
+   "slug": "nanjangud"
+  },
+  {
+   "name": "Hunsur",
+   "slug": "hunsur"
+  },
+  {
+   "name": "T.Narasipura",
+   "slug": "t-narasipura"
+  },
+  {
+   "name": "K.R.Nagara",
+   "slug": "k-r-nagara"
+  },
+  {
+   "name": "Bannur",
+   "slug": "bannur"
+  },
+  {
+   "name": "Halgur",
+   "slug": "halgur"
+  },
+  {
+   "name": "Malavalli",
+   "slug": "malavalli"
+  },
+  {
+   "name": "Pandavapura",
+   "slug": "pandavapura"
+  },
+  {
+   "name": "Nagamangala",
+   "slug": "nagamangala"
+  },
+  {
+   "name": "Chamarajanagar",
+   "slug": "chamarajanagar"
+  },
+  {
+   "name": "Gundlupet",
+   "slug": "gundlupet"
+  },
+  {
+   "name": "Kollegal",
+   "slug": "kollegal"
+  },
+  {
+   "name": "Yelandur",
+   "slug": "yelandur"
+  },
+  {
+   "name": "Periyapatna",
+   "slug": "periyapatna"
+  }
+ ],
+ "hubballi": [
+  {
+   "name": "Dharwad",
+   "slug": "dharwad"
+  },
+  {
+   "name": "Navalgund",
+   "slug": "navalgund"
+  },
+  {
+   "name": "Kalghatgi",
+   "slug": "kalghatgi"
+  },
+  {
+   "name": "Kundgol",
+   "slug": "kundgol"
+  },
+  {
+   "name": "Shiggaon",
+   "slug": "shiggaon"
+  },
+  {
+   "name": "Savanur",
+   "slug": "savanur"
+  },
+  {
+   "name": "Lakshmeshwar",
+   "slug": "lakshmeshwar"
+  },
+  {
+   "name": "Nargund",
+   "slug": "nargund"
+  },
+  {
+   "name": "Annigeri",
+   "slug": "annigeri"
+  },
+  {
+   "name": "Hebsur",
+   "slug": "hebsur"
+  },
+  {
+   "name": "Alnavar",
+   "slug": "alnavar"
+  },
+  {
+   "name": "Haliyal",
+   "slug": "haliyal"
+  },
+  {
+   "name": "Yelburga",
+   "slug": "yelburga"
+  },
+  {
+   "name": "Mundgod",
+   "slug": "mundgod"
+  },
+  {
+   "name": "Haveri",
+   "slug": "haveri"
+  }
+ ],
+ "mangaluru": [
+  {
+   "name": "Surathkal",
+   "slug": "surathkal"
+  },
+  {
+   "name": "Ullal",
+   "slug": "ullal"
+  },
+  {
+   "name": "Bantwal",
+   "slug": "bantwal"
+  },
+  {
+   "name": "Puttur",
+   "slug": "puttur"
+  },
+  {
+   "name": "Sullia",
+   "slug": "sullia"
+  },
+  {
+   "name": "Belthangady",
+   "slug": "belthangady"
+  },
+  {
+   "name": "Moodabidri",
+   "slug": "moodabidri"
+  },
+  {
+   "name": "Mulki",
+   "slug": "mulki"
+  },
+  {
+   "name": "Kinnigoli",
+   "slug": "kinnigoli"
+  },
+  {
+   "name": "Vitla",
+   "slug": "vitla"
+  },
+  {
+   "name": "Bajpe",
+   "slug": "bajpe"
+  },
+  {
+   "name": "Dharmasthala",
+   "slug": "dharmasthala"
+  },
+  {
+   "name": "Subramanya",
+   "slug": "subramanya"
+  },
+  {
+   "name": "Manjeshwar",
+   "slug": "manjeshwar"
+  },
+  {
+   "name": "Kasaragod",
+   "slug": "kasaragod"
+  }
+ ],
+ "belagavi": [
+  {
+   "name": "Khanapur",
+   "slug": "khanapur"
+  },
+  {
+   "name": "Bailhongal",
+   "slug": "bailhongal"
+  },
+  {
+   "name": "Saundatti",
+   "slug": "saundatti"
+  },
+  {
+   "name": "Gokak",
+   "slug": "gokak"
+  },
+  {
+   "name": "Hukkeri",
+   "slug": "hukkeri"
+  },
+  {
+   "name": "Chikkodi",
+   "slug": "chikkodi"
+  },
+  {
+   "name": "Nipani",
+   "slug": "nipani"
+  },
+  {
+   "name": "Raybag",
+   "slug": "raybag"
+  },
+  {
+   "name": "Athani",
+   "slug": "athani"
+  },
+  {
+   "name": "Ramdurg",
+   "slug": "ramdurg"
+  },
+  {
+   "name": "Kittur",
+   "slug": "kittur"
+  },
+  {
+   "name": "Yamkanmardi",
+   "slug": "yamkanmardi"
+  },
+  {
+   "name": "Londa",
+   "slug": "londa"
+  },
+  {
+   "name": "Chandgad",
+   "slug": "chandgad"
+  },
+  {
+   "name": "Gadhinglaj",
+   "slug": "gadhinglaj"
+  }
+ ],
+ "kalaburagi": [
+  {
+   "name": "Aland",
+   "slug": "aland"
+  },
+  {
+   "name": "Afzalpur",
+   "slug": "afzalpur"
+  },
+  {
+   "name": "Jevargi",
+   "slug": "jevargi"
+  },
+  {
+   "name": "Chittapur",
+   "slug": "chittapur"
+  },
+  {
+   "name": "Sedam",
+   "slug": "sedam"
+  },
+  {
+   "name": "Chincholi",
+   "slug": "chincholi"
+  },
+  {
+   "name": "Shahabad",
+   "slug": "shahabad"
+  },
+  {
+   "name": "Wadi",
+   "slug": "wadi"
+  },
+  {
+   "name": "Mahagaon",
+   "slug": "mahagaon"
+  },
+  {
+   "name": "Homnabad",
+   "slug": "homnabad"
+  },
+  {
+   "name": "Shahpur",
+   "slug": "shahpur"
+  },
+  {
+   "name": "Yadgir",
+   "slug": "yadgir"
+  },
+  {
+   "name": "Gurmitkal",
+   "slug": "gurmitkal"
+  },
+  {
+   "name": "Omerga",
+   "slug": "omerga"
+  },
+  {
+   "name": "Basavakalyan",
+   "slug": "basavakalyan"
+  }
+ ],
+ "davanagere": [
+  {
+   "name": "Harihar",
+   "slug": "harihar"
+  },
+  {
+   "name": "Harihara Rural",
+   "slug": "harihara-rural"
+  },
+  {
+   "name": "Jagalur",
+   "slug": "jagalur"
+  },
+  {
+   "name": "Channagiri",
+   "slug": "channagiri"
+  },
+  {
+   "name": "Honnali",
+   "slug": "honnali"
+  },
+  {
+   "name": "Harapanahalli",
+   "slug": "harapanahalli"
+  },
+  {
+   "name": "Hoovina Hadagali",
+   "slug": "hoovina-hadagali"
+  },
+  {
+   "name": "Ranebennur",
+   "slug": "ranebennur"
+  },
+  {
+   "name": "Shikaripura",
+   "slug": "shikaripura"
+  },
+  {
+   "name": "Shamanur",
+   "slug": "shamanur"
+  },
+  {
+   "name": "Malebennur",
+   "slug": "malebennur"
+  },
+  {
+   "name": "Anaji",
+   "slug": "anaji"
+  },
+  {
+   "name": "Mayakonda",
+   "slug": "mayakonda"
+  },
+  {
+   "name": "Holalkere",
+   "slug": "holalkere"
+  },
+  {
+   "name": "Bharamasagara",
+   "slug": "bharamasagara"
+  }
+ ],
+ "ballari": [
+  {
+   "name": "Siruguppa",
+   "slug": "siruguppa"
+  },
+  {
+   "name": "Sandur",
+   "slug": "sandur"
+  },
+  {
+   "name": "Kudligi",
+   "slug": "kudligi"
+  },
+  {
+   "name": "Kampli",
+   "slug": "kampli"
+  },
+  {
+   "name": "Kurugodu",
+   "slug": "kurugodu"
+  },
+  {
+   "name": "Tekkalakote",
+   "slug": "tekkalakote"
+  },
+  {
+   "name": "Moka",
+   "slug": "moka"
+  },
+  {
+   "name": "Toranagallu",
+   "slug": "toranagallu"
+  },
+  {
+   "name": "Rayadurgam",
+   "slug": "rayadurgam"
+  },
+  {
+   "name": "Kanekal",
+   "slug": "kanekal"
+  },
+  {
+   "name": "Adoni",
+   "slug": "adoni"
+  },
+  {
+   "name": "Alur (Kurnool)",
+   "slug": "alur-kurnool"
+  },
+  {
+   "name": "Halaharvi",
+   "slug": "halaharvi"
+  },
+  {
+   "name": "Molakalmuru",
+   "slug": "molakalmuru"
+  },
+  {
+   "name": "Chellakere",
+   "slug": "chellakere"
+  }
+ ],
+ "vijayapura": [
+  {
+   "name": "Indi",
+   "slug": "indi"
+  },
+  {
+   "name": "Sindagi",
+   "slug": "sindagi"
+  },
+  {
+   "name": "Basavana Bagewadi",
+   "slug": "basavana-bagewadi"
+  },
+  {
+   "name": "Muddebihal",
+   "slug": "muddebihal"
+  },
+  {
+   "name": "Babaleshwar",
+   "slug": "babaleshwar"
+  },
+  {
+   "name": "Tikota",
+   "slug": "tikota"
+  },
+  {
+   "name": "Mamdapur",
+   "slug": "mamdapur"
+  },
+  {
+   "name": "Talikoti",
+   "slug": "talikoti"
+  },
+  {
+   "name": "Devar Hippargi",
+   "slug": "devar-hippargi"
+  },
+  {
+   "name": "Jamkhandi",
+   "slug": "jamkhandi"
+  },
+  {
+   "name": "Mudhol",
+   "slug": "mudhol"
+  },
+  {
+   "name": "Bilgi",
+   "slug": "bilgi"
+  },
+  {
+   "name": "Athani",
+   "slug": "athani"
+  },
+  {
+   "name": "Chadchan",
+   "slug": "chadchan"
+  },
+  {
+   "name": "Kolhar",
+   "slug": "kolhar"
+  }
+ ],
+ "shivamogga": [
+  {
+   "name": "Bhadravati",
+   "slug": "bhadravati"
+  },
+  {
+   "name": "Sagar",
+   "slug": "sagar"
+  },
+  {
+   "name": "Soraba",
+   "slug": "soraba"
+  },
+  {
+   "name": "Shikaripura",
+   "slug": "shikaripura"
+  },
+  {
+   "name": "Hosanagara",
+   "slug": "hosanagara"
+  },
+  {
+   "name": "Thirthahalli",
+   "slug": "thirthahalli"
+  },
+  {
+   "name": "Koppa",
+   "slug": "koppa"
+  },
+  {
+   "name": "Sringeri",
+   "slug": "sringeri"
+  },
+  {
+   "name": "NREpur (Narasimharajapura)",
+   "slug": "nrepur-narasimharajapura"
+  },
+  {
+   "name": "Tarikere",
+   "slug": "tarikere"
+  },
+  {
+   "name": "Channagiri",
+   "slug": "channagiri"
+  },
+  {
+   "name": "Honnali",
+   "slug": "honnali"
+  },
+  {
+   "name": "Kumsi",
+   "slug": "kumsi"
+  },
+  {
+   "name": "Anandapura",
+   "slug": "anandapura"
+  },
+  {
+   "name": "Ripponpet",
+   "slug": "ripponpet"
+  }
+ ],
+ "tumakuru": [
+  {
+   "name": "Sira",
+   "slug": "sira"
+  },
+  {
+   "name": "Gubbi",
+   "slug": "gubbi"
+  },
+  {
+   "name": "Kunigal",
+   "slug": "kunigal"
+  },
+  {
+   "name": "Tiptur",
+   "slug": "tiptur"
+  },
+  {
+   "name": "Turuvekere",
+   "slug": "turuvekere"
+  },
+  {
+   "name": "Chikkanayakanahalli",
+   "slug": "chikkanayakanahalli"
+  },
+  {
+   "name": "Koratagere",
+   "slug": "koratagere"
+  },
+  {
+   "name": "Madhugiri",
+   "slug": "madhugiri"
+  },
+  {
+   "name": "Pavagada",
+   "slug": "pavagada"
+  },
+  {
+   "name": "Nelamangala",
+   "slug": "nelamangala"
+  },
+  {
+   "name": "Dobbaspet",
+   "slug": "dobbaspet"
+  },
+  {
+   "name": "Kyathsandra",
+   "slug": "kyathsandra"
+  },
+  {
+   "name": "Yediyur",
+   "slug": "yediyur"
+  },
+  {
+   "name": "Nonavinakere",
+   "slug": "nonavinakere"
+  },
+  {
+   "name": "Chelur",
+   "slug": "chelur"
+  }
+ ],
+ "raichur": [
+  {
+   "name": "Manvi",
+   "slug": "manvi"
+  },
+  {
+   "name": "Sindhanur",
+   "slug": "sindhanur"
+  },
+  {
+   "name": "Devadurga",
+   "slug": "devadurga"
+  },
+  {
+   "name": "Lingsugur",
+   "slug": "lingsugur"
+  },
+  {
+   "name": "Sirwar",
+   "slug": "sirwar"
+  },
+  {
+   "name": "Maski",
+   "slug": "maski"
+  },
+  {
+   "name": "Shaktinagar",
+   "slug": "shaktinagar"
+  },
+  {
+   "name": "Yeramarus",
+   "slug": "yeramarus"
+  },
+  {
+   "name": "Gadwal",
+   "slug": "gadwal"
+  },
+  {
+   "name": "Itikyal",
+   "slug": "itikyal"
+  },
+  {
+   "name": "Maganoor",
+   "slug": "maganoor"
+  },
+  {
+   "name": "Makthal",
+   "slug": "makthal"
+  },
+  {
+   "name": "Devarakadra",
+   "slug": "devarakadra"
+  },
+  {
+   "name": "Narayanpet",
+   "slug": "narayanpet"
+  },
+  {
+   "name": "Shahpur",
+   "slug": "shahpur"
+  }
+ ],
+ "bidar": [
+  {
+   "name": "Bhalki",
+   "slug": "bhalki"
+  },
+  {
+   "name": "Aurad",
+   "slug": "aurad"
+  },
+  {
+   "name": "Humnabad",
+   "slug": "humnabad"
+  },
+  {
+   "name": "Basavakalyan",
+   "slug": "basavakalyan"
+  },
+  {
+   "name": "Chitgoppa",
+   "slug": "chitgoppa"
+  },
+  {
+   "name": "Kamalnagar",
+   "slug": "kamalnagar"
+  },
+  {
+   "name": "Hallikhed",
+   "slug": "hallikhed"
+  },
+  {
+   "name": "Chincholi",
+   "slug": "chincholi"
+  },
+  {
+   "name": "Zaheerabad",
+   "slug": "zaheerabad"
+  },
+  {
+   "name": "Kohir",
+   "slug": "kohir"
+  },
+  {
+   "name": "Narayankhed",
+   "slug": "narayankhed"
+  },
+  {
+   "name": "Nyalkal",
+   "slug": "nyalkal"
+  },
+  {
+   "name": "Degloor",
+   "slug": "degloor"
+  },
+  {
+   "name": "Udgir",
+   "slug": "udgir"
+  },
+  {
+   "name": "Umarga",
+   "slug": "umarga"
+  }
+ ],
+ "udupi": [
+  {
+   "name": "Manipal",
+   "slug": "manipal"
+  },
+  {
+   "name": "Malpe",
+   "slug": "malpe"
+  },
+  {
+   "name": "Kundapura",
+   "slug": "kundapura"
+  },
+  {
+   "name": "Karkala",
+   "slug": "karkala"
+  },
+  {
+   "name": "Padubidri",
+   "slug": "padubidri"
+  },
+  {
+   "name": "Kapu",
+   "slug": "kapu"
+  },
+  {
+   "name": "Brahmavar",
+   "slug": "brahmavar"
+  },
+  {
+   "name": "Saligrama",
+   "slug": "saligrama"
+  },
+  {
+   "name": "Byndoor",
+   "slug": "byndoor"
+  },
+  {
+   "name": "Baindur",
+   "slug": "baindur"
+  },
+  {
+   "name": "Bhatkal",
+   "slug": "bhatkal"
+  },
+  {
+   "name": "Shirva",
+   "slug": "shirva"
+  },
+  {
+   "name": "Hebri",
+   "slug": "hebri"
+  },
+  {
+   "name": "Shankaranarayana",
+   "slug": "shankaranarayana"
+  },
+  {
+   "name": "Siddapura",
+   "slug": "siddapura"
+  },
+  {
+   "name": "Barkur",
+   "slug": "barkur"
+  }
+ ],
+ "hosapete": [
+  {
+   "name": "Kampli",
+   "slug": "kampli"
+  },
+  {
+   "name": "Kamalanagar",
+   "slug": "kamalanagar"
+  },
+  {
+   "name": "Sandur",
+   "slug": "sandur"
+  },
+  {
+   "name": "Koppal",
+   "slug": "koppal"
+  },
+  {
+   "name": "Gangavathi",
+   "slug": "gangavathi"
+  },
+  {
+   "name": "Karatagi",
+   "slug": "karatagi"
+  },
+  {
+   "name": "Munirabad",
+   "slug": "munirabad"
+  },
+  {
+   "name": "Kudligi",
+   "slug": "kudligi"
+  },
+  {
+   "name": "Harapanahalli",
+   "slug": "harapanahalli"
+  },
+  {
+   "name": "Hagaribommanahalli",
+   "slug": "hagaribommanahalli"
+  },
+  {
+   "name": "Kotturu",
+   "slug": "kotturu"
+  },
+  {
+   "name": "Hoovina Hadagali",
+   "slug": "hoovina-hadagali"
+  },
+  {
+   "name": "Ilkal",
+   "slug": "ilkal"
+  },
+  {
+   "name": "Kushtagi",
+   "slug": "kushtagi"
+  },
+  {
+   "name": "Yelburga",
+   "slug": "yelburga"
+  }
+ ],
+ "hassan": [
+  {
+   "name": "Alur",
+   "slug": "alur"
+  },
+  {
+   "name": "Belur",
+   "slug": "belur"
+  },
+  {
+   "name": "Halebidu",
+   "slug": "halebidu"
+  },
+  {
+   "name": "Sakleshpur",
+   "slug": "sakleshpur"
+  },
+  {
+   "name": "Arkalgud",
+   "slug": "arkalgud"
+  },
+  {
+   "name": "Channarayapatna",
+   "slug": "channarayapatna"
+  },
+  {
+   "name": "Holenarasipura",
+   "slug": "holenarasipura"
+  },
+  {
+   "name": "Arsikere",
+   "slug": "arsikere"
+  },
+  {
+   "name": "Banavara",
+   "slug": "banavara"
+  },
+  {
+   "name": "Shravanabelagola",
+   "slug": "shravanabelagola"
+  },
+  {
+   "name": "Tiptur",
+   "slug": "tiptur"
+  },
+  {
+   "name": "Kadur",
+   "slug": "kadur"
+  },
+  {
+   "name": "Mudigere",
+   "slug": "mudigere"
+  },
+  {
+   "name": "Somwarpet",
+   "slug": "somwarpet"
+  },
+  {
+   "name": "Shanivarasanthe",
+   "slug": "shanivarasanthe"
+  }
+ ],
+ "chitradurga": [
+  {
+   "name": "Challakere",
+   "slug": "challakere"
+  },
+  {
+   "name": "Hiriyur",
+   "slug": "hiriyur"
+  },
+  {
+   "name": "Holalkere",
+   "slug": "holalkere"
+  },
+  {
+   "name": "Hosadurga",
+   "slug": "hosadurga"
+  },
+  {
+   "name": "Molakalmuru",
+   "slug": "molakalmuru"
+  },
+  {
+   "name": "Jagalur",
+   "slug": "jagalur"
+  },
+  {
+   "name": "Sira",
+   "slug": "sira"
+  },
+  {
+   "name": "Tarikere",
+   "slug": "tarikere"
+  },
+  {
+   "name": "Channagiri",
+   "slug": "channagiri"
+  },
+  {
+   "name": "Pavagada",
+   "slug": "pavagada"
+  },
+  {
+   "name": "Nayakanahatti",
+   "slug": "nayakanahatti"
+  },
+  {
+   "name": "Aimangala",
+   "slug": "aimangala"
+  },
+  {
+   "name": "Bharamasagara",
+   "slug": "bharamasagara"
+  },
+  {
+   "name": "Bidarkere",
+   "slug": "bidarkere"
+  },
+  {
+   "name": "Javanagondanahalli",
+   "slug": "javanagondanahalli"
+  }
+ ],
+ "gadag": [
+  {
+   "name": "Betageri",
+   "slug": "betageri"
+  },
+  {
+   "name": "Ron",
+   "slug": "ron"
+  },
+  {
+   "name": "Shirhatti",
+   "slug": "shirhatti"
+  },
+  {
+   "name": "Mundargi",
+   "slug": "mundargi"
+  },
+  {
+   "name": "Nargund",
+   "slug": "nargund"
+  },
+  {
+   "name": "Lakshmeshwar",
+   "slug": "lakshmeshwar"
+  },
+  {
+   "name": "Gajendragad",
+   "slug": "gajendragad"
+  },
+  {
+   "name": "Mulgund",
+   "slug": "mulgund"
+  },
+  {
+   "name": "Navalgund",
+   "slug": "navalgund"
+  },
+  {
+   "name": "Annigeri",
+   "slug": "annigeri"
+  },
+  {
+   "name": "Yelburga",
+   "slug": "yelburga"
+  },
+  {
+   "name": "Kushtagi",
+   "slug": "kushtagi"
+  },
+  {
+   "name": "Savanur",
+   "slug": "savanur"
+  },
+  {
+   "name": "Holealur",
+   "slug": "holealur"
+  },
+  {
+   "name": "Naragund",
+   "slug": "naragund"
+  },
+  {
+   "name": "Dambal",
+   "slug": "dambal"
+  }
+ ],
+ "kolar": [
+  {
+   "name": "Bangarapet",
+   "slug": "bangarapet"
+  },
+  {
+   "name": "Malur",
+   "slug": "malur"
+  },
+  {
+   "name": "Mulbagal",
+   "slug": "mulbagal"
+  },
+  {
+   "name": "Srinivaspura",
+   "slug": "srinivaspura"
+  },
+  {
+   "name": "Robertsonpet",
+   "slug": "robertsonpet"
+  },
+  {
+   "name": "KGF (Kolar Gold Fields)",
+   "slug": "kgf-kolar-gold-fields"
+  },
+  {
+   "name": "Kamasandra",
+   "slug": "kamasandra"
+  },
+  {
+   "name": "Bethamangala",
+   "slug": "bethamangala"
+  },
+  {
+   "name": "Chintamani",
+   "slug": "chintamani"
+  },
+  {
+   "name": "Sidlaghatta",
+   "slug": "sidlaghatta"
+  },
+  {
+   "name": "Gudibanda",
+   "slug": "gudibanda"
+  },
+  {
+   "name": "Punganur",
+   "slug": "punganur"
+  },
+  {
+   "name": "Kuppam",
+   "slug": "kuppam"
+  },
+  {
+   "name": "Venkatagirikota",
+   "slug": "venkatagirikota"
+  },
+  {
+   "name": "V.Kota",
+   "slug": "v-kota"
+  },
+  {
+   "name": "Narasapura",
+   "slug": "narasapura"
+  }
+ ],
+ "mandya": [
+  {
+   "name": "Maddur",
+   "slug": "maddur"
+  },
+  {
+   "name": "Malavalli",
+   "slug": "malavalli"
+  },
+  {
+   "name": "Pandavapura",
+   "slug": "pandavapura"
+  },
+  {
+   "name": "Srirangapatna",
+   "slug": "srirangapatna"
+  },
+  {
+   "name": "K.R.Pet",
+   "slug": "k-r-pet"
+  },
+  {
+   "name": "Nagamangala",
+   "slug": "nagamangala"
+  },
+  {
+   "name": "Nelamangala",
+   "slug": "nelamangala"
+  },
+  {
+   "name": "Halgur",
+   "slug": "halgur"
+  },
+  {
+   "name": "Kikkeri",
+   "slug": "kikkeri"
+  },
+  {
+   "name": "Melukote",
+   "slug": "melukote"
+  },
+  {
+   "name": "Bellur",
+   "slug": "bellur"
+  },
+  {
+   "name": "Besagarahalli",
+   "slug": "besagarahalli"
+  },
+  {
+   "name": "Channapatna",
+   "slug": "channapatna"
+  },
+  {
+   "name": "Ramanagara",
+   "slug": "ramanagara"
+  },
+  {
+   "name": "Kunigal",
+   "slug": "kunigal"
+  }
+ ],
+ "thiruvananthapuram": [
+  {
+   "name": "Neyyattinkara",
+   "slug": "neyyattinkara"
+  },
+  {
+   "name": "Attingal",
+   "slug": "attingal"
+  },
+  {
+   "name": "Nedumangad",
+   "slug": "nedumangad"
+  },
+  {
+   "name": "Varkala",
+   "slug": "varkala"
+  },
+  {
+   "name": "Kilimanoor",
+   "slug": "kilimanoor"
+  },
+  {
+   "name": "Parassala",
+   "slug": "parassala"
+  },
+  {
+   "name": "Vizhinjam",
+   "slug": "vizhinjam"
+  },
+  {
+   "name": "Kazhakkoottam",
+   "slug": "kazhakkoottam"
+  },
+  {
+   "name": "Venjaramoodu",
+   "slug": "venjaramoodu"
+  },
+  {
+   "name": "Pothencode",
+   "slug": "pothencode"
+  },
+  {
+   "name": "Kattakada",
+   "slug": "kattakada"
+  },
+  {
+   "name": "Balaramapuram",
+   "slug": "balaramapuram"
+  },
+  {
+   "name": "Kanjiramkulam",
+   "slug": "kanjiramkulam"
+  },
+  {
+   "name": "Poovar",
+   "slug": "poovar"
+  },
+  {
+   "name": "Kallambalam",
+   "slug": "kallambalam"
+  }
+ ],
+ "kochi": [
+  {
+   "name": "Aluva",
+   "slug": "aluva"
+  },
+  {
+   "name": "Angamaly",
+   "slug": "angamaly"
+  },
+  {
+   "name": "Perumbavoor",
+   "slug": "perumbavoor"
+  },
+  {
+   "name": "Muvattupuzha",
+   "slug": "muvattupuzha"
+  },
+  {
+   "name": "Kothamangalam",
+   "slug": "kothamangalam"
+  },
+  {
+   "name": "North Paravur",
+   "slug": "north-paravur"
+  },
+  {
+   "name": "Kalamassery",
+   "slug": "kalamassery"
+  },
+  {
+   "name": "Kakkanad",
+   "slug": "kakkanad"
+  },
+  {
+   "name": "Piravom",
+   "slug": "piravom"
+  },
+  {
+   "name": "Kolenchery",
+   "slug": "kolenchery"
+  },
+  {
+   "name": "Eloor",
+   "slug": "eloor"
+  },
+  {
+   "name": "Cherai",
+   "slug": "cherai"
+  },
+  {
+   "name": "Vypin",
+   "slug": "vypin"
+  },
+  {
+   "name": "Nedumbassery",
+   "slug": "nedumbassery"
+  },
+  {
+   "name": "Maradu",
+   "slug": "maradu"
+  }
+ ],
+ "kozhikode": [
+  {
+   "name": "Koyilandy",
+   "slug": "koyilandy"
+  },
+  {
+   "name": "Vadakara",
+   "slug": "vadakara"
+  },
+  {
+   "name": "Ramanattukara",
+   "slug": "ramanattukara"
+  },
+  {
+   "name": "Feroke",
+   "slug": "feroke"
+  },
+  {
+   "name": "Kunnamangalam",
+   "slug": "kunnamangalam"
+  },
+  {
+   "name": "Koduvally",
+   "slug": "koduvally"
+  },
+  {
+   "name": "Thamarassery",
+   "slug": "thamarassery"
+  },
+  {
+   "name": "Mukkom",
+   "slug": "mukkom"
+  },
+  {
+   "name": "Balussery",
+   "slug": "balussery"
+  },
+  {
+   "name": "Payyoli",
+   "slug": "payyoli"
+  },
+  {
+   "name": "Perambra",
+   "slug": "perambra"
+  },
+  {
+   "name": "Nadapuram",
+   "slug": "nadapuram"
+  },
+  {
+   "name": "Kuttiadi",
+   "slug": "kuttiadi"
+  },
+  {
+   "name": "Beypore",
+   "slug": "beypore"
+  },
+  {
+   "name": "Elathur",
+   "slug": "elathur"
+  }
+ ],
+ "kollam": [
+  {
+   "name": "Karunagappally",
+   "slug": "karunagappally"
+  },
+  {
+   "name": "Paravur (Kollam)",
+   "slug": "paravur-kollam"
+  },
+  {
+   "name": "Punalur",
+   "slug": "punalur"
+  },
+  {
+   "name": "Punalur Rural",
+   "slug": "punalur-rural"
+  },
+  {
+   "name": "Kottarakkara",
+   "slug": "kottarakkara"
+  },
+  {
+   "name": "Chathannoor",
+   "slug": "chathannoor"
+  },
+  {
+   "name": "Anchal",
+   "slug": "anchal"
+  },
+  {
+   "name": "Pathanapuram",
+   "slug": "pathanapuram"
+  },
+  {
+   "name": "Sasthamcotta",
+   "slug": "sasthamcotta"
+  },
+  {
+   "name": "Chavara",
+   "slug": "chavara"
+  },
+  {
+   "name": "Kundara",
+   "slug": "kundara"
+  },
+  {
+   "name": "Ochira",
+   "slug": "ochira"
+  },
+  {
+   "name": "Oyoor",
+   "slug": "oyoor"
+  },
+  {
+   "name": "Kadakkal",
+   "slug": "kadakkal"
+  },
+  {
+   "name": "Parippally",
+   "slug": "parippally"
+  }
+ ],
+ "thrissur": [
+  {
+   "name": "Guruvayur",
+   "slug": "guruvayur"
+  },
+  {
+   "name": "Kunnamkulam",
+   "slug": "kunnamkulam"
+  },
+  {
+   "name": "Chavakkad",
+   "slug": "chavakkad"
+  },
+  {
+   "name": "Chalakudy",
+   "slug": "chalakudy"
+  },
+  {
+   "name": "Kodungallur",
+   "slug": "kodungallur"
+  },
+  {
+   "name": "Irinjalakuda",
+   "slug": "irinjalakuda"
+  },
+  {
+   "name": "Wadakkanchery",
+   "slug": "wadakkanchery"
+  },
+  {
+   "name": "Triprayar",
+   "slug": "triprayar"
+  },
+  {
+   "name": "Ollur",
+   "slug": "ollur"
+  },
+  {
+   "name": "Amala Nagar",
+   "slug": "amala-nagar"
+  },
+  {
+   "name": "Kechery",
+   "slug": "kechery"
+  },
+  {
+   "name": "Cherpu",
+   "slug": "cherpu"
+  },
+  {
+   "name": "Pudukad",
+   "slug": "pudukad"
+  },
+  {
+   "name": "Mala",
+   "slug": "mala"
+  },
+  {
+   "name": "Koratty",
+   "slug": "koratty"
+  }
+ ],
+ "kannur": [
+  {
+   "name": "Payyanur",
+   "slug": "payyanur"
+  },
+  {
+   "name": "Taliparamba",
+   "slug": "taliparamba"
+  },
+  {
+   "name": "Mattannur",
+   "slug": "mattannur"
+  },
+  {
+   "name": "Iritty",
+   "slug": "iritty"
+  },
+  {
+   "name": "Koothuparamba",
+   "slug": "koothuparamba"
+  },
+  {
+   "name": "Sreekandapuram",
+   "slug": "sreekandapuram"
+  },
+  {
+   "name": "Kalliasseri",
+   "slug": "kalliasseri"
+  },
+  {
+   "name": "Pappinisseri",
+   "slug": "pappinisseri"
+  },
+  {
+   "name": "Cherupuzha",
+   "slug": "cherupuzha"
+  },
+  {
+   "name": "Alakode",
+   "slug": "alakode"
+  },
+  {
+   "name": "Chalode",
+   "slug": "chalode"
+  },
+  {
+   "name": "Anjarakandy",
+   "slug": "anjarakandy"
+  },
+  {
+   "name": "Chakkarakkal",
+   "slug": "chakkarakkal"
+  },
+  {
+   "name": "Pazhayangadi",
+   "slug": "pazhayangadi"
+  },
+  {
+   "name": "Valapattanam",
+   "slug": "valapattanam"
+  }
+ ],
+ "alappuzha": [
+  {
+   "name": "Cherthala",
+   "slug": "cherthala"
+  },
+  {
+   "name": "Ambalapuzha",
+   "slug": "ambalapuzha"
+  },
+  {
+   "name": "Haripad",
+   "slug": "haripad"
+  },
+  {
+   "name": "Kayamkulam",
+   "slug": "kayamkulam"
+  },
+  {
+   "name": "Mavelikara",
+   "slug": "mavelikara"
+  },
+  {
+   "name": "Chengannur",
+   "slug": "chengannur"
+  },
+  {
+   "name": "Kuttanad",
+   "slug": "kuttanad"
+  },
+  {
+   "name": "Aroor",
+   "slug": "aroor"
+  },
+  {
+   "name": "Mannar",
+   "slug": "mannar"
+  },
+  {
+   "name": "Muhamma",
+   "slug": "muhamma"
+  },
+  {
+   "name": "Edathua",
+   "slug": "edathua"
+  },
+  {
+   "name": "Karuvatta",
+   "slug": "karuvatta"
+  },
+  {
+   "name": "Chettikulangara",
+   "slug": "chettikulangara"
+  },
+  {
+   "name": "Vallikunnam",
+   "slug": "vallikunnam"
+  },
+  {
+   "name": "Poochakkal",
+   "slug": "poochakkal"
+  }
+ ],
+ "kottayam": [
+  {
+   "name": "Changanassery",
+   "slug": "changanassery"
+  },
+  {
+   "name": "Pala",
+   "slug": "pala"
+  },
+  {
+   "name": "Vaikom",
+   "slug": "vaikom"
+  },
+  {
+   "name": "Kanjirappally",
+   "slug": "kanjirappally"
+  },
+  {
+   "name": "Ettumanoor",
+   "slug": "ettumanoor"
+  },
+  {
+   "name": "Erattupetta",
+   "slug": "erattupetta"
+  },
+  {
+   "name": "Ponkunnam",
+   "slug": "ponkunnam"
+  },
+  {
+   "name": "Pampady",
+   "slug": "pampady"
+  },
+  {
+   "name": "Chingavanam",
+   "slug": "chingavanam"
+  },
+  {
+   "name": "Kumarakom",
+   "slug": "kumarakom"
+  },
+  {
+   "name": "Mundakayam",
+   "slug": "mundakayam"
+  },
+  {
+   "name": "Kaduthuruthy",
+   "slug": "kaduthuruthy"
+  },
+  {
+   "name": "Athirampuzha",
+   "slug": "athirampuzha"
+  },
+  {
+   "name": "Teekoy",
+   "slug": "teekoy"
+  },
+  {
+   "name": "Kuravilangad",
+   "slug": "kuravilangad"
+  }
+ ],
+ "palakkad": [
+  {
+   "name": "Ottapalam",
+   "slug": "ottapalam"
+  },
+  {
+   "name": "Shoranur",
+   "slug": "shoranur"
+  },
+  {
+   "name": "Cherpulassery",
+   "slug": "cherpulassery"
+  },
+  {
+   "name": "Mannarkkad",
+   "slug": "mannarkkad"
+  },
+  {
+   "name": "Chittur-Thathamangalam",
+   "slug": "chittur-thathamangalam"
+  },
+  {
+   "name": "Alathur",
+   "slug": "alathur"
+  },
+  {
+   "name": "Pattambi",
+   "slug": "pattambi"
+  },
+  {
+   "name": "Pattambi Rural",
+   "slug": "pattambi-rural"
+  },
+  {
+   "name": "Nenmara",
+   "slug": "nenmara"
+  },
+  {
+   "name": "Vadakkencherry",
+   "slug": "vadakkencherry"
+  },
+  {
+   "name": "Waliyar",
+   "slug": "waliyar"
+  },
+  {
+   "name": "Kanjikode",
+   "slug": "kanjikode"
+  },
+  {
+   "name": "Kozhinjampara",
+   "slug": "kozhinjampara"
+  },
+  {
+   "name": "Koppam",
+   "slug": "koppam"
+  },
+  {
+   "name": "Kongad",
+   "slug": "kongad"
+  }
+ ],
+ "malappuram": [
+  {
+   "name": "Perinthalmanna",
+   "slug": "perinthalmanna"
+  },
+  {
+   "name": "Tirur",
+   "slug": "tirur"
+  },
+  {
+   "name": "Kottakkal",
+   "slug": "kottakkal"
+  },
+  {
+   "name": "Valanchery",
+   "slug": "valanchery"
+  },
+  {
+   "name": "Kondotty",
+   "slug": "kondotty"
+  },
+  {
+   "name": "Nilambur",
+   "slug": "nilambur"
+  },
+  {
+   "name": "Tanur",
+   "slug": "tanur"
+  },
+  {
+   "name": "Edapal",
+   "slug": "edapal"
+  },
+  {
+   "name": "Parappanangadi",
+   "slug": "parappanangadi"
+  },
+  {
+   "name": "Changaramkulam",
+   "slug": "changaramkulam"
+  },
+  {
+   "name": "Mankada",
+   "slug": "mankada"
+  },
+  {
+   "name": "Wandoor",
+   "slug": "wandoor"
+  },
+  {
+   "name": "Karipur",
+   "slug": "karipur"
+  },
+  {
+   "name": "Melattur",
+   "slug": "melattur"
+  },
+  {
+   "name": "Kolathur (Malappuram)",
+   "slug": "kolathur-malappuram"
+  }
+ ],
+ "manjeri": [
+  {
+   "name": "Nilambur",
+   "slug": "nilambur"
+  },
+  {
+   "name": "Wandoor",
+   "slug": "wandoor"
+  },
+  {
+   "name": "Kondotty",
+   "slug": "kondotty"
+  },
+  {
+   "name": "Areacode",
+   "slug": "areacode"
+  },
+  {
+   "name": "Edavanna",
+   "slug": "edavanna"
+  },
+  {
+   "name": "Pandikkad",
+   "slug": "pandikkad"
+  },
+  {
+   "name": "Karuvarakundu",
+   "slug": "karuvarakundu"
+  },
+  {
+   "name": "Mampad",
+   "slug": "mampad"
+  },
+  {
+   "name": "Malappuram Rural",
+   "slug": "malappuram-rural"
+  },
+  {
+   "name": "Edakkara",
+   "slug": "edakkara"
+  },
+  {
+   "name": "Chungathara",
+   "slug": "chungathara"
+  },
+  {
+   "name": "Tuvvur",
+   "slug": "tuvvur"
+  },
+  {
+   "name": "Morayur",
+   "slug": "morayur"
+  },
+  {
+   "name": "Pulpatta",
+   "slug": "pulpatta"
+  },
+  {
+   "name": "Anakkayam",
+   "slug": "anakkayam"
+  }
+ ],
+ "thalassery": [
+  {
+   "name": "Koothuparamba",
+   "slug": "koothuparamba"
+  },
+  {
+   "name": "Panoor",
+   "slug": "panoor"
+  },
+  {
+   "name": "Mahe",
+   "slug": "mahe"
+  },
+  {
+   "name": "New Mahe",
+   "slug": "new-mahe"
+  },
+  {
+   "name": "Kuthuparamba Rural",
+   "slug": "kuthuparamba-rural"
+  },
+  {
+   "name": "Mattannur",
+   "slug": "mattannur"
+  },
+  {
+   "name": "Iritty",
+   "slug": "iritty"
+  },
+  {
+   "name": "Peravoor",
+   "slug": "peravoor"
+  },
+  {
+   "name": "Peralassery",
+   "slug": "peralassery"
+  },
+  {
+   "name": "Kadachira",
+   "slug": "kadachira"
+  },
+  {
+   "name": "Dharmadam",
+   "slug": "dharmadam"
+  },
+  {
+   "name": "Chokli",
+   "slug": "chokli"
+  },
+  {
+   "name": "Kakkayangad",
+   "slug": "kakkayangad"
+  },
+  {
+   "name": "Anjarakandy",
+   "slug": "anjarakandy"
+  },
+  {
+   "name": "Kalliasseri",
+   "slug": "kalliasseri"
+  }
+ ],
+ "thrippunithura": [
+  {
+   "name": "Udayamperoor",
+   "slug": "udayamperoor"
+  },
+  {
+   "name": "Mulanthuruthy",
+   "slug": "mulanthuruthy"
+  },
+  {
+   "name": "Chottanikkara",
+   "slug": "chottanikkara"
+  },
+  {
+   "name": "Maradu",
+   "slug": "maradu"
+  },
+  {
+   "name": "Kumbalam",
+   "slug": "kumbalam"
+  },
+  {
+   "name": "Vyttila",
+   "slug": "vyttila"
+  },
+  {
+   "name": "Kadamakkudy",
+   "slug": "kadamakkudy"
+  },
+  {
+   "name": "Kalamassery",
+   "slug": "kalamassery"
+  },
+  {
+   "name": "Aluva",
+   "slug": "aluva"
+  },
+  {
+   "name": "Piravom",
+   "slug": "piravom"
+  },
+  {
+   "name": "Koothattukulam",
+   "slug": "koothattukulam"
+  },
+  {
+   "name": "Poothotta",
+   "slug": "poothotta"
+  },
+  {
+   "name": "Eroor",
+   "slug": "eroor"
+  },
+  {
+   "name": "Amballoor",
+   "slug": "amballoor"
+  },
+  {
+   "name": "Nadama",
+   "slug": "nadama"
+  }
+ ],
+ "ponnani": [
+  {
+   "name": "Tirur",
+   "slug": "tirur"
+  },
+  {
+   "name": "Edapal",
+   "slug": "edapal"
+  },
+  {
+   "name": "Changaramkulam",
+   "slug": "changaramkulam"
+  },
+  {
+   "name": "Tanur",
+   "slug": "tanur"
+  },
+  {
+   "name": "Parappanangadi",
+   "slug": "parappanangadi"
+  },
+  {
+   "name": "Chavakkad",
+   "slug": "chavakkad"
+  },
+  {
+   "name": "Kunnamkulam",
+   "slug": "kunnamkulam"
+  },
+  {
+   "name": "Guruvayur",
+   "slug": "guruvayur"
+  },
+  {
+   "name": "Perumpilavu",
+   "slug": "perumpilavu"
+  },
+  {
+   "name": "Triprayar",
+   "slug": "triprayar"
+  },
+  {
+   "name": "Kuttippuram",
+   "slug": "kuttippuram"
+  },
+  {
+   "name": "Valanchery",
+   "slug": "valanchery"
+  },
+  {
+   "name": "Maranchery",
+   "slug": "maranchery"
+  },
+  {
+   "name": "Alankode",
+   "slug": "alankode"
+  },
+  {
+   "name": "Chamravattom",
+   "slug": "chamravattom"
+  }
+ ],
+ "ernakulam": [
+  {
+   "name": "Kakkanad",
+   "slug": "kakkanad"
+  },
+  {
+   "name": "Kalamassery",
+   "slug": "kalamassery"
+  },
+  {
+   "name": "Edappally",
+   "slug": "edappally"
+  },
+  {
+   "name": "Kaloor",
+   "slug": "kaloor"
+  },
+  {
+   "name": "Vyttila",
+   "slug": "vyttila"
+  },
+  {
+   "name": "Fort Kochi",
+   "slug": "fort-kochi"
+  },
+  {
+   "name": "Mattancherry",
+   "slug": "mattancherry"
+  },
+  {
+   "name": "Aluva",
+   "slug": "aluva"
+  },
+  {
+   "name": "Angamaly",
+   "slug": "angamaly"
+  },
+  {
+   "name": "Perumbavoor",
+   "slug": "perumbavoor"
+  },
+  {
+   "name": "North Paravur",
+   "slug": "north-paravur"
+  },
+  {
+   "name": "Nedumbassery",
+   "slug": "nedumbassery"
+  },
+  {
+   "name": "Tripunithura Rural",
+   "slug": "tripunithura-rural"
+  },
+  {
+   "name": "Chellanam",
+   "slug": "chellanam"
+  },
+  {
+   "name": "Mulavukad",
+   "slug": "mulavukad"
+  }
+ ],
+ "pathanamthitta": [
+  {
+   "name": "Thiruvalla",
+   "slug": "thiruvalla"
+  },
+  {
+   "name": "Adoor",
+   "slug": "adoor"
+  },
+  {
+   "name": "Ranni",
+   "slug": "ranni"
+  },
+  {
+   "name": "Kozhencherry",
+   "slug": "kozhencherry"
+  },
+  {
+   "name": "Konni",
+   "slug": "konni"
+  },
+  {
+   "name": "Mallappally",
+   "slug": "mallappally"
+  },
+  {
+   "name": "Pandalam",
+   "slug": "pandalam"
+  },
+  {
+   "name": "Pathanapuram",
+   "slug": "pathanapuram"
+  },
+  {
+   "name": "Kumbanad",
+   "slug": "kumbanad"
+  },
+  {
+   "name": "Maramon",
+   "slug": "maramon"
+  },
+  {
+   "name": "Elanthoor",
+   "slug": "elanthoor"
+  },
+  {
+   "name": "Pramadom",
+   "slug": "pramadom"
+  },
+  {
+   "name": "Veerapuram",
+   "slug": "veerapuram"
+  },
+  {
+   "name": "Perunad",
+   "slug": "perunad"
+  },
+  {
+   "name": "Seethathodu",
+   "slug": "seethathodu"
+  }
+ ],
+ "idukki": [
+  {
+   "name": "Thodupuzha",
+   "slug": "thodupuzha"
+  },
+  {
+   "name": "Kattappana",
+   "slug": "kattappana"
+  },
+  {
+   "name": "Munnar",
+   "slug": "munnar"
+  },
+  {
+   "name": "Adimali",
+   "slug": "adimali"
+  },
+  {
+   "name": "Nedumkandam",
+   "slug": "nedumkandam"
+  },
+  {
+   "name": "Kumily",
+   "slug": "kumily"
+  },
+  {
+   "name": "Cheruthoni",
+   "slug": "cheruthoni"
+  },
+  {
+   "name": "Vagamon",
+   "slug": "vagamon"
+  },
+  {
+   "name": "Murickassery",
+   "slug": "murickassery"
+  },
+  {
+   "name": "Rajakkad",
+   "slug": "rajakkad"
+  },
+  {
+   "name": "Elappara",
+   "slug": "elappara"
+  },
+  {
+   "name": "Peerumade",
+   "slug": "peerumade"
+  },
+  {
+   "name": "Kambamettu",
+   "slug": "kambamettu"
+  },
+  {
+   "name": "Kulamavu",
+   "slug": "kulamavu"
+  },
+  {
+   "name": "Vellathooval",
+   "slug": "vellathooval"
+  }
+ ],
+ "wayanad": [
+  {
+   "name": "Kalpetta",
+   "slug": "kalpetta"
+  },
+  {
+   "name": "Sultan Bathery",
+   "slug": "sultan-bathery"
+  },
+  {
+   "name": "Mananthavady",
+   "slug": "mananthavady"
+  },
+  {
+   "name": "Meenangadi",
+   "slug": "meenangadi"
+  },
+  {
+   "name": "Vythiri",
+   "slug": "vythiri"
+  },
+  {
+   "name": "Pulpally",
+   "slug": "pulpally"
+  },
+  {
+   "name": "Padinharethara",
+   "slug": "padinharethara"
+  },
+  {
+   "name": "Panamaram",
+   "slug": "panamaram"
+  },
+  {
+   "name": "Pozhuthana",
+   "slug": "pozhuthana"
+  },
+  {
+   "name": "Ambalavayal",
+   "slug": "ambalavayal"
+  },
+  {
+   "name": "Muttil",
+   "slug": "muttil"
+  },
+  {
+   "name": "Tharuvana",
+   "slug": "tharuvana"
+  },
+  {
+   "name": "Lakkidi",
+   "slug": "lakkidi"
+  },
+  {
+   "name": "Korom",
+   "slug": "korom"
+  },
+  {
+   "name": "Vellamunda",
+   "slug": "vellamunda"
+  }
+ ],
+ "kasaragod": [
+  {
+   "name": "Kanhangad",
+   "slug": "kanhangad"
+  },
+  {
+   "name": "Nileshwaram",
+   "slug": "nileshwaram"
+  },
+  {
+   "name": "Uppala",
+   "slug": "uppala"
+  },
+  {
+   "name": "Kumbla",
+   "slug": "kumbla"
+  },
+  {
+   "name": "Manjeshwar",
+   "slug": "manjeshwar"
+  },
+  {
+   "name": "Cheruvathur",
+   "slug": "cheruvathur"
+  },
+  {
+   "name": "Bekal",
+   "slug": "bekal"
+  },
+  {
+   "name": "Trikaripur",
+   "slug": "trikaripur"
+  },
+  {
+   "name": "Badiyadka",
+   "slug": "badiyadka"
+  },
+  {
+   "name": "Mulleria",
+   "slug": "mulleria"
+  },
+  {
+   "name": "Seethangoli",
+   "slug": "seethangoli"
+  },
+  {
+   "name": "Mangalpady",
+   "slug": "mangalpady"
+  },
+  {
+   "name": "Paivalike",
+   "slug": "paivalike"
+  },
+  {
+   "name": "Vellarikundu",
+   "slug": "vellarikundu"
+  },
+  {
+   "name": "Chattanchal",
+   "slug": "chattanchal"
+  }
+ ]
+}

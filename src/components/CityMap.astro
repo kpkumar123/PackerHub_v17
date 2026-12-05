@@ -1,0 +1,23 @@
+---
+// Lazy-loaded Google Map of the city (blueprint module 97). loading="lazy" keeps it out of the first paint, so it cannot
+// hurt LCP. The map is centred on the city name; the iframe host (www.google.com) is already allowed by frame-src in public/_headers.
+const { city } = Astro.props;
+const q = encodeURIComponent(`${city.name}, ${city.stateName}`);
+---
+<section class="band cmap" aria-labelledby={`cmap-${city.slug}`}>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Map</p>
+      <h2 class="sec-title" id={`cmap-${city.slug}`}>PackersHub service area in {city.name}</h2>
+    </div>
+    <iframe
+      class="cmap-frame"
+      title={`Map of ${city.name}, ${city.stateName}`}
+      src={`https://www.google.com/maps?q=${q}&z=11&output=embed`}
+      width="800"
+      height="400"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+</section>

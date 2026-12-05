@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import { SITE, telHref } from '../config/site.js';
+import { states } from '../data/states.js';
+import { stateUrl } from '../lib/paths.js';
+import { pageContent, blogPosts } from '../lib/content.js';
+
+const here = Astro.url.pathname;
+const pages = ['about', 'services']
+  .filter((k) => pageContent[k])
+  .map((k) => ({ href: `/${k}/`, label: pageContent[k].frontmatter?.nav ?? pageContent[k].frontmatter?.title ?? k }));
+const tools = [
+  { href: '/moving-cost-estimator/', label: 'Cost estimator' },
+  { href: '/ai-video-survey/', label: 'AI video survey' },
+  { href: '/moving-cost-estimator/#scanner', label: 'Room scanner' },
+  { href: '/track-your-move/', label: 'Track your move' },
+  { href: '/trust/', label: 'Trust and verification' },
+];
+const links = [
+  { href: '/', label: 'Home' },
+  ...pages,
+  ...(blogPosts().length ? [{ href: '/blog/', label: 'Blog' }] : []),
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<header class="site-head on-dark">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+      <img class="brand-logo" src="/logo.svg" width="44" height="44" alt="" decoding="async" fetchpriority="high" />
+      <span>Packers<b>Hub</b></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {links.slice(0, 1).map((l) => <li><a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+        <li>
+          <details class="dd" data-dd>
+            <summary>Locations</summary>
+            <div class="dd-panel">
+              {states.map((s) => <a href={stateUrl(s)}>{s.name}</a>)}
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="dd" data-dd>
+            <summary>Tools</summary>
+            <div class="dd-panel">
+              {tools.map((t) => <a href={t.href}>{t.label}</a>)}
+            </div>
+          </details>
+        </li>
+        {links.slice(1).map((l) => <li><a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="btn btn-brake head-cta" href={telHref()}>
+      <Icon name="phone" /> {SITE.phoneDisplay}
+    </a>
+
+    <details class="mnav">
+      <summary aria-label="Menu"><Icon name="menu" /></summary>
+      <nav class="mnav-panel" aria-label="Mobile">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <h2>Tools</h2>
+        {tools.map((t) => <a href={t.href}>{t.label}</a>)}
+        <h2>Locations</h2>
+        {states.map((s) => <a href={stateUrl(s)}>{s.name}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Close the Locations dropdown when clicking elsewhere or pressing Escape.
+  const dds = document.querySelectorAll('[data-dd]');
+  if (dds.length) {
+    document.addEventListener('click', (e) => {
+      dds.forEach((dd) => { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      dds.forEach((dd) => { if (dd.open) { dd.open = false; dd.querySelector('summary').focus(); } });
+    });
+  }
+</script>

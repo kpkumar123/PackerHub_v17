@@ -1,0 +1,53 @@
+{
+  "name": "packershub",
+  "type": "module",
+  "version": "17.57.0",
+  "private": true,
+  "description": "PackersHub: packers and movers website. 1 home page, 5 state pages, 100 city pages, 30 city-to-city route pages, 9 service pages, 1,570 area pages, 1,485 near-town pages (3,200 pages in all), cost estimator, room scanner, AI video survey, AI phone agent, trust centre and move tracking. Astro 7.4 static site + Tailwind CSS v4 on Cloudflare Workers Static Assets, with a small Hono API Worker for /api/*. Razorpay payments and an installable offline-ready PWA.",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "node scripts/build-rate-facts.mjs && node scripts/optimize-images.mjs && astro dev",
+    "start": "node scripts/build-rate-facts.mjs && node scripts/optimize-images.mjs && astro dev",
+    "dev:edge": "node scripts/optimize-images.mjs && astro build && wrangler dev",
+    "build": "node scripts/build-rate-facts.mjs && node scripts/check-data.mjs && node scripts/optimize-images.mjs && astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "astro": "astro",
+    "check:data": "node scripts/check-data.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "build:routes": "node scripts/build-routes.mjs",
+    "check:keywords": "node scripts/check-keywords.mjs",
+    "check:city-keywords": "node scripts/check-city-keywords.mjs --fail",
+    "check:local-keywords": "node scripts/check-local-keywords.mjs --fail",
+    "check:area-keywords": "node scripts/check-area-keywords.mjs --fail",
+    "audit": "node scripts/audit.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "release": "npm run build && npm run audit:full",
+    "test:logic": "node scripts/test-logic.mjs",
+    "test:pay": "node scripts/test-pay.mjs",
+    "test:sw": "node scripts/test-sw.mjs",
+    "test:images": "node scripts/test-images.mjs",
+    "test:redirects": "node scripts/test-redirects.mjs",
+    "test:worker": "node --import ./scripts/json-hook.mjs scripts/test-worker.mjs",
+    "test:ai": "node --import ./scripts/json-hook.mjs scripts/test-ai.mjs",
+    "test": "node scripts/test-logic.mjs && node scripts/test-pay.mjs && node scripts/test-sw.mjs && node --import ./scripts/json-hook.mjs scripts/test-worker.mjs && node --import ./scripts/json-hook.mjs scripts/test-ai.mjs && node scripts/test-images.mjs && node scripts/test-redirects.mjs && node scripts/test-local.mjs && node --import ./scripts/json-hook.mjs scripts/test-followup.mjs",
+    "build:facts": "node scripts/build-rate-facts.mjs",
+    "test:local": "node scripts/test-local.mjs",
+    "test:followup": "node --import ./scripts/json-hook.mjs scripts/test-followup.mjs",
+    "audit:full": "node scripts/full-site-audit.mjs && node scripts/audit.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "sharp": ">=0.33.0 <1",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0",
+    "@cloudflare/workers-types": "^4.0.0"
+  }
+}

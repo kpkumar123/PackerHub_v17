@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Img from '../../components/Img.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Services from '../../components/Services.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import FAQ from '../../components/FAQ.astro';
+import Reviews from '../../components/Reviews.astro';
+import Prose from '../../components/Prose.astro';
+import LocalFooter from '../../components/LocalFooter.astro';
+import LocalAgent from '../../components/LocalAgent.astro';
+import RouteLinks from '../../components/RouteLinks.astro';
+import CityBlog from '../../components/CityBlog.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import ToolsBand from '../../components/ToolsBand.astro';
+import Icon from '../../components/Icon.astro';
+import Updated from '../../components/Updated.astro';
+import KeyTakeaways from '../../components/KeyTakeaways.astro';
+import CityMap from '../../components/CityMap.astro';
+import bannerSizes from '../../data/banner-sizes.json';
+import { SITE } from '../../config/site.js';
+import { cities } from '../../data/cities.js';
+import { states } from '../../data/states.js';
+import { cityContent } from '../../lib/content.js';
+import { cityMeta, clip } from '../../lib/seo.js';
+import { fromHq } from '../../lib/geo.js';
+import { stateUrl } from '../../lib/paths.js';
+import { cityPrice, inr } from '../../lib/pricing.js';
+import { routesOfCity } from '../../lib/routes.js';
+import { graph, webpage, breadcrumbs, cityService, faqPage, pageImage } from '../../lib/schema.js';
+
+export function getStaticPaths() {
+  return cities.map((c) => ({ params: { slug: c.state, city: c.slug }, props: { city: c } }));
+}
+
+const { city } = Astro.props;
+const state = states.find((s) => s.slug === city.state);
+const path = `/${city.state}/${city.slug}/`;
+const entry = cityContent[city.slug];
+let html = typeof entry?.compiledContent === 'function' ? await entry.compiledContent() : '';
+// The answer-first paragraph gets the .qa class: it is styled as a box and is the speakable target in the schema.
+const hasAnswer = /<p>\s*<strong>Quick answer:?<\/strong>/i.test(html);
+html = html.replace(/<p>(\s*<strong>Quick answer:?<\/strong>)/i, '<p class="qa">$1');
+// A few city files have no "Quick answer" line. Build one from the city's own price table so every page opens with an answer.
+const price = cityPrice(city);
+const autoAnswer = !hasAnswer && price
+  ? `PackersHub provides packers and movers in ${city.name}, ${city.stateName}. A 1 BHK move up to 30 km starts at ${inr(price.basic)} on the Basic plan, ${inr(price.full)} with Fully Packing and ${inr(price.premium)} with Premium. GST is extra, and the written quote follows a free survey.`
+  : '';
+const parts = html.split(/(?=<h2[\s>])/).filter((x) => x.trim());
+const intro = parts.length && !parts[0].startsWith('<h2') ? parts.shift() : '';
+// The closing "Get a Free Survey in {city}" section (9th card) is not shown on the page. The text stays in the .md file.
+const sections = parts.filter((p) => !/^<h2[^>]*>\s*Get a Free Survey/i.test(p));
+const fm = entry?.frontmatter ?? {};
+// One id per content section (h2) so each card can be linked directly.
+const toc = sections.map((p, i) => {
+  const m = p.match(/<h2[^>]*>([\s\S]*?)<\/h2>/);
+  return { id: `sec-${i + 1}`, label: m ? m[1].replace(/<[^>]+>/g, '') : `Section ${i + 1}` };
+});
+const meta = cityMeta(city);
+const faqCount = (fm.faq ?? []).length;
+// Jump links (blueprint module 27): the first six content sections, then the quote form and the FAQ. Real anchors in the HTML.
+const jump = [
+  ...toc.slice(0, 6).map((t) => ({ href: `#${t.id}`, label: clip(t.label, 40) })),
+  { href: '#quote', label: 'Free quote' },
+  ...(faqCount ? [{ href: '#faq', label: 'FAQ' }] : []),
+];
+const title = fm.title ?? meta.title;
+const description = fm.description ?? meta.description;
+const faqs = fm.faq ?? [];
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: city.stateName, path: stateUrl(state) },
+  { name: city.name, path },
+];
+const d = fromHq(city);
+const board = {
+  title: 'Route from our Nellore HQ',
+  rows: [
+    { label: `${SITE.address.locality} HQ`, meta: SITE.address.region, origin: true },
+    { label: city.stateName, href: stateUrl(state), meta: 'State page' },
+    { label: city.name, meta: d === 0 ? 'HQ city' : `${d} km straight line` },
+  ],
+};
+// The city banner (frontmatter image) is also the social-share picture and the page's primary image in the schema.
+// Banner sizes are listed in src/data/banner-sizes.json (width, height). A banner not listed there is treated as 1536 x 1024.
+const [photoW, photoH] = bannerSizes[city.slug] ?? [1536, 1024];
+const photo = fm.image ? { src: fm.image, alt: fm.imageAlt || `Packers and movers in ${city.name}`, width: photoW, height: photoH } : null;
+const schema = graph(
+  webpage({ path, title, description, crumbs: true, modified: fm.updated, mainEntity: `${SITE.url}${path}#service`, image: Boolean(photo) }),
+  ...(photo ? [pageImage(path, photo)] : []),
+  breadcrumbs(crumbs),
+  cityService(city),
+  faqPage(path, faqs)
+);
+---
+<BaseLayout {title} {description} {path} {schema} modified={fm.updated} {...(photo ? { image: photo.src, imageAlt: photo.alt, imageType: 'image/webp', imageWidth: photo.width, imageHeight: photo.height } : {})} geo={{ region: city.stateCode, placename: city.name, lat: city.lat, lng: city.lng }}>
+  <Breadcrumbs items={crumbs} />
+  <Hero h1={fm.h1 ?? `Packers and Movers in ${city.name}`} lede={fm.lede} {board} waText={`Hello PackersHub, I need packers and movers in ${city.name}.`} />
+  <section class="band lp-intro" aria-label={`About packers and movers in ${city.name}`}>
+    <div class="wrap lp-intro-grid">
+      <div class="lp-copy">
+        <p class="eyebrow">{city.name} · {city.stateName}</p>
+        {intro && <div class="prose lp-lead" set:html={intro} />}
+        {autoAnswer && <p class="qa"><strong>Quick answer:</strong> {autoAnswer}</p>}
+        <KeyTakeaways {city} />
+        <nav class="jump" aria-label={`On this page: packers and movers in ${city.name}`}>
+          <ul>
+            {jump.map((j) => <li><a href={j.href}>{j.label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+      {/* IMAGE SLOT. Put an image path in the image field of the city .md file (for example /uploads/nellore.webp) and add imageAlt.
+          Any size works, it is cropped to 4:3 from the centre; 1600 x 1200 px is ideal. Until then the designed placeholder shows. */}
+      <figure class="lp-fig" data-image-slot={city.slug}>
+        <div class:list={['lp-frame', { 'is-banner': Boolean(fm.image) }]} style={fm.image ? `aspect-ratio:${photoW}/${photoH}` : undefined}>
+          {fm.image ? (
+            <Img src={fm.image} alt={fm.imageAlt || `Packers and movers in ${city.name}`} sizes="(min-width: 928px) 520px, 100vw" priority />
+          ) : (
+            <div class="lp-ph" aria-hidden="true">
+              <svg class="arcs" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#EA1F23" stroke-opacity=".28"><circle cx="200" cy="120" r="70"/><circle cx="200" cy="120" r="115"/><circle cx="200" cy="120" r="165"/><path d="M-10 250C80 210 130 270 210 230s130-40 200-10" stroke-dasharray="4 7" stroke-opacity=".5"/></svg>
+              <div class="ph-in">
+                <Icon class="ph-pin" name="pin" />
+                <span class="ph-city">{city.name}</span>
+                <span class="ph-sub">{city.stateName}</span>
+              </div>
+            </div>
+          )}
+          {/* The banner already carries the city name, so no caption is laid over it. A plain photo still gets the caption. */}
+          {fm.image && !fm.image.includes('packers-and-movers-') && (
+            <figcaption class="lp-cap"><Icon name="pin" /><span>{city.name} <small>{city.stateName}</small></span></figcaption>
+          )}
+        </div>
+      </figure>
+    </div>
+  </section>
+  {sections.map((p, i) => (
+    <section class:list={['band', 'lp-sec', { alt: i % 2 === 1 }]} id={toc[i].id}>
+      <div class="wrap">
+        <article class="lp-card">
+          <span class="lp-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="prose lp-prose" set:html={p} />
+        </article>
+      </div>
+    </section>
+  ))}
+  <ToolsBand {city} />
+  <Services where={city.name} />
+  <TrustStrip />
+  <LocalAgent {city} />
+  <QuoteForm from={`${city.name}, ${city.stateName}`} />
+  <FAQ items={faqs} />
+  <Reviews />
+  <RouteLinks list={routesOfCity(city)} heading={`Moving routes from and to ${city.name}`} eyebrow="Intercity routes" id="rt-city-h" />
+  <CityBlog {city} />
+  <CityMap {city} />
+  <LocalFooter {city} />
+  <Updated date={fm.updated} />
+</BaseLayout>

@@ -1,0 +1,134 @@
+---
+// One route for single-segment pages: the 5 state pages, the 9 service pages (src/data/service-pages.js), the 30 city-to-city
+// route pages (and their hub), and any markdown page placed in src/copy/pages (about, services, privacy, terms...).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Services from '../../components/Services.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import NearbyCities from '../../components/NearbyCities.astro';
+import FAQ from '../../components/FAQ.astro';
+import Reviews from '../../components/Reviews.astro';
+import Prose from '../../components/Prose.astro';
+import Answer from '../../components/Answer.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import Updated from '../../components/Updated.astro';
+import PartnerForm from '../../components/PartnerForm.astro';
+import CityBlog from '../../components/CityBlog.astro';
+import RoutePage from '../../components/RoutePage.astro';
+import RoutesHub from '../../components/RoutesHub.astro';
+import ServicePage from '../../components/ServicePage.astro';
+import { servicePages } from '../../data/service-pages.js';
+import { routes, ROUTES_HUB } from '../../lib/routes.js';
+import { states } from '../../data/states.js';
+import { cities } from '../../data/cities.js';
+import { stateContent, pageContent } from '../../lib/content.js';
+import { stateMeta } from '../../lib/seo.js';
+import { km } from '../../lib/geo.js';
+import { stateAnswer, stateFaq } from '../../lib/answers.js';
+import { cityUrl } from '../../lib/paths.js';
+import { SITE } from '../../config/site.js';
+import { graph, webpage, breadcrumbs, stateService, itemList, faqPage } from '../../lib/schema.js';
+
+export function getStaticPaths() {
+  return [
+    ...states.map((s) => ({ params: { slug: s.slug }, props: { kind: 'state', state: s } })),
+    ...Object.keys(pageContent).map((k) => ({ params: { slug: k }, props: { kind: 'page', key: k } })),
+    ...routes.map((r) => ({ params: { slug: r.slug }, props: { kind: 'route', route: r } })),
+    ...servicePages.map((s) => ({ params: { slug: s.slug }, props: { kind: 'service', service: s } })),
+    { params: { slug: ROUTES_HUB }, props: { kind: 'routes-hub' } },
+  ];
+}
+
+const { kind, state, key, route, service } = Astro.props;
+const path = `/${Astro.params.slug}/`;
+let fm, entry, crumbs, title, description, body, schema, geo, faqs = [];
+
+if (kind === 'state') {
+  entry = stateContent[state.slug];
+  fm = entry?.frontmatter ?? {};
+  const meta = stateMeta(state);
+  title = fm.title ?? meta.title;
+  description = fm.description ?? meta.description;
+  faqs = fm.faq ?? stateFaq(state);
+  crumbs = [{ name: 'Home', path: '/' }, { name: state.name, path }];
+  const list = cities.filter((c) => c.state === state.slug);
+  schema = graph(
+    webpage({ path, title, description, crumbs: true, modified: fm.updated, mainEntity: `${SITE.url}${path}#service` }),
+    breadcrumbs(crumbs),
+    stateService(state),
+    itemList(`${SITE.url}${path}#cities`, `Cities in ${state.name}`, list.map((c) => ({ name: c.name, path: cityUrl(c) }))),
+    faqPage(path, faqs)
+  );
+  geo = { region: state.code, placename: state.name, lat: state.lat, lng: state.lng };
+} else if (kind === 'page') {
+  entry = pageContent[key];
+  fm = entry.frontmatter ?? {};
+  title = fm.title ?? key;
+  description = fm.description ?? `${title} — ${SITE.name}, ${SITE.address.locality}, ${SITE.address.region}.`;
+  crumbs = [{ name: 'Home', path: '/' }, { name: fm.nav ?? fm.title ?? key, path }];
+  schema = graph(webpage({ path, title, description, crumbs: true, modified: fm.updated, type: key === 'about' ? 'AboutPage' : 'WebPage' }), breadcrumbs(crumbs));
+}
+
+// Hero board for a state: its cities with straight-line distance from the Nellore HQ.
+const hqRows = state
+  ? cities
+      .filter((c) => c.state === state.slug)
+      .map((c) => ({ c, d: Math.round(km(SITE.hq, c)) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 6)
+  : [];
+const board = state && {
+  title: 'Nearest to our Nellore HQ (straight line)',
+  rows: [
+    { label: `${SITE.address.locality} HQ`, meta: SITE.address.region, origin: true },
+    ...hqRows.map(({ c, d }) => ({ label: c.name, href: cityUrl(c), meta: d === 0 ? 'HQ city' : `${d} km` })),
+  ],
+};
+---
+{kind === 'route' ? (
+  <RoutePage {route} />
+) : kind === 'service' ? (
+  <ServicePage {service} />
+) : kind === 'routes-hub' ? (
+  <RoutesHub />
+) : (
+<BaseLayout {title} {description} {path} {schema} {geo} modified={fm.updated}>
+  <Breadcrumbs items={crumbs} />
+  {kind === 'state' ? (
+    <>
+      <Hero
+        h1={fm.h1 ?? `Packers and Movers in ${state.name}`}
+        lede={fm.lede}
+        {board}
+        image={fm.image ?? SITE.heroImages.state.src}
+        imageAlt={fm.imageAlt ?? `${SITE.heroImages.state.alt}. Packers and movers in ${state.name}.`}
+        imageWidth={fm.image ? undefined : SITE.heroImages.state.width}
+        imageHeight={fm.image ? undefined : SITE.heroImages.state.height}
+      />
+      <Answer text={stateAnswer(state)} />
+      <NearbyCities state={state} heading={`All cities in ${state.name}`} />
+      <PriceTable {state} />
+      {entry && <section class="band"><div class="wrap"><Prose {entry} /></div></section>}
+      <Services where={state.name} />
+      <CityBlog {state} limit={9} />
+      <QuoteForm />
+      <FAQ items={faqs} />
+      <Reviews />
+      <Updated date={fm.updated} />
+    </>
+  ) : (
+    <>
+      <section class="band">
+        <div class="wrap">
+          <h1 class="sec-title" style="font-size:clamp(2rem,1.2rem+3vw,3.5rem)">{fm.h1 ?? fm.title ?? key}</h1>
+          <Prose {entry} />
+        </div>
+      </section>
+      {key === 'franchise' ? <PartnerForm /> : null}
+      {key !== 'privacy' && key !== 'terms' && key !== 'franchise' ? <QuoteForm /> : null}
+      <Updated date={fm.updated} />
+    </>
+  )}
+</BaseLayout>
+)}
