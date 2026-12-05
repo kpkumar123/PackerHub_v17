@@ -22,7 +22,7 @@ import bannerSizes from '../../data/banner-sizes.json';
 import { SITE } from '../../config/site.js';
 import { cities } from '../../data/cities.js';
 import { states } from '../../data/states.js';
-import { cityContent } from '../../lib/content.js';
+import { cityContent, wrapTables } from '../../lib/content.js';
 import { cityMeta, clip } from '../../lib/seo.js';
 import { fromHq } from '../../lib/geo.js';
 import { stateUrl } from '../../lib/paths.js';
@@ -41,7 +41,7 @@ const entry = cityContent[city.slug];
 let html = typeof entry?.compiledContent === 'function' ? await entry.compiledContent() : '';
 // The answer-first paragraph gets the .qa class: it is styled as a box and is the speakable target in the schema.
 const hasAnswer = /<p>\s*<strong>Quick answer:?<\/strong>/i.test(html);
-html = html.replace(/<p>(\s*<strong>Quick answer:?<\/strong>)/i, '<p class="qa">$1');
+html = wrapTables(html.replace(/<p>(\s*<strong>Quick answer:?<\/strong>)/i, '<p class="qa">$1'));
 // A few city files have no "Quick answer" line. Build one from the city's own price table so every page opens with an answer.
 const price = cityPrice(city);
 const autoAnswer = !hasAnswer && price

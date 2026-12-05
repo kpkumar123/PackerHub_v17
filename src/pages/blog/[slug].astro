@@ -6,7 +6,7 @@ import BlogCard from '../../components/BlogCard.astro';
 import { SITE } from '../../config/site.js';
 import { cities } from '../../data/cities.js';
 import { states } from '../../data/states.js';
-import { blogPosts, relatedPosts, postDate, postUpdated } from '../../lib/content.js';
+import { blogPosts, relatedPosts, postDate, postUpdated, wrapTables } from '../../lib/content.js';
 import { cityUrl, stateUrl } from '../../lib/paths.js';
 import { graph, webpage, breadcrumbs, article } from '../../lib/schema.js';
 
@@ -36,6 +36,7 @@ let html = typeof post.compiledContent === 'function' ? await post.compiledConte
 if (/<p>\s*<strong>Quick answer:?<\/strong>/i.test(html)) html = html.replace(/<p>(\s*<strong>Quick answer:?<\/strong>)/i, '<p class="qa">$1');
 else if (/<p>(?:(?!<\/p>)[\s\S])*?short answer/i.test(html)) html = html.replace(/<p>((?:(?!<\/p>)[\s\S])*?short answer)/i, '<p class="qa">$1');
 else html = html.replace(/<p>/, '<p class="qa">');
+html = wrapTables(html);
 const toc = (post.getHeadings?.() ?? []).filter((h) => h.depth === 2 && !/^(talk to|get a|request|plan your|call|contact)/i.test(h.text)).slice(0, 12);
 
 const schema = graph(

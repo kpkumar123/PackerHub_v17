@@ -15,7 +15,7 @@ import Icon from './Icon.astro';
 import Updated from './Updated.astro';
 import { SITE, telHref, waHref } from '../config/site.js';
 import { states } from '../data/states.js';
-import { routeContent } from '../lib/content.js';
+import { routeContent, wrapTables } from '../lib/content.js';
 import { cityUrl, stateUrl } from '../lib/paths.js';
 import { routePlans, relatedRoutes, routesHubPath, routeLabel } from '../lib/routes.js';
 import { graph, webpage, breadcrumbs, routeService, faqPage } from '../lib/schema.js';
@@ -27,7 +27,7 @@ const entry = routeContent[route.slug];
 const fm = entry?.frontmatter ?? {};
 let html = typeof entry?.compiledContent === 'function' ? await entry.compiledContent() : '';
 // The answer-first paragraph gets the .qa class: it is styled as a box and is the speakable target in the schema.
-html = html.replace(/<p>(\s*<strong>Quick answer:?<\/strong>)/i, '<p class="qa">$1');
+html = wrapTables(html.replace(/<p>(\s*<strong>Quick answer:?<\/strong>)/i, '<p class="qa">$1'));
 const parts = html.split(/(?=<h2[\s>])/).filter((x) => x.trim());
 const intro = parts.length && !parts[0].startsWith('<h2') ? parts.shift() : '';
 const sections = parts;

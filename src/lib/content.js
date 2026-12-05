@@ -48,3 +48,6 @@ export function relatedPosts(post, n = 6) {
 }
 export const postDate = (p) => String(p.frontmatter?.date ?? '').slice(0, 10);
 export const postUpdated = (p) => String(p.frontmatter?.updated ?? p.frontmatter?.date ?? '').slice(0, 10);
+/** Wrap rendered markdown tables in `.tbl-wrap` so mobile tables fill 100% width and scroll horizontally only when needed. */
+export const wrapTables = (html) =>
+  String(html ?? '').replace(/<table\b/g, '<div class="tbl-wrap"><table').replace(/<\/table>/g, '</table></div>');
