@@ -2,8 +2,9 @@
 // Exits 1 on any ERROR. WARN lines are advisory.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIST = new URL('../dist/', import.meta.url).pathname;
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const ORIGIN = 'https://packershub.in';
 if (!existsSync(DIST)) { console.error('dist/ not found. Run npm run build first.'); process.exit(1); }
 

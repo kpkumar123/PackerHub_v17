@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { cities } from '../src/data/cities.js';
 import { states } from '../src/data/states.js';
+import { servicePages } from '../src/data/service-pages.js';
 
 const ROOT = new URL('../', import.meta.url);
 const rules = readFileSync(new URL('public/_redirects', ROOT), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
@@ -11,9 +12,9 @@ const routes = JSON.parse(readFileSync(new URL('src/data/routes.json', ROOT), 'u
 const posts = readdirSync(new URL('src/copy/blog/', ROOT)).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => f.slice(0, -3));
 const pages = readdirSync(new URL('src/copy/pages/', ROOT)).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => f.slice(0, -3));
 
-const ok = new Set(['/', '/blog/', '/franchise/', '/contact/', '/moving-cost-estimator/', '/ai-video-survey/', '/track-your-move/', '/trust/', '/packers-and-movers-routes/',
+const ok = new Set(['/', '/blog/', '/franchise/', '/contact/', '/moving-cost-estimator/', '/ai-video-survey/', '/track-your-move/', '/trust/', '/packers-and-movers-routes/', '/sitemap.xml', '/sitemap-all.xml',
   ...states.map((s) => `/${s.slug}/`), ...states.map((s) => `/blog/state/${s.slug}/`), ...cities.map((c) => `/${c.state}/${c.slug}/`),
-  ...routes.map((r) => `/${r}/`), ...posts.map((p) => `/blog/${p}/`), ...pages.map((p) => `/${p}/`),
+  ...routes.map((r) => `/${r}/`), ...posts.map((p) => `/blog/${p}/`), ...pages.map((p) => `/${p}/`), ...servicePages.map((s) => `/${s.slug}/`),
   // near-town pages (/{state}/{city}/near/{town}/) are real pages too; sends old town URLs (Munnar, Hindupur ...) to them
   ...Object.entries(nearTowns).flatMap(([cs, list]) => { const c = cities.find((x) => x.slug === cs); return c ? list.map((t) => `/${c.state}/${cs}/near/${t.slug}/`) : []; })]);
 

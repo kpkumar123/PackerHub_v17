@@ -598,3 +598,8 @@ a.pg:hover{background:var(--navy);border-color:var(--navy);color:#fff}.pg.on{bac
 .hero-side.has-fig .stop::before{top:.85rem}
 .hero-side.has-fig .stop a,.hero-side.has-fig .stop .nm{font-size:1.1rem}
 @media (prefers-reduced-motion:no-preference){.hero-fig{animation:rise .9s .08s cubic-bezier(.2,.7,.2,1) both}}
+/* Internal linking CTA box inside blog / prose guides */
+.seo-cta-box{padding:1.25rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:var(--r-s);margin:1.5rem 0}
+.seo-cta-box p{margin:0 0 .75rem;font-weight:700;color:var(--navy)}
+.prose a.btn-primary,.btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:2.85rem;padding:.65rem 1.25rem;border-radius:var(--r-s);background:var(--navy);color:#fff;font-weight:700;text-decoration:none;transition:background-color .15s}
+.prose a.btn-primary:hover,.btn-primary:hover{background:var(--navy-2)}
