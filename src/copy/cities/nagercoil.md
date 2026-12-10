@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Nagercoil. Price list, 15 local areas, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Nagercoil | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Nagercoil, Tamil Nadu. 1 BHK local shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Nagercoil"
 lede: ""
 image: "/uploads/packers-and-movers-nagercoil.webp"

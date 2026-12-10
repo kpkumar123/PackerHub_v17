@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Kolar for house, office, car and bike shifting. 1 BHK local move from ₹6,000 + GST. Call +91 77310 74075."
+title: "Packers and Movers in Kolar | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Kolar, Karnataka. 1 BHK local shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Kolar"
 lede: ""
 image: "/uploads/packers-and-movers-kolar.webp"

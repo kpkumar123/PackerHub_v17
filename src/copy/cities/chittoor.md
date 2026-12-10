@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Chittoor with a public price list. 1 BHK from ₹6,000, free survey. Local and intercity moves. Call +91 77310 74075."
+title: "Packers and Movers in Chittoor | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Chittoor, Andhra Pradesh. 1 BHK shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Chittoor"
 lede: ""
 image: "/uploads/packers-and-movers-chittoor.webp"

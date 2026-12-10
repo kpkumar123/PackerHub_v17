@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Tiruvannamalai. Price list, 15 local areas, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Tiruvannamalai | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Tiruvannamalai, Tamil Nadu. 1 BHK shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Tiruvannamalai"
 lede: ""
 image: "/uploads/packers-and-movers-tiruvannamalai.webp"

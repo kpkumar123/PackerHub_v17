@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Alleppey, Kerala for shops, offices and homes. 1 BHK from ₹6,000, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Alleppey | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Alleppey, Kerala. 1 BHK local shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Alleppey"
 lede: ""
 image: ""

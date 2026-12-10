@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Ballari (Bellary) for house, office, car and bike shifting. 1 BHK local move from ₹6,500 + GST. Call +91 77310 74075."
+title: "Packers and Movers in Ballari | 1 BHK from ₹6,500"
+description: "Best Packers & Movers in Ballari, Karnataka. 1 BHK local shifting starts ₹6,500 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Ballari (Bellary)"
 lede: ""
 image: "/uploads/packers-and-movers-ballari.webp"

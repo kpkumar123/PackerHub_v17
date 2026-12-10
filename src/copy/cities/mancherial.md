@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Mancherial from ₹6,000 for a 1 BHK. Open price list, 15 local areas. Call +91 77310 74075 for a quote."
+title: "Packers and Movers in Mancherial | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Mancherial, Telangana. 1 BHK local shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Mancherial"
 lede: ""
 image: "/uploads/packers-and-movers-mancherial.webp"

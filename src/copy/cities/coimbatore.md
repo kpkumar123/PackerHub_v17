@@ -1,5 +1,6 @@
 ---
-description: "Trusted packers and movers in Coimbatore. Full price list, 15 areas from RS Puram to Saravanampatti. Call +91 77310 74075."
+title: "Packers and Movers in Coimbatore | 1 BHK from ₹7,000"
+description: "Best Packers & Movers in Coimbatore, Tamil Nadu. 1 BHK local shifting starts ₹7,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Coimbatore"
 lede: ""
 image: "/uploads/packers-and-movers-coimbatore.webp"

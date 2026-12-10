@@ -33,24 +33,26 @@ export const stateMeta = (s) => ({
   ),
 });
 
-/** Title of a city landing page: "Packers and Movers {City} - From Rs {1 BHK price} | PackersHub".
- *  {City} is written as in src/data/city-aliases.js (for example "Mysore (Mysuru)"). The price is the city's own 1 BHK Basic rate from
- *  rate-facts.json (the same figure as its price table). fitTitle drops " | PackersHub" when the title would pass 60 characters.
- *  Nellore keeps the older "Price List" title on purpose (best-performing page in Search Console, Nov 2026).
- *  Any city can still override this with `title:` in its markdown. */
+/** Title of a city landing page: "Packers and Movers in {CityName} | 1 BHK from {StartPrice}". */
 export const cityTitle = (c) => {
   const price = rateFacts[c.slug]?.near?.['1 BHK']?.basic;
-  if (!price || c.slug === 'nellore') return `Packers and Movers ${c.name} | Price List — ${SITE.name}`;
-  return fitTitle(`Packers and Movers ${cityDisplay(c)} – From ₹${price.toLocaleString('en-IN')}`);
+  if (!price) return fitTitle(`Packers and Movers in ${c.name}`);
+  return `Packers and Movers in ${c.name} | 1 BHK from ₹${price.toLocaleString('en-IN')}`;
 };
 
-export const cityMeta = (c) => ({
-  title: cityTitle(c),
-  description: clip(
-    `PackersHub packers and movers in ${c.name}, ${c.stateName}. Call ${SITE.phoneDisplay} or send your move details on WhatsApp for a free quote.`,
-    158
-  ),
-});
+export const cityMeta = (c) => {
+  const price = rateFacts[c.slug]?.near?.['1 BHK']?.basic;
+  const startPrice = price ? `₹${price.toLocaleString('en-IN')}` : '₹6,000';
+  const full = `Best Packers & Movers in ${c.name}, ${c.stateName}. 1 BHK local shifting starts ${startPrice} + GST. Free survey, written quote & live tracking. Call +91 77310 74075`;
+  const description =
+    full.length <= 156
+      ? full
+      : `Best Packers & Movers in ${c.name}, ${c.stateName}. 1 BHK shifting starts ${startPrice} + GST. Free survey, written quote & live tracking. Call +91 77310 74075`;
+  return {
+    title: cityTitle(c),
+    description: clip(description, 156),
+  };
+};
 
 /** Title for an area page, 60 characters or fewer, never clipped mid-name: tries shorter wordings before cutting. */
 export function areaTitle(area, city) {

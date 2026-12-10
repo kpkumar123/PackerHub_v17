@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Kadapa with a clear price list. 1 BHK from ₹6,000, free survey. Written quotes, no surprises. Call +91 77310 74075."
+title: "Packers and Movers in Kadapa | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Kadapa, Andhra Pradesh. 1 BHK local shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Kadapa"
 lede: ""
 image: "/uploads/packers-and-movers-kadapa.webp"

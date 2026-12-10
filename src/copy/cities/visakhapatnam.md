@@ -1,6 +1,6 @@
 ---
-title: "Packers and Movers Vizag, Visakhapatnam | PackersHub"
-description: "Packers and movers in Visakhapatnam (Vizag): 1 BHK from ₹7,000 + GST, 15 areas covered, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Visakhapatnam | 1 BHK from ₹7,000"
+description: "Best Packers & Movers in Visakhapatnam, Andhra Pradesh. 1 BHK shifting starts ₹7,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Visakhapatnam (Vizag)"
 lede: "Rupee price list and a free survey before you pay. A 1 BHK within 30 km starts at ₹7,000 + GST, with 15 Visakhapatnam areas covered."
 image: "/uploads/packers-and-movers-visakhapatnam.webp"

@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Kurnool with a clear price list. 1 BHK from ₹6,500, free survey. Local and intercity moves. Call +91 77310 74075."
+title: "Packers and Movers in Kurnool | 1 BHK from ₹6,500"
+description: "Best Packers & Movers in Kurnool, Andhra Pradesh. 1 BHK local shifting starts ₹6,500 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Kurnool"
 lede: ""
 image: "/uploads/packers-and-movers-kurnool.webp"

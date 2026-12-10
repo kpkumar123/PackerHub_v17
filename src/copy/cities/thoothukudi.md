@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Thoothukudi (Tuticorin). Price list, 15 areas, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Thoothukudi | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Thoothukudi, Tamil Nadu. 1 BHK local shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Thoothukudi"
 lede: ""
 image: "/uploads/packers-and-movers-thoothukudi.webp"

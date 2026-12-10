@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Sivakasi. Price list, 15 local areas, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Sivakasi | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Sivakasi, Tamil Nadu. 1 BHK local shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Sivakasi"
 lede: ""
 image: "/uploads/packers-and-movers-sivakasi.webp"

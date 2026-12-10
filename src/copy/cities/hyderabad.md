@@ -1,6 +1,6 @@
 ---
-title: "Packers and Movers Hyderabad – From ₹7,000 | PackersHub"
-description: "Packers and movers in Hyderabad: 1 BHK from ₹7,000 + GST, full price list, 30 local areas, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Hyderabad | 1 BHK from ₹7,000"
+description: "Best Packers & Movers in Hyderabad, Telangana. 1 BHK local shifting starts ₹7,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Hyderabad"
 lede: "Rupee price list and a free survey before you pay. A 1 BHK within 30 km starts at ₹7,000 + GST, with 30 Hyderabad areas covered."
 image: "/uploads/packers-and-movers-hyderabad.webp"

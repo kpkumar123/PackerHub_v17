@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Hosur. Price list, 15 local areas, Bengaluru routes, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Hosur | 1 BHK from ₹6,500"
+description: "Best Packers & Movers in Hosur, Tamil Nadu. 1 BHK local shifting starts ₹6,500 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Hosur"
 lede: ""
 image: "/uploads/packers-and-movers-hosur.webp"

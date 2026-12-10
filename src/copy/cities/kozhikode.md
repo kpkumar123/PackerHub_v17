@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Kozhikode (Calicut), Kerala with a public price list. 1 BHK from ₹6,500, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Kozhikode | 1 BHK from ₹6,500"
+description: "Best Packers & Movers in Kozhikode, Kerala. 1 BHK local shifting starts ₹6,500 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Kozhikode"
 lede: ""
 image: ""

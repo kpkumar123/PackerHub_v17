@@ -1,6 +1,6 @@
 ---
-title: "Packers and Movers Chennai – From ₹7,000 | PackersHub"
-description: "Packers and movers in Chennai: 1 BHK from ₹7,000 + GST, 30 local areas, free survey. Call +91 77310 74075 for a free quote."
+title: "Packers and Movers in Chennai | 1 BHK from ₹7,000"
+description: "Best Packers & Movers in Chennai, Tamil Nadu. 1 BHK local shifting starts ₹7,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Chennai"
 lede: "Rupee price list and a free survey before you pay. A 1 BHK within 30 km starts at ₹7,000 + GST, with 30 Chennai areas covered."
 image: "/uploads/packers-and-movers-chennai.webp"

@@ -1,6 +1,6 @@
 ---
-title: "Packers and Movers Kochi (Cochin) – From ₹7,000 | PackersHub"
-description: "Packers and movers in Kochi (Cochin), Kerala: 1 BHK from ₹7,000 + GST, 15 areas covered, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Kochi | 1 BHK from ₹7,000"
+description: "Best Packers & Movers in Kochi, Kerala. 1 BHK local shifting starts ₹7,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Kochi (Cochin)"
 lede: "Rupee price list and a free survey before you pay. A 1 BHK within 30 km starts at ₹7,000 + GST, with 15 Kochi areas covered."
 image: ""

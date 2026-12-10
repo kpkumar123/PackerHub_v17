@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Machilipatnam (Bandar) with a clear price list. 1 BHK from ₹6,000. Home, office and vehicle shifting. Call +91 77310 74075."
+title: "Packers and Movers in Machilipatnam | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Machilipatnam, Andhra Pradesh. 1 BHK shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Machilipatnam"
 lede: ""
 image: "/uploads/packers-and-movers-machilipatnam.webp"

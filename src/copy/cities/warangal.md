@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Warangal from ₹6,500 for a 1 BHK. Hanamkonda and Kazipet covered, full price list. Call +91 77310 74075."
+title: "Packers and Movers in Warangal | 1 BHK from ₹6,500"
+description: "Best Packers & Movers in Warangal, Telangana. 1 BHK local shifting starts ₹6,500 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Warangal"
 lede: ""
 image: "/uploads/packers-and-movers-warangal.webp"

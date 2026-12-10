@@ -1,5 +1,6 @@
 ---
-description: "Packers and movers in Kanchipuram (Kancheepuram). Price list, 15 areas, free survey. Call +91 77310 74075."
+title: "Packers and Movers in Kanchipuram | 1 BHK from ₹6,000"
+description: "Best Packers & Movers in Kanchipuram, Tamil Nadu. 1 BHK local shifting starts ₹6,000 + GST. Free survey, written quote & live tracking. Call +91 77310 74075"
 h1: "Packers and Movers in Kanchipuram"
 lede: ""
 image: "/uploads/packers-and-movers-kanchipuram.webp"
