@@ -101,4 +101,4 @@ Directions in Ongole run on landmarks: near the collectorate, behind the old mar
 
 ## Book your Ongole survey
 
-Tell us your colony and landmark. Call **[+91 77310 74075](tel:+917731074075)**, share a pin on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. More guides are at **[packershub.in](https://www.packershub.in)**.
+Tell us your colony and landmark. Call **[+91 77310 74075](tel:+917731074075)**, share a pin on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. More guides are at **[packershub.in](https://packershub.in)**.

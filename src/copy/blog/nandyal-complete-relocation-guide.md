@@ -89,4 +89,4 @@ Four checks help:
 
 ## Talk to PackersHub
 
-If you are planning a move in or out of Nandyal, call **[+91 77310 74075](tel:+917731074075)**, message us on [WhatsApp](https://wa.me/917731074075), or write to **[info@packershub.com](mailto:info@packershub.com)**. More city guides and the booking form are at **[packershub.in](https://www.packershub.in)**. Book a free survey and a written quote reaches you within the week.
+If you are planning a move in or out of Nandyal, call **[+91 77310 74075](tel:+917731074075)**, message us on [WhatsApp](https://wa.me/917731074075), or write to **[info@packershub.com](mailto:info@packershub.com)**. More city guides and the booking form are at **[packershub.in](https://packershub.in)**. Book a free survey and a written quote reaches you within the week.

@@ -167,4 +167,4 @@ Anyone hiring interstate packers and movers from Hosur should ask for the delive
 
 ## Get a Free Survey in Hosur
 
-Ready to book movers in Hosur? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Hosur? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

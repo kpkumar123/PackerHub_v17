@@ -68,7 +68,7 @@ Give a junction, a landmark and a location pin, and name someone at the other en
 
 ## Visit and quote from Kakinada
 
-Tell us your area and the nearest junction. Call **[+91 77310 74075](tel:+917731074075)**, message on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. The quote form and city guides are at **[packershub.in](https://www.packershub.in)**.
+Tell us your area and the nearest junction. Call **[+91 77310 74075](tel:+917731074075)**, message on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. The quote form and city guides are at **[packershub.in](https://packershub.in)**.
 ## How the city is laid out
 
 Kakinada grew along the bay, with roads running in a regular pattern from the old town outwards. The grid makes it easy to give an address, and the junction names help. It also means traffic collects in the same places each day. A move at seven in the morning faces very different roads from one at eleven, and we plan accordingly.

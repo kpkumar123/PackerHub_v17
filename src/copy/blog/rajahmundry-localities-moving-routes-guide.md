@@ -107,4 +107,4 @@ On the survey visit we walk from the spot where the truck will stop to your fron
 
 ## Book your survey
 
-Tell us your area and landmark. Call **[+91 77310 74075](tel:+917731074075)**, share a pin on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. More guides are at **[packershub.in](https://www.packershub.in)**.
+Tell us your area and landmark. Call **[+91 77310 74075](tel:+917731074075)**, share a pin on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. More guides are at **[packershub.in](https://packershub.in)**.

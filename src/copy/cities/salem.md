@@ -170,4 +170,4 @@ For interstate packers and movers jobs out of Salem, we quote each route on its 
 
 ## Get a Free Survey in Salem
 
-Ready to book movers in Salem? Call **+91 77310 74075** or reach us on [WhatsApp](https://wa.me/917731074075). Visit [www.packershub.in](https://www.packershub.in) for the quote form.
+Ready to book movers in Salem? Call **+91 77310 74075** or reach us on [WhatsApp](https://wa.me/917731074075). Visit [www.packershub.in](https://packershub.in) for the quote form.

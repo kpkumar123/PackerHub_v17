@@ -93,4 +93,4 @@ Type movers and packers Madanapalle or Madanapalle packers and movers into a sea
 
 ## Talk to PackersHub
 
-If you are planning a move in or out of Madanapalle, call **[+91 77310 74075](tel:+917731074075)**, message us on [WhatsApp](https://wa.me/917731074075), or write to **[info@packershub.com](mailto:info@packershub.com)**. More city guides and the booking form are at **[packershub.in](https://www.packershub.in)**. A free survey comes first, and the written quote follows within the week.
+If you are planning a move in or out of Madanapalle, call **[+91 77310 74075](tel:+917731074075)**, message us on [WhatsApp](https://wa.me/917731074075), or write to **[info@packershub.com](mailto:info@packershub.com)**. More city guides and the booking form are at **[packershub.in](https://packershub.in)**. A free survey comes first, and the written quote follows within the week.

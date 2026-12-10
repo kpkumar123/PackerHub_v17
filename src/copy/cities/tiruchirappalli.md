@@ -170,4 +170,4 @@ For intercity packers and movers jobs out of Tiruchirappalli, we quote each rout
 
 ## Get a Free Survey in Trichy
 
-Ready to book movers in Trichy? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Trichy? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

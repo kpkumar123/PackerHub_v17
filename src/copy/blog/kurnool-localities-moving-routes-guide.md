@@ -67,7 +67,7 @@ Walk the route from the nearest place a truck can stop to your front door and co
 
 ## Plan your Kurnool move
 
-Share your colony, floor and destination with us. Call **[+91 77310 74075](tel:+917731074075)**, message on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. See other guides and request a quote at **[packershub.in](https://www.packershub.in)**.
+Share your colony, floor and destination with us. Call **[+91 77310 74075](tel:+917731074075)**, message on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. See other guides and request a quote at **[packershub.in](https://packershub.in)**.
 ## How the city is laid out
 
 Kurnool sits at the meeting of the Tungabhadra and the Handri, and the city has grown outwards along the roads that lead to Hyderabad, Nandyal, Gooty and Nandikotkur. The old centre is compact, the middle ring is built up, and newer layouts spread towards the highway. In summer the tar and stone hold heat, so we avoid midday loading and plan around the cooler hours at each end of the day.

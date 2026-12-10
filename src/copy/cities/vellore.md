@@ -171,4 +171,4 @@ For interstate packers and movers jobs out of Vellore, we quote each route on it
 
 ## Get a Free Survey in Vellore
 
-Ready to book movers in Vellore? Call **+91 77310 74075** or open [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Vellore? Call **+91 77310 74075** or open [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

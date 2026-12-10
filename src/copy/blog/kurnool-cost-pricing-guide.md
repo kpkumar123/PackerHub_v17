@@ -100,4 +100,4 @@ For a real quote comparison, send the same inventory and photographs to three co
 
 ## Get your estimate
 
-Call **[+91 77310 74075](tel:+917731074075)**, send photos on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. Visit **[packershub.in](https://www.packershub.in)** for guides and the quote form.
+Call **[+91 77310 74075](tel:+917731074075)**, send photos on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. Visit **[packershub.in](https://packershub.in)** for guides and the quote form.

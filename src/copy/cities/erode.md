@@ -165,4 +165,4 @@ Moving from Erode to another city is everyday work for intercity packers and mov
 
 ## Get a Free Survey in Erode
 
-Ready to book movers in Erode? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Visit [www.packershub.in](https://www.packershub.in) for the quote form.
+Ready to book movers in Erode? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Visit [www.packershub.in](https://packershub.in) for the quote form.

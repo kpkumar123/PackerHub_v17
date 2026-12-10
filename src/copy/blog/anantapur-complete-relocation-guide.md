@@ -91,4 +91,4 @@ Four checks help:
 
 ## Talk to PackersHub
 
-If you are planning a move in or out of Anantapur, call **[+91 77310 74075](tel:+917731074075)**, message us on [WhatsApp](https://wa.me/917731074075), or write to **[info@packershub.com](mailto:info@packershub.com)**. More city guides and the booking form are at **[packershub.in](https://www.packershub.in)**. We will arrange a free in-home survey and send a written quote the same week.
+If you are planning a move in or out of Anantapur, call **[+91 77310 74075](tel:+917731074075)**, message us on [WhatsApp](https://wa.me/917731074075), or write to **[info@packershub.com](mailto:info@packershub.com)**. More city guides and the booking form are at **[packershub.in](https://packershub.in)**. We will arrange a free in-home survey and send a written quote the same week.

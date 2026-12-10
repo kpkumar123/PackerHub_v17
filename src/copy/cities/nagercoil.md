@@ -171,4 +171,4 @@ Our intercity packers and movers team will check the route, the road conditions 
 
 ## Get a Free Survey in Nagercoil
 
-Ready to book movers in Nagercoil? Call **+91 77310 74075** or reach us on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Nagercoil? Call **+91 77310 74075** or reach us on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

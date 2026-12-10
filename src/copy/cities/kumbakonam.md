@@ -167,4 +167,4 @@ Whether you are shifting within Tamil Nadu or to another state, our intercity pa
 
 ## Get a Free Survey in Kumbakonam
 
-Ready to book movers in Kumbakonam? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Kumbakonam? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

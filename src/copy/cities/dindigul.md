@@ -171,4 +171,4 @@ Our interstate packers and movers service from Dindigul is priced by distance, a
 
 ## Get a Free Survey in Dindigul
 
-Ready to book movers in Dindigul? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Dindigul? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

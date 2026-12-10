@@ -165,4 +165,4 @@ Our interstate packers and movers service from Coimbatore is priced by distance,
 
 ## Get a Free Survey in Coimbatore
 
-Ready to book movers in Coimbatore? Call **+91 77310 74075** or message us on [WhatsApp](https://wa.me/917731074075). Our quote form is at [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Coimbatore? Call **+91 77310 74075** or message us on [WhatsApp](https://wa.me/917731074075). Our quote form is at [www.packershub.in](https://packershub.in).

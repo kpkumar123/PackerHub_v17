@@ -67,7 +67,7 @@ You do not need to tidy. You need to be able to show the surveyor three things: 
 
 ## Book your Kadapa survey
 
-Tell us your colony and the nearest landmark. Call **[+91 77310 74075](tel:+917731074075)**, send a pin on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. The quote form and more city guides are at **[packershub.in](https://www.packershub.in)**.
+Tell us your colony and the nearest landmark. Call **[+91 77310 74075](tel:+917731074075)**, send a pin on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. The quote form and more city guides are at **[packershub.in](https://packershub.in)**.
 ## How the city is laid out
 
 Kadapa sits in a bowl of hills, and the city has grown outwards along the roads that cross them. The old centre is compact. Newer colonies spread towards the hills and the roads to Tirupati, Kurnool and Bengaluru. In summer the stone and tar hold heat, so we avoid midday loading wherever possible and plan around the cooler hours at either end of the day.

@@ -165,4 +165,4 @@ Anyone hiring intercity packers and movers from Madurai should ask for the deliv
 
 ## Get a Free Survey in Madurai
 
-Ready to book movers in Madurai? Call **+91 77310 74075** or open [WhatsApp](https://wa.me/917731074075). Get your quote at [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Madurai? Call **+91 77310 74075** or open [WhatsApp](https://wa.me/917731074075). Get your quote at [www.packershub.in](https://packershub.in).

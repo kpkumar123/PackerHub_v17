@@ -216,4 +216,4 @@ Moving to another state from Chennai is a bigger job than a local shift, so our 
 
 ## Get a Free Survey in Chennai
 
-Ready to book movers in Chennai? Call **+91 77310 74075** or WhatsApp [wa.me/917731074075](https://wa.me/917731074075). Visit [www.packershub.in](https://www.packershub.in) for the free quote form.
+Ready to book movers in Chennai? Call **+91 77310 74075** or WhatsApp [wa.me/917731074075](https://wa.me/917731074075). Visit [www.packershub.in](https://packershub.in) for the free quote form.

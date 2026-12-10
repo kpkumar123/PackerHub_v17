@@ -169,4 +169,4 @@ Our interstate packers and movers service from Sivakasi is priced by distance, a
 
 ## Get a Free Survey in Sivakasi
 
-Ready to book movers in Sivakasi? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Sivakasi? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

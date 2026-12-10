@@ -91,4 +91,4 @@ Walk the route from the nearest stopping point to your front door and count the 
 
 ## Plan your Nandyal move
 
-Tell us your colony, floor and destination. Call **[+91 77310 74075](tel:+917731074075)**, message on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. More guides and the quote form are at **[packershub.in](https://www.packershub.in)**.
+Tell us your colony, floor and destination. Call **[+91 77310 74075](tel:+917731074075)**, message on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. More guides and the quote form are at **[packershub.in](https://packershub.in)**.

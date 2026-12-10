@@ -171,4 +171,4 @@ Moving to another state from Karur is a bigger job than a local shift, so our in
 
 ## Get a Free Survey in Karur
 
-Ready to book movers in Karur? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Karur? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

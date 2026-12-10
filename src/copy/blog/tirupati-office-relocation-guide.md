@@ -96,4 +96,4 @@ A short list for the last week:
 
 ## Plan your office move
 
-Call **[+91 77310 74075](tel:+917731074075)**, message us on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. Visit **[packershub.in](https://www.packershub.in)** for more guides and the quote form. We will arrange the survey and send the quote in writing.
+Call **[+91 77310 74075](tel:+917731074075)**, message us on [WhatsApp](https://wa.me/917731074075), or email **[info@packershub.com](mailto:info@packershub.com)**. Visit **[packershub.in](https://packershub.in)** for more guides and the quote form. We will arrange the survey and send the quote in writing.

@@ -164,4 +164,4 @@ Our interstate packers and movers service from Tiruppur is priced by distance, a
 
 ## Get a Free Survey in Tiruppur
 
-Ready to book movers in Tiruppur? Call **+91 77310 74075** or message us on [WhatsApp](https://wa.me/917731074075). Quote form at [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Tiruppur? Call **+91 77310 74075** or message us on [WhatsApp](https://wa.me/917731074075). Quote form at [www.packershub.in](https://packershub.in).

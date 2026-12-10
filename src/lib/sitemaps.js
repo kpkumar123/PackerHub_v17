@@ -95,4 +95,18 @@ export const indexXml = () => {
   }).filter(Boolean);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.join('\n')}\n</sitemapindex>\n`;
 };
+export const allXml = () => {
+  const imgsByPath = new Map(groups.images().map((u) => [u.path, u.images]));
+  const seen = new Set();
+  const combined = [];
+  for (const label of ['core', 'areas', 'near', 'blog']) {
+    for (const u of groups[label]()) {
+      if (seen.has(u.path)) continue;
+      seen.add(u.path);
+      const images = imgsByPath.get(u.path);
+      combined.push(images ? { ...u, images } : u);
+    }
+  }
+  return urlsetXml(combined);
+};
 export const xml = (body) => new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

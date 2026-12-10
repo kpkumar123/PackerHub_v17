@@ -169,4 +169,4 @@ Our interstate packers and movers service from Thanjavur is priced by distance, 
 
 ## Get a Free Survey in Thanjavur
 
-Ready to book movers in Thanjavur? Call **+91 77310 74075** or reach us on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Thanjavur? Call **+91 77310 74075** or reach us on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).

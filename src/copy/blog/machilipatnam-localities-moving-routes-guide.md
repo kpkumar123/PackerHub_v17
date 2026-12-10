@@ -67,7 +67,7 @@ Have a person at home who knows the house, the lane and the neighbours. Mark the
 
 ## Reach us from Machilipatnam
 
-Tell us your locality and landmark. Call **[+91 77310 74075](tel:+917731074075)**, share your pin on [WhatsApp](https://wa.me/917731074075), or write to **[info@packershub.com](mailto:info@packershub.com)**. More guides and the quote form are on **[packershub.in](https://www.packershub.in)**.
+Tell us your locality and landmark. Call **[+91 77310 74075](tel:+917731074075)**, share your pin on [WhatsApp](https://wa.me/917731074075), or write to **[info@packershub.com](mailto:info@packershub.com)**. More guides and the quote form are on **[packershub.in](https://packershub.in)**.
 ## How the town is laid out
 
 Machilipatnam grew around its port and its old market, then spread inland along the roads towards Gudivada and Pedana. The coast and the delta shape everything: the air is damp, the roads can be low, and in heavy rain some stretches hold water. The old quarter is dense, the middle ring is built up, and newer layouts sit on the edges.

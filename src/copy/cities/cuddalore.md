@@ -167,4 +167,4 @@ Send your destination city and move date on WhatsApp to +91 77310 74075, and our
 
 ## Get a Free Survey in Cuddalore
 
-Ready to book movers in Cuddalore? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://www.packershub.in).
+Ready to book movers in Cuddalore? Call **+91 77310 74075** or message on [WhatsApp](https://wa.me/917731074075). Quote form: [www.packershub.in](https://packershub.in).
